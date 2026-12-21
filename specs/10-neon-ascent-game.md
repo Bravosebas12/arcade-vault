@@ -316,6 +316,13 @@ Las tablas `scores`, los permisos y `submit_score` ya existen (SPEC 06) y no se 
 - `dt` en segundos, limitado a 0,05 por `use-game-loop`. Como un paso de 0,05 s mueve como mucho 27 px en horizontal y 35 px en vertical, el choque con paredes, repisas y drones se resuelve con subpasos de 1/120 s dentro de `stepAscent` para que nada se atraviese.
 - Sin DOM, reloj ni `Math.random` en `engine/`; `skins.ts` solo tiene datos.
 - **Táctil y ratón:** `pointerdown` en el `<canvas>` suma un toque (multitáctil: cada dedo cuenta) y llama a `preventDefault`; el canvas lleva `touch-action: none` y `user-select: none` para que no haya zoom por doble toque, desplazamiento ni selección. En pausa los toques se ignoran. El botón PAUSA del HUD del contenedor está fuera del canvas.
+- **Ajuste en móvil (vertical):** con el ajuste actual de `arena-fit` (300 px reservados para la interfaz de escritorio y 24 px de marco del CRT por lado), a 390×844 el canvas se queda en unos 320×490 px, y en un iPhone con la barra de Safari visible (unos 660 px de alto útil) baja a unos 235×360. Por eso este juego activa un **modo compacto** solo suyo:
+  - `ArcadePlayer` acepta `compact?: boolean` (por defecto `false`, así que los otros 4 juegos no cambian) y `NeonAscentPlayer` lo pasa a `true`.
+  - Con `compact`, en pantallas estrechas en vertical (`@media (max-width: 600px) and (orientation: portrait)`), el marco del CRT pasa de 24 a 6 px por lado y el espacio reservado para la interfaz baja de 300 a 200 px, de modo que la pantalla ocupa todo el ancho disponible y el alto que deje la interfaz, sin pasar nunca de 420×640. Como `arcadeArenaFit` devuelve estilos en línea, la media query va en una clase nueva de `globals.css` (por ejemplo `.av-arena-compact`) que lee el tamaño del juego desde variables CSS (`--arena-w`, `--arena-h`); `fitArenaScreen` recibe la misma opción para que su test cubra las dos fórmulas.
+  - Objetivo a 390×844: pantalla de al menos 370 px de ancho (≈ 370×564). Con 660 px de alto útil, al menos 300×457.
+  - El texto del HUD del canvas sigue escalado con `hud-scale`, así que se lee al tamaño reducido.
+  - **Móvil en horizontal:** en un pozo vertical el canvas quedaría diminuto, así que, con `pointer: coarse` y orientación horizontal, se muestra encima del CRT el aviso "GIRA EL MÓVIL" (texto `--pixel`, sin bloquear la pausa) y el juego se pausa solo mientras dure; al volver a vertical, el jugador reanuda con el botón de pausa. En escritorio no hay aviso.
+  - La página no se desplaza ni hace zoom al tocar el canvas (`touch-action: none` en el canvas), pero sí se puede desplazar tocando fuera de él.
 - **Teclado:** `useKeyDown` (pulsaciones sueltas, sin autorrepetición: se ignora `event.repeat`). Espacio, ↑ y W suman un toque. P y Escape son del contenedor; las flechas y Espacio no desplazan la página.
 - **Sonido:** el `AudioContext` se crea con el primer toque o tecla, se cierra al desmontar y no suena nada en pausa.
 - **Textos del canvas:** "PUNTOS", "m", "NV", "×N", "¡SUBE!", "TOCA O ESPACIO PARA SALTAR", "NIVEL N", "GAME OVER" y la causa ("TE ALCANZÓ EL LÁSER", "ELECTROCUTADO", "DERRIBADO POR UN DRON", "CAÍSTE AL VACÍO"), escalados con `hud-scale`. No hay pantalla de título, pausa propia ni reintento.
@@ -329,8 +336,10 @@ Las tablas `scores`, los permisos y `submit_score` ya existen (SPEC 06) y no se 
 features/games/model/game.ts                   # + "PLATFORM" en GameCategory
 features/games/data/catalog.ts                 # + neon-ascent y "PLATFORM" en CATS
 features/games/lib/*.test.ts                   # catálogo con 5 juegos; chips TODOS, ARCADE, PUZZLE, SHOOTER, PLATFORM
-app/globals.css                                # + .cover-ascent
+app/globals.css                                # + .cover-ascent y .av-arena-compact (modo compacto en móvil vertical)
 features/arcade/playable.ts                    # + "neon-ascent"
+features/arcade/lib/arena-fit.ts (+ test)         # opción compact en fitArenaScreen
+features/arcade/components/ArcadePlayer.tsx    # prop compact (false por defecto) y aviso "GIRA EL MÓVIL"
 app/juegos/neon-ascent/jugar/page.tsx          # <NeonAscentPlayer game={getGameById("neon-ascent")} />
 features/arcade/neon-ascent/
   engine/constants.ts
@@ -382,7 +391,7 @@ docs/evidence/spec-10/                         # capturas revisadas + README
 3. **Render y componentes.**
    - Crear `render.ts` (recibe estado, skin y paleta), `NeonAscentCanvas.tsx` y `NeonAscentPlayer.tsx` (`arena` 420×640).
    - El canvas acumula toques (`pointerdown` y teclado) hasta el siguiente fotograma, reproduce `events` con WebAudio y notifica `onStats` solo cuando cambian puntuación o nivel, y `onGameOver` una vez.
-   - Prueba manual: se juega tocando en un móvil real (o emulación táctil) y con Espacio/↑/W; los dos HUD coinciden; con `skin="neon"` y `skin="retro"` forzados en local, las tres skins se ven bien.
+   - Prueba manual: se juega tocando en un móvil real (o emulación táctil) y con Espacio/↑/W; los dos HUD coinciden; con `?skin=neon` y `?skin=retro`, las tres skins se ven bien. Desde un móvil real en la misma Wi-Fi: `npm run dev -- -H 0.0.0.0` y abrir `http://<IP del PC>:3000/juegos/neon-ascent/jugar`, con esa IP en `allowedDevOrigins` de `next.config.ts` (rama `chore/mobile-dev-origins`).
 4. **Leaderboard.** Comprobar el nombre de la restricción, crear la migración `add_platform_category_and_neon_ascent_game` con los textos copiados de `catalog.ts`, aplicarla con `npx supabase db push --linked --yes`, ejecutar `npm run db:types` y revisar los asesores.
 5. **Verificación con Playwright** a 1440×900, 1280×720 y 390×844 (con `hasTouch`), del juego y del leaderboard, con cada captura revisada y versionada en `docs/evidence/spec-10/` (incluidas las tres skins). Borrar las filas de prueba de `scores` al terminar.
 6. **Documentación.** Actualizar `CLAUDE.md` (Project state, rutas, tabla **Implemented games** con `neon-ascent`, PLATFORM, 1000000, 420×640) y `references/implemented-games/Implement Games.md`; marcar NEON ASCENT en `references/to-do/TODO.md`.
@@ -408,6 +417,7 @@ docs/evidence/spec-10/                         # capturas revisadas + README
 - [ ] JUGAR DE NUEVO empieza en la base con puntuación 0 y nivel 1.
 - [ ] Las skins `classic`, `neon` y `retro` se dibujan sin errores y con las mismas hitboxes (capturas de las tres).
 - [ ] Hay un solo bucle de animación, también al salir y volver; el canvas cabe a 1440×900 y 1280×720 y se ve entero y legible a 390×844 en vertical.
+- [ ] A 390×844 en vertical, con el modo compacto, la pantalla del juego mide al menos 370 px de ancho y se ve entera sin desplazar la página; los otros 4 juegos se ven igual que antes. Con el móvil en horizontal aparece "GIRA EL MÓVIL" y el juego queda en pausa.
 - [ ] La consola no muestra errores y ningún recurso, nombre ni texto viene de un juego o marca existente.
 
 **Leaderboard:**
@@ -451,6 +461,7 @@ docs/evidence/spec-10/                         # capturas revisadas + README
 | El dedo tapa la figura en móvil. | Tocar vale en cualquier parte, así que el pulgar puede ir abajo; la cámara deja la figura al menos 260 px sobre el borde inferior y la marea se ve abajo. |
 | Sin rebote, un tramo peligroso en la pared contraria no deja otra salida que esperar. | Más repisas y dos reglas del generador (5b y 5c) que garantizan dónde esperar, comprobadas en los tests del generador y con el bot. |
 | Zoom por doble toque, desplazamiento o selección en iOS/Android. | `touch-action: none`, `user-select: none` y `preventDefault` en `pointerdown`; criterio de aceptación a 390×844 con `hasTouch`. |
+| El canvas queda pequeño en móvil con el ajuste de escritorio (unos 320×490 a 390×844). | Modo compacto solo para este juego (marco de 6 px y 200 px reservados) y aviso "GIRA EL MÓVIL" en horizontal; los demás juegos no cambian hasta el spec de móvil. |
 | El canvas vertical 420×640 queda pequeño en escritorio. | `arena-fit` lo ajusta por alto (cabe entero a 1280×720 y 1440×900); se acepta que se vea estrecho, como un mueble arcade vertical. |
 | `dt` grande hace atravesar paredes, repisas o drones. | `dt` limitado a 0,05 y subpasos de 1/120 s, con test. |
 | El nombre de la restricción `check` no es `games_category_check`. | Consultarlo en `pg_constraint` antes de escribir la migración. |
