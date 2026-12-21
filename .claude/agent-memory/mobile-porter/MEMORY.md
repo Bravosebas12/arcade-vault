@@ -22,7 +22,7 @@ Herramienta: si no está el MCP de Playwright, `playwright-core` en el scratchpa
 | 2026-12-21 | `orientation: landscape` salta con el teclado de Android → usar `screen.orientation` y no mostrarlo con el modal | neon-ascent | 4 | implementada | ArcadePlayer.tsx l. 91 |
 | 2026-12-21 | Falta acción `pause` (solo `togglePause`) | play-state | 3 | implementada (con test) | play-state.ts |
 | 2026-12-21 | Spec 10: "200 px reservados" vs "336 px" | spec 10 | 1 | implementada (ahora 354 en los dos sitios) | — |
-| 2026-12-21 | Input del modal de 14 px → zoom en iOS | modal (todos) | 9 | propuesta (confirmado de nuevo) | globals.css l. 820 |
+| 2026-12-21 | Input del modal de 14 px → zoom en iOS | modal (todos) | 9 | implementada (PR #32, columna ≤620 px, 16 px, botones 44 px) | globals.css l. 820 |
 | 2026-12-21 | Sin `export const viewport` / themeColor / manifest; safe areas | layout / PWA | 3 | propuesta | app/layout.tsx |
 | 2026-12-21 | Etiquetas `--ink-faint` ≈ 2.3:1 | player (todos) | 6 | propuesta | globals.css l. 667 |
 | 2026-12-21 | GUARDAR PUNTUACIÓN se sale del modal a 390 (borde derecho en 425,8): `.input-row` sin wrap e input sin `min-width: 0` | modal (todos) | Alta×3 = 9 | propuesta | globals.css l. 817; H-A |
@@ -33,6 +33,13 @@ Herramienta: si no está el MCP de Playwright, `playwright-core` en el scratchpa
 | 2026-12-21 | Botones del HUD compacto a 9 px → 10 px | Hud / neon-ascent | 2 | propuesta | globals.css l. 1845; H-4 |
 | 2026-12-21 | La rejilla del HUD compacto se recoloca al pausar (FIN salta) → rejilla fija de 6 columnas | Hud / neon-ascent | 2 | propuesta | H-5 |
 | 2026-12-21 | Carteles del canvas más anchos que el pozo (`W-40`), sin fondo, y el intro bajo EN PAUSA | neon-ascent render | 1 | propuesta | render.ts l. 849, 968; H-6/7/8 |
-| 2026-12-21 | Retro verde frente al mando `gp-cabinet` ámbar → tema de mando "fósforo" en el spec de skins | neon-ascent / skins | 1 | propuesta (pasárselo a skin-designer) | H-9 |
+| 2026-12-21 | Retro verde frente al mando `gp-cabinet` ámbar → tema de mando "fósforo" en el spec de skins | neon-ascent / skins | 1 | implementada (`.gp-phosphor`, PR #32) | H-9 |
 | 2026-12-21 | Audio desbloqueado fuera del gesto con solo el mando (iOS) | neon-ascent | 1 | propuesta | NeonAscentCanvas.tsx l. 162; H-10 |
 | 2026-12-21 | Spec 10: ancho mínimo 310 (l. 365) vs 330 (l. 478); medido 321,6 | spec 10 | 1 | propuesta | H-11 |
+| 2026-12-21 | Corrección: `brick-breaker` NO admite táctil hoy (solo `mousemove`; arrastrar no mueve la pala) | brick-breaker | — | dato verificado | spec 13 |
+| 2026-12-21 | Mando + modo compacto + sin Nav en METEOR STORM | asteroids | 8 | propuesta (spec 11 Borrador) | specs/11-asteroids-mobile-gamepad.md |
+| 2026-12-21 | Mando con autorrepetición (DAS/ARR) en FALLING BLOCKS | falling-blocks | 8 | propuesta (spec 12 Borrador) | specs/12-falling-blocks-mobile-gamepad.md |
+| 2026-12-21 | Mando + arrastre de pala con el dedo en BRICK BREAKER | brick-breaker | 8 | propuesta (spec 13 Borrador) | specs/13-brick-breaker-mobile-gamepad.md |
+| 2026-12-21 | Mando + swipe opcional + HUD del canvas legible en NEON SNAKE | snake | 8 | propuesta (spec 14 Borrador) | specs/14-snake-mobile-gamepad.md |
+| 2026-12-21 | Forma común de botones mantenidos: `PadHeld` (Record), `EMPTY_PAD_HELD`, `setPadHeld`, `Gamepad.onRelease`; HUD compacto 2×2 sin COLORES | player (compartido) | — | propuesta (en specs 11–14) | spec 11 |
+| 2026-12-21 | Pendiente: layout apaisado con el mando a los lados para los 3 juegos apaisados (hoy aviso GIRA EL MÓVIL) | asteroids / brick-breaker / snake | 3 | propuesta (spec compartido futuro) | specs 11, 13, 14 |
