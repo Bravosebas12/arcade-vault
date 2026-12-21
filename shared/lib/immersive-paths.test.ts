@@ -2,13 +2,14 @@ import { describe, expect, it } from "vitest";
 import { IMMERSIVE_PATHS, isImmersivePath } from "@/shared/lib/immersive-paths";
 
 describe("isImmersivePath", () => {
-  it("lists the NEON ASCENT, CIRCUIT CROSS, METEOR STORM, FALLING BLOCKS and BRICK BREAKER players", () => {
+  it("lists the NEON ASCENT, CIRCUIT CROSS, METEOR STORM, FALLING BLOCKS, BRICK BREAKER and NEON SNAKE players", () => {
     expect(IMMERSIVE_PATHS).toEqual([
       "/juegos/neon-ascent/jugar",
       "/juegos/circuit-cross/jugar",
       "/juegos/asteroids/jugar",
       "/juegos/falling-blocks/jugar",
       "/juegos/brick-breaker/jugar",
+      "/juegos/snake/jugar",
     ]);
   });
 
@@ -30,7 +31,6 @@ describe("isImmersivePath", () => {
       "/juegos/falling-blocks",
       "/juegos/brick-breaker",
       "/juegos/snake",
-      "/juegos/snake/jugar",
     ]) {
       expect(isImmersivePath(path)).toBe(false);
     }

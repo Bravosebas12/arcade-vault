@@ -1,13 +1,17 @@
 "use client";
 
-import { useEffect, useEffectEvent, useRef } from "react";
+import { useEffect, useEffectEvent, useRef, type PointerEvent } from "react";
 import { hudScale } from "@/features/arcade/lib/hud-scale";
+import { EMPTY_PAD_PRESSES, padPressDelta } from "@/features/arcade/lib/pad-presses";
 import { DEFAULT_ARCADE_PALETTE, readArcadePalette } from "@/features/arcade/lib/palette";
 import { useGameLoop } from "@/features/arcade/lib/use-game-loop";
 import { createRng } from "@/features/arcade/lib/rng";
+import { swipeDirection, SWIPE_THRESHOLD_PX } from "@/features/arcade/lib/swipe";
 import { useKeyDown } from "@/features/arcade/lib/use-keys";
-import type { ArcadeCanvasProps, GameStats } from "@/features/arcade/model/arcade-game";
+import type { ArcadeCanvasProps, GameStats, PadPresses } from "@/features/arcade/model/arcade-game";
+import { closeSnakeAudio, getSnakeAudio, unlockSnakeAudio } from "@/features/arcade/snake/components/snake-audio";
 import { H, W, type Direction } from "@/features/arcade/snake/engine/constants";
+import { KEY_DIRS, snakeTurns } from "@/features/arcade/snake/engine/input";
 import { buildFruitAtlas, drawSnakeGame, type FruitAtlas } from "@/features/arcade/snake/engine/render";
 import { createSnakeState, snakeStats, stepSnake, type SnakeEvent, type SnakeState } from "@/features/arcade/snake/engine/state";
 
@@ -20,16 +24,8 @@ type Run = {
   over: boolean;
 };
 
-const KEY_DIRS: Record<string, Direction> = {
-  ArrowUp: "up",
-  ArrowDown: "down",
-  ArrowLeft: "left",
-  ArrowRight: "right",
-  KeyW: "up",
-  KeyS: "down",
-  KeyA: "left",
-  KeyD: "right",
-};
+/** Where the current swipe started (CSS px), and the pointer that draws it. */
+type SwipeAnchor = { id: number; x: number; y: number };
 
 const sameStats = (a: GameStats, b: GameStats) => a.score === b.score && a.lives === b.lives && a.level === b.level;
 
@@ -57,10 +53,12 @@ function playBeep(actx: AudioContext, [freq, dur, type = "square", vol = 0.05, s
 }
 
 /**
- * Neon Snake canvas: owns the game state, loop, keyboard and WebAudio beeps; obeys the container
- * through ArcadeCanvasProps. P and Escape belong to the container's pause.
+ * Neon Snake canvas: owns the game state, loop, keyboard, virtual gamepad and swipes (SPEC 14) and
+ * WebAudio beeps; obeys the container through ArcadeCanvasProps. P and Escape belong to the
+ * container's pause. Every input becomes a turn of SnakeInput.turns, so the engine's queue rules
+ * (no repeat, no U-turn, at most 2 pending) apply to all of them alike.
  */
-export function SnakeCanvas({ paused, runId, onStats, onGameOver }: ArcadeCanvasProps) {
+export function SnakeCanvas({ paused, runId, onStats, onGameOver, padBus }: ArcadeCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const runRef = useRef<Run | null>(null);
   const paletteRef = useRef(DEFAULT_ARCADE_PALETTE);
@@ -68,9 +66,12 @@ export function SnakeCanvas({ paused, runId, onStats, onGameOver }: ArcadeCanvas
   const hudScaleRef = useRef(1);
   const pausedRef = useRef(paused);
   const atlasRef = useRef<FruitAtlas | null>(null);
-  /** Turn presses since the last frame, consumed by the next step. */
+  /** Turn presses (keys and swipes) since the last frame, in order, consumed by the next step. */
   const turnsRef = useRef<Direction[]>([]);
-  const audioRef = useRef<AudioContext | null>(null);
+  /** The gamepad bus (SPEC 16) and the press counters already consumed (see PadPresses). */
+  const padBusRef = useRef(padBus);
+  const padSeenRef = useRef<PadPresses>(EMPTY_PAD_PRESSES);
+  const swipeRef = useRef<SwipeAnchor | null>(null);
 
   const paint = (state: SnakeState) => {
     const ctx = canvasRef.current?.getContext("2d");
@@ -84,25 +85,62 @@ export function SnakeCanvas({ paused, runId, onStats, onGameOver }: ArcadeCanvas
     if (runRef.current) paint(runRef.current.state);
   });
 
-  // The AudioContext is created on the first key press (autoplay policy) and closed on unmount.
-  useEffect(() => {
-    return () => {
-      audioRef.current?.close().catch(() => {});
-      audioRef.current = null;
-    };
-  }, []);
+  // The AudioContext (snake-audio.ts) is created or resumed inside a user gesture: a key, a swipe,
+  // or a gamepad press (SnakePlayer passes unlockSnakeAudio as pad.onGesture). Closed on unmount.
+  useEffect(() => closeSnakeAudio, []);
 
   const playSounds = (events: readonly SnakeEvent[]) => {
-    const actx = audioRef.current;
+    const actx = getSnakeAudio();
     if (!actx) return;
     for (const event of events) for (const beep of SOUNDS[event]) playBeep(actx, beep);
   };
 
   useKeyDown(!paused, (code) => {
-    if (!audioRef.current && typeof AudioContext !== "undefined") audioRef.current = new AudioContext();
+    unlockSnakeAudio();
     const dir = KEY_DIRS[code];
     if (dir) turnsRef.current.push(dir);
   });
+
+  // The loop reads the bus and turns the new presses into turns.
+  useEffect(() => {
+    padBusRef.current = padBus;
+  }, [padBus]);
+  /** Latest press counters; without a gamepad, none. Never allocates. */
+  const readPad = () => padBusRef.current?.read() ?? EMPTY_PAD_PRESSES;
+
+  // Swipes on the canvas (secondary input): every SWIPE_THRESHOLD_PX travelled from the anchor along
+  // the dominant axis is one turn, and the anchor moves there, so an "L" stroke gives two turns. A tap
+  // without moving does nothing. Only the primary finger; ignored while paused or stopped.
+  const onPointerDown = (e: PointerEvent<HTMLCanvasElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    e.preventDefault();
+    if (pausedRef.current || !e.isPrimary) return;
+    unlockSnakeAudio();
+    swipeRef.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    // Keeps the stroke when the finger leaves the canvas.
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {}
+  };
+
+  const onPointerMove = (e: PointerEvent<HTMLCanvasElement>) => {
+    const anchor = swipeRef.current;
+    if (!anchor || anchor.id !== e.pointerId || pausedRef.current) return;
+    const dir = swipeDirection(e.clientX - anchor.x, e.clientY - anchor.y, SWIPE_THRESHOLD_PX);
+    if (!dir) return;
+    turnsRef.current.push(dir);
+    swipeRef.current = { id: anchor.id, x: e.clientX, y: e.clientY };
+  };
+
+  const endSwipe = (e: PointerEvent<HTMLCanvasElement>) => {
+    if (swipeRef.current?.id === e.pointerId) swipeRef.current = null;
+  };
+
+  // On touch screens browsers count pointerup (not pointerdown) as the audio-unlocking gesture.
+  const onPointerUp = (e: PointerEvent<HTMLCanvasElement>) => {
+    if (!pausedRef.current) unlockSnakeAudio();
+    endSwipe(e);
+  };
 
   // Follows the displayed width; repaints so a paused or finished game also updates its texts.
   const onResize = useEffectEvent((displayedWidth: number) => {
@@ -128,10 +166,12 @@ export function SnakeCanvas({ paused, runId, onStats, onGameOver }: ArcadeCanvas
   }, []);
 
   // The loop is frozen while paused, so the dimmed board is painted (and removed) here.
-  // Presses made while paused are dropped.
+  // Presses, pad presses and swipes made while paused are dropped.
   useEffect(() => {
     pausedRef.current = paused;
     turnsRef.current = [];
+    padSeenRef.current = readPad();
+    swipeRef.current = null;
     repaint();
   }, [paused]);
 
@@ -142,6 +182,9 @@ export function SnakeCanvas({ paused, runId, onStats, onGameOver }: ArcadeCanvas
     const stats = snakeStats(state);
     runRef.current = { state, rng, stats, over: false };
     turnsRef.current = [];
+    // A new game syncs the consumed pad counters without acting on them.
+    padSeenRef.current = readPad();
+    swipeRef.current = null;
     paint(state);
     onStats(stats);
   });
@@ -153,8 +196,14 @@ export function SnakeCanvas({ paused, runId, onStats, onGameOver }: ArcadeCanvas
   useGameLoop((dt) => {
     const run = runRef.current;
     if (!run || run.over) return;
-    const turns = turnsRef.current;
+    // Keys and swipes in their order, then this frame's pad presses ordered by padTurns.
+    let turns = turnsRef.current;
     turnsRef.current = [];
+    const current = readPad();
+    if (current !== padSeenRef.current) {
+      turns = snakeTurns(turns, padPressDelta(current, padSeenRef.current), run.state);
+      padSeenRef.current = current;
+    }
     run.state = stepSnake(run.state, { turns }, dt, run.rng);
     paint(run.state);
     playSounds(run.state.events);
@@ -175,8 +224,24 @@ export function SnakeCanvas({ paused, runId, onStats, onGameOver }: ArcadeCanvas
       ref={canvasRef}
       width={W}
       height={H}
-      aria-label="Partida en curso"
-      style={{ display: "block", width: "100%", height: "auto" }}
+      aria-label="Partida en curso: desliza o usa la cruceta para girar"
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerUp}
+      onPointerCancel={endSwipe}
+      onLostPointerCapture={endSwipe}
+      onContextMenu={(e) => e.preventDefault()}
+      // Touches on the canvas never scroll, zoom or select the page (SPEC 14).
+      style={{
+        display: "block",
+        width: "100%",
+        height: "auto",
+        touchAction: "none",
+        userSelect: "none",
+        WebkitUserSelect: "none",
+        WebkitTouchCallout: "none",
+        WebkitTapHighlightColor: "transparent",
+      }}
     />
   );
 }

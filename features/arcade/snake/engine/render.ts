@@ -5,7 +5,6 @@ import {
   CELL,
   COLS,
   DIRS,
-  FRUITS_PER_MAP,
   H,
   HUD_H,
   ROWS,
@@ -13,6 +12,14 @@ import {
   type FruitType,
 } from "@/features/arcade/snake/engine/constants";
 import { mapFor, wallsOf } from "@/features/arcade/snake/engine/maps";
+import {
+  FRUIT_ICON_GAP,
+  HUD_MARGIN,
+  HUD_SPACING,
+  LIVES_LABEL_GAP,
+  livesWidth,
+  snakeHudLayout,
+} from "@/features/arcade/snake/engine/hud-layout";
 import { FRUIT_PALETTE, FRUIT_PIXELS, FRUIT_SIZE } from "@/features/arcade/snake/engine/sprites";
 import { snakeStats, type SnakeState } from "@/features/arcade/snake/engine/state";
 import type { ArcadePalette } from "@/features/arcade/lib/palette";
@@ -22,8 +29,6 @@ const PIXEL = '"Press Start 2P", system-ui, monospace';
 const GOLD = "#ffcf3a";
 const HEAD = "#b6ffd9";
 const HURT_HEAD = "#ffb3cf";
-/** Largest HUD font: keeps the texts inside the 40 px strip when the HUD is magnified. */
-const MAX_HUD_FONT = 18;
 
 export type FruitAtlas = { image: CanvasImageSource; crops: Record<FruitType, { x: number; y: number; w: number; h: number }> };
 
@@ -78,7 +83,9 @@ function glowText(ctx: CanvasRenderingContext2D, text: string, x: number, y: num
 function drawHud(ctx: CanvasRenderingContext2D, s: SnakeState, atlas: FruitAtlas, palette: ArcadePalette, scale: number) {
   // Same GameStats the canvas notifies to React, so both HUDs always match.
   const { score, lives, level } = snakeStats(s);
-  const font = Math.min(10 * scale, MAX_HUD_FONT);
+  // Font and texts come from hud-layout (SPEC 14): ≥ 10 CSS px on phones, texts shortened to fit.
+  const layout = snakeHudLayout({ score, level, mapName: mapFor(level).name, fruitsInMap: s.fruitsInMap }, scale);
+  const { font, box, gap, icon } = layout;
   const mid = HUD_H / 2;
 
   ctx.fillStyle = "#0f0f18";
@@ -89,42 +96,35 @@ function drawHud(ctx: CanvasRenderingContext2D, s: SnakeState, atlas: FruitAtlas
 
   // Laid out by measured widths so the magnified HUD (phones) never overlaps:
   // score on the left, lives on the right, fruit counter before the lives, map name in between.
-  const MARGIN = 12;
-  const SPACING = 16;
   ctx.textAlign = "left";
 
-  const scoreText = "PUNTOS " + String(score).padStart(6, "0");
-  fitFont(ctx, scoreText, font, W * 0.32);
-  glowText(ctx, scoreText, MARGIN, mid, palette.yellow, 6);
-  const scoreEnd = MARGIN + ctx.measureText(scoreText).width;
+  const scoreText = layout.scoreText;
+  fitFont(ctx, scoreText, font, W / 2);
+  glowText(ctx, scoreText, HUD_MARGIN, mid, palette.yellow, 6);
+  const scoreEnd = HUD_MARGIN + ctx.measureText(scoreText).width;
 
   // One green square per life (room for START_LIVES), right-aligned, then the "VIDAS" label.
-  const box = Math.min(10 * scale, 16);
-  const gap = box * 0.4;
   for (let i = 0; i < (lives ?? 0); i++) {
     ctx.fillStyle = palette.green;
-    ctx.fillRect(W - MARGIN - (i + 1) * box - i * gap, mid - box / 2, box, box);
+    ctx.fillRect(W - HUD_MARGIN - (i + 1) * box - i * gap, mid - box / 2, box, box);
   }
   const livesText = "VIDAS";
   ctx.font = `${font}px ${PIXEL}`;
-  const livesLabelEnd = W - MARGIN - 3 * (box + gap) - 4;
+  const livesLabelEnd = W - HUD_MARGIN - livesWidth(box, gap) - LIVES_LABEL_GAP;
   const livesStart = livesLabelEnd - ctx.measureText(livesText).width;
   glowText(ctx, livesText, livesStart, mid, palette.inkDim, 0);
 
-  const fruitsText = `${s.fruitsInMap}/${FRUITS_PER_MAP}`;
-  const icon = Math.min(16 * Math.max(1, scale * 0.8), 24);
-  const fruitsWidth = icon + 4 + ctx.measureText(fruitsText).width;
-  const fruitsStart = livesStart - SPACING - fruitsWidth;
+  const fruitsText = layout.fruitsText;
+  const fruitsWidth = icon + FRUIT_ICON_GAP + ctx.measureText(fruitsText).width;
+  const fruitsStart = livesStart - HUD_SPACING - fruitsWidth;
   drawFruit(ctx, atlas, "apple", fruitsStart, mid - icon / 2, icon);
-  glowText(ctx, fruitsText, fruitsStart + icon + 4, mid, palette.ink, 0);
+  glowText(ctx, fruitsText, fruitsStart + icon + FRUIT_ICON_GAP, mid, palette.ink, 0);
 
-  // The map name is dropped ("MAPA N") when the full text does not fit the space left.
-  const room = fruitsStart - scoreEnd - 2 * SPACING;
-  const fullMap = `MAPA ${level} · ${mapFor(level).name}`;
-  const mapText = ctx.measureText(fullMap).width <= room ? fullMap : `MAPA ${level}`;
+  // fitFont stays as a safety net if the real glyph widths differ from the layout's estimate.
+  const room = fruitsStart - scoreEnd - 2 * HUD_SPACING;
   ctx.textAlign = "center";
-  fitFont(ctx, mapText, font, room);
-  glowText(ctx, mapText, (scoreEnd + fruitsStart) / 2, mid, palette.cyan, 6);
+  fitFont(ctx, layout.mapText, font, room);
+  glowText(ctx, layout.mapText, (scoreEnd + fruitsStart) / 2, mid, palette.cyan, 6);
 }
 
 function drawBoard(ctx: CanvasRenderingContext2D, s: SnakeState, palette: ArcadePalette) {

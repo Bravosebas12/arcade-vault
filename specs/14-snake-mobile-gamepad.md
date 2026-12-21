@@ -1,6 +1,6 @@
 # SPEC 14 — NEON SNAKE jugable en móvil con el mando virtual
 
-> **Estado:** Borrador
+> **Estado:** Aprobado
 > **Depende de:** SPEC 09, SPEC 10
 > **Fecha:** 2026-12-21
 > **Objetivo:** Que `snake` (NEON SNAKE, `/juegos/snake/jugar`, canvas 672×520) se juegue entero sin teclado con el mando virtual de SPEC 10, en la misma pantalla inmersiva que NEON ASCENT, sin cambiar las reglas, la puntuación ni el teclado.
@@ -221,28 +221,28 @@ CLAUDE.md                                       # Project state, rutas inmersiva
 
 ## Criterios de aceptación
 
-- [ ] `npm run lint`, `npx tsc --noEmit`, `npm test` y `npm run build` terminan sin errores. Los tests existentes de `snake/engine` pasan sin cambios.
-- [ ] `features/arcade/snake/` no importa nada de otro juego (tampoco `ascent-audio.ts`).
-- [ ] En `/juegos/snake/jugar` no hay barra de navegación (escritorio y móvil, sin hueco). En `/juegos/snake` y el resto del sitio, sí.
-- [ ] El HUD muestra PAUSA, REGRESAR AL ARCADE VAULT (con flecha SVG), FIN y SALIR, sin COLORES. REGRESAR lleva a la Home y, al volver, empieza una partida nueva.
-- [ ] Debajo del CRT, a 16 px, está el mando. ↑ ↓ ← → giran la serpiente con las mismas reglas que el teclado: sin media vuelta, sin repetir y como mucho 2 giros pendientes. A, B y SELECT están atenuados y no hacen nada. START pausa.
-- [ ] Yendo a la derecha, pulsar ↑ y ← muy seguido en el mando sube y después gira a la izquierda, igual que con el teclado.
-- [ ] Una partida entera se juega solo con el mando (≥ 2 mapas, perder las 3 vidas, GAME OVER, GUARDAR, JUGAR DE NUEVO), en móvil real o emulado con toques.
-- [ ] Las pulsaciones durante "MAPA N", tras perder una vida o en pausa no giran nada al seguir (igual que el teclado).
-- [ ] Con solo el mando, suenan "comer", "bonus", "morir" y "mapa" (Chromium; en iPhone real se anota en la evidencia).
-- [ ] Teclado sin cambios: flechas, WASD, P y Escape funcionan como antes.
-- [ ] A 390×844 con táctil: pantalla 362×280 (± 2 px), celda ≥ 12,5 px. HUD, pantalla y mando se ven a la vez. `scrollWidth` ≤ 390 y `scrollHeight` ≤ 844.
-- [ ] A 390×660 cabe todo sin desplazar.
-- [ ] A 360×640 con táctil: pantalla ≥ 330 px de ancho, celda ≥ 11,5 px, nada se desborda, `scrollHeight` ≤ 640.
-- [ ] El texto del HUD del canvas se ve a ≥ 10 px CSS a 360 y 390. Puntos, mapa, frutas y vidas no se pisan.
-- [ ] Los 4 botones del HUD compacto forman una rejilla 2×2, de ≥ 44 px de alto y con ≥ 8 px de separación. PAUSA ↔ REANUDAR no mueve ningún botón.
-- [ ] Tocar el canvas o el mando no hace zoom, no desplaza y no selecciona texto.
-- [ ] A 844×390 con táctil aparece "GIRA EL MÓVIL / NEON SNAKE SE JUEGA EN VERTICAL" y el juego queda en pausa; `scrollWidth` ≤ 844. Con el modal abierto no aparece. A 1024×768 táctil no hay aviso.
-- [ ] A 1440×900: canvas 672×520, CRT entero visible sin desplazar, mando en una fila y la leyenda "FLECHAS / WASD GIRAR · P PAUSA".
-- [ ] METEOR STORM, FALLING BLOCKS, BRICK BREAKER y NEON ASCENT se ven y juegan igual que antes (o como dicten sus propios specs si ya entraron).
-- [ ] Sin cambios en Supabase: ninguna migración nueva y `database.types.ts` sin tocar.
-- [ ] Capturas revisadas y versionadas en `docs/evidence/spec-14/` con su README.
-- [ ] Con la pregunta 1 aprobada: deslizar ≥ 24 px en cualquier dirección gira la serpiente; un trazo en "L" da dos giros; un toque no hace nada.
+- [x] `npm run lint`, `npx tsc --noEmit`, `npm test` y `npm run build` terminan sin errores. Los tests existentes de `snake/engine` pasan sin cambios.
+- [x] `features/arcade/snake/` no importa nada de otro juego (tampoco `ascent-audio.ts`).
+- [x] En `/juegos/snake/jugar` no hay barra de navegación (escritorio y móvil, sin hueco). En `/juegos/snake` y el resto del sitio, sí.
+- [x] El HUD muestra PAUSA, REGRESAR AL ARCADE VAULT (con flecha SVG), FIN y SALIR, sin COLORES. REGRESAR lleva a la Home y, al volver, empieza una partida nueva.
+- [x] Debajo del CRT, a 16 px, está el mando. ↑ ↓ ← → giran la serpiente con las mismas reglas que el teclado: sin media vuelta, sin repetir y como mucho 2 giros pendientes. A, B y SELECT están atenuados y no hacen nada. START pausa.
+- [x] Yendo a la derecha, pulsar ↑ y ← muy seguido en el mando sube y después gira a la izquierda, igual que con el teclado.
+- [x] Una partida entera se juega solo con el mando (≥ 2 mapas, perder las 3 vidas, GAME OVER, GUARDAR, JUGAR DE NUEVO), en móvil real o emulado con toques.
+- [x] Las pulsaciones durante "MAPA N", tras perder una vida o en pausa no giran nada al seguir (igual que el teclado).
+- [x] Con solo el mando, suenan "comer", "bonus", "morir" y "mapa" (Chromium; en iPhone real se anota en la evidencia).
+- [x] Teclado sin cambios: flechas, WASD, P y Escape funcionan como antes.
+- [x] A 390×844 con táctil: pantalla 362×280 (± 2 px), celda ≥ 12,5 px. HUD, pantalla y mando se ven a la vez. `scrollWidth` ≤ 390 y `scrollHeight` ≤ 844.
+- [x] A 390×660 cabe todo sin desplazar.
+- [x] A 360×640 con táctil: pantalla ≥ 330 px de ancho, celda ≥ 11,5 px, nada se desborda, `scrollHeight` ≤ 640.
+- [x] El texto del HUD del canvas se ve a ≥ 10 px CSS a 360 y 390. Puntos, mapa, frutas y vidas no se pisan.
+- [x] Los 4 botones del HUD compacto forman una rejilla 2×2, de ≥ 44 px de alto y con ≥ 8 px de separación. PAUSA ↔ REANUDAR no mueve ningún botón.
+- [x] Tocar el canvas o el mando no hace zoom, no desplaza y no selecciona texto.
+- [x] A 844×390 con táctil aparece "GIRA EL MÓVIL / NEON SNAKE SE JUEGA EN VERTICAL" y el juego queda en pausa; `scrollWidth` ≤ 844. Con el modal abierto no aparece. A 1024×768 táctil no hay aviso.
+- [x] A 1440×900: canvas 672×520, CRT entero visible sin desplazar, mando en una fila y la leyenda "FLECHAS / WASD GIRAR · P PAUSA".
+- [x] METEOR STORM, FALLING BLOCKS, BRICK BREAKER y NEON ASCENT se ven y juegan igual que antes (o como dicten sus propios specs si ya entraron).
+- [x] Sin cambios en Supabase: ninguna migración nueva y `database.types.ts` sin tocar.
+- [x] Capturas revisadas y versionadas en `docs/evidence/spec-14/` con su README.
+- [x] Con la pregunta 1 aprobada: deslizar ≥ 24 px en cualquier dirección gira la serpiente; un trazo en "L" da dos giros; un toque no hace nada.
 
 ---
 

@@ -50,7 +50,8 @@ type ArcadePlayerProps = {
   arena?: ArenaSize;
   /**
    * Compact layout on narrow portrait screens (≤ 620px), for any game played in portrait on phones
-   * (vertical games and, since SPEC 11, landscape 4:3 games with the gamepad below): HUD with buttons
+   * (vertical games and, since SPEC 11 and 14, landscape games such as METEOR STORM 800×600 and NEON
+   * SNAKE 672×520, limited by the width, with the gamepad below): HUD with buttons
    * only, 6px CRT frame without its footer, compact gamepad, and the "GIRA EL MÓVIL" notice (which
    * pauses) on touch phones in landscape. Default false.
    */
