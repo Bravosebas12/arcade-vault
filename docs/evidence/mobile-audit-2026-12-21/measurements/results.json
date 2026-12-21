@@ -1,0 +1,4851 @@
+{
+  "games": {
+    "asteroids": {
+      "mobile-390": {
+        "initial": {
+          "vw": 390,
+          "vh": 844,
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "nav": false,
+          "footer": false,
+          "canvas": {
+            "x": 14,
+            "y": 136,
+            "w": 362,
+            "h": 271.5,
+            "right": 376,
+            "bottom": 407.5
+          },
+          "canvasVisible": true,
+          "crt": {
+            "x": 8,
+            "y": 130,
+            "w": 374,
+            "h": 283.5,
+            "right": 382,
+            "bottom": 413.5
+          },
+          "hud": {
+            "x": 8,
+            "y": 8,
+            "w": 374,
+            "h": 114,
+            "right": 382,
+            "bottom": 122
+          },
+          "pad": {
+            "x": 8,
+            "y": 429.5,
+            "w": 374,
+            "h": 178,
+            "right": 382,
+            "bottom": 607.5
+          },
+          "padCompact": true,
+          "hudBtns": [
+            {
+              "text": "PAUSA",
+              "visibleText": "PAUSA",
+              "x": 17,
+              "y": 17,
+              "w": 174,
+              "h": 44,
+              "right": 191,
+              "bottom": 61,
+              "fontSize": "10px"
+            },
+            {
+              "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+              "visibleText": "ARCADE VAULT",
+              "x": 199,
+              "y": 17,
+              "w": 174,
+              "h": 44,
+              "right": 373,
+              "bottom": 61,
+              "fontSize": "10px"
+            },
+            {
+              "text": "FIN",
+              "visibleText": "FIN",
+              "x": 17,
+              "y": 69,
+              "w": 174,
+              "h": 44,
+              "right": 191,
+              "bottom": 113,
+              "fontSize": "10px"
+            },
+            {
+              "text": "SALIR",
+              "visibleText": "SALIR",
+              "x": 199,
+              "y": 69,
+              "w": 174,
+              "h": 44,
+              "right": 373,
+              "bottom": 113,
+              "fontSize": "10px"
+            }
+          ],
+          "padBtns": [
+            {
+              "label": "Acelerar",
+              "disabled": false,
+              "x": 72,
+              "y": 446.5,
+              "w": 46,
+              "h": 46,
+              "right": 118,
+              "bottom": 492.5
+            },
+            {
+              "label": "Girar a la izquierda",
+              "disabled": false,
+              "x": 23,
+              "y": 495.5,
+              "w": 46,
+              "h": 46,
+              "right": 69,
+              "bottom": 541.5
+            },
+            {
+              "label": "Girar a la derecha",
+              "disabled": false,
+              "x": 121,
+              "y": 495.5,
+              "w": 46,
+              "h": 46,
+              "right": 167,
+              "bottom": 541.5
+            },
+            {
+              "label": "Abajo",
+              "disabled": true,
+              "x": 72,
+              "y": 544.5,
+              "w": 46,
+              "h": 46,
+              "right": 118,
+              "bottom": 590.5
+            },
+            {
+              "label": "Acelerar",
+              "disabled": false,
+              "x": 223,
+              "y": 486.5,
+              "w": 64,
+              "h": 64,
+              "right": 287,
+              "bottom": 550.5
+            },
+            {
+              "label": "Disparar",
+              "disabled": false,
+              "x": 303,
+              "y": 486.5,
+              "w": 64,
+              "h": 64,
+              "right": 367,
+              "bottom": 550.5
+            }
+          ],
+          "notice": null,
+          "pauseText": "PAUSA",
+          "overflow": []
+        },
+        "smoke": {
+          "button": "Girar a la izquierda",
+          "baselineChangedPx": 0,
+          "inputChangedPx": 332,
+          "pass": true
+        },
+        "pauseByTouch": "REANUDAR",
+        "modal": {
+          "modal": {
+            "x": 20,
+            "y": 209.8,
+            "w": 350,
+            "h": 424.5,
+            "right": 370,
+            "bottom": 634.3
+          },
+          "input": {
+            "x": 39,
+            "y": 418.3,
+            "w": 312,
+            "h": 23,
+            "right": 351,
+            "bottom": 441.3,
+            "fontSize": "16px"
+          },
+          "buttons": [
+            {
+              "text": "GUARDAR PUNTUACIÓN",
+              "x": 39,
+              "y": 449.3,
+              "w": 312,
+              "h": 44,
+              "right": 351,
+              "bottom": 493.3
+            },
+            {
+              "text": "JUGAR DE NUEVO",
+              "x": 39,
+              "y": 511.3,
+              "w": 312,
+              "h": 44,
+              "right": 351,
+              "bottom": 555.3
+            },
+            {
+              "text": "VOLVER AL VAULT",
+              "x": 39,
+              "y": 565.3,
+              "w": 312,
+              "h": 44,
+              "right": 351,
+              "bottom": 609.3
+            }
+          ],
+          "scrollWidth": 390
+        }
+      },
+      "mobile-360": {
+        "initial": {
+          "vw": 360,
+          "vh": 640,
+          "scrollWidth": 360,
+          "scrollHeight": 640,
+          "nav": false,
+          "footer": false,
+          "canvas": {
+            "x": 14,
+            "y": 136,
+            "w": 332,
+            "h": 249,
+            "right": 346,
+            "bottom": 385
+          },
+          "canvasVisible": true,
+          "crt": {
+            "x": 8,
+            "y": 130,
+            "w": 344,
+            "h": 261,
+            "right": 352,
+            "bottom": 391
+          },
+          "hud": {
+            "x": 8,
+            "y": 8,
+            "w": 344,
+            "h": 114,
+            "right": 352,
+            "bottom": 122
+          },
+          "pad": {
+            "x": 8,
+            "y": 407,
+            "w": 344,
+            "h": 178,
+            "right": 352,
+            "bottom": 585
+          },
+          "padCompact": true,
+          "hudBtns": [
+            {
+              "text": "PAUSA",
+              "visibleText": "PAUSA",
+              "x": 17,
+              "y": 17,
+              "w": 159,
+              "h": 44,
+              "right": 176,
+              "bottom": 61,
+              "fontSize": "10px"
+            },
+            {
+              "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+              "visibleText": "ARCADE VAULT",
+              "x": 184,
+              "y": 17,
+              "w": 159,
+              "h": 44,
+              "right": 343,
+              "bottom": 61,
+              "fontSize": "10px"
+            },
+            {
+              "text": "FIN",
+              "visibleText": "FIN",
+              "x": 17,
+              "y": 69,
+              "w": 159,
+              "h": 44,
+              "right": 176,
+              "bottom": 113,
+              "fontSize": "10px"
+            },
+            {
+              "text": "SALIR",
+              "visibleText": "SALIR",
+              "x": 184,
+              "y": 69,
+              "w": 159,
+              "h": 44,
+              "right": 343,
+              "bottom": 113,
+              "fontSize": "10px"
+            }
+          ],
+          "padBtns": [
+            {
+              "label": "Acelerar",
+              "disabled": false,
+              "x": 72,
+              "y": 424,
+              "w": 46,
+              "h": 46,
+              "right": 118,
+              "bottom": 470
+            },
+            {
+              "label": "Girar a la izquierda",
+              "disabled": false,
+              "x": 23,
+              "y": 473,
+              "w": 46,
+              "h": 46,
+              "right": 69,
+              "bottom": 519
+            },
+            {
+              "label": "Girar a la derecha",
+              "disabled": false,
+              "x": 121,
+              "y": 473,
+              "w": 46,
+              "h": 46,
+              "right": 167,
+              "bottom": 519
+            },
+            {
+              "label": "Abajo",
+              "disabled": true,
+              "x": 72,
+              "y": 522,
+              "w": 46,
+              "h": 46,
+              "right": 118,
+              "bottom": 568
+            },
+            {
+              "label": "Acelerar",
+              "disabled": false,
+              "x": 193,
+              "y": 464,
+              "w": 64,
+              "h": 64,
+              "right": 257,
+              "bottom": 528
+            },
+            {
+              "label": "Disparar",
+              "disabled": false,
+              "x": 273,
+              "y": 464,
+              "w": 64,
+              "h": 64,
+              "right": 337,
+              "bottom": 528
+            }
+          ],
+          "notice": null,
+          "pauseText": "PAUSA",
+          "overflow": []
+        }
+      },
+      "mobile-844": {
+        "initial": {
+          "vw": 844,
+          "vh": 390,
+          "scrollWidth": 844,
+          "scrollHeight": 989,
+          "nav": false,
+          "footer": false,
+          "canvas": {
+            "x": 262,
+            "y": 204,
+            "w": 320,
+            "h": 240,
+            "right": 582,
+            "bottom": 444
+          },
+          "canvasVisible": false,
+          "crt": {
+            "x": 238,
+            "y": 180,
+            "w": 368,
+            "h": 352.4,
+            "right": 606,
+            "bottom": 532.4
+          },
+          "hud": {
+            "x": 24,
+            "y": 32,
+            "w": 796,
+            "h": 130,
+            "right": 820,
+            "bottom": 162
+          },
+          "pad": {
+            "x": 24,
+            "y": 548.4,
+            "w": 796,
+            "h": 344.8,
+            "right": 820,
+            "bottom": 893.2
+          },
+          "padCompact": true,
+          "hudBtns": [
+            {
+              "text": "REANUDAR",
+              "visibleText": "REANUDAR",
+              "x": 43,
+              "y": 106,
+              "w": 134.8,
+              "h": 41,
+              "right": 177.8,
+              "bottom": 147,
+              "fontSize": "10px"
+            },
+            {
+              "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+              "visibleText": "REGRESAR AL ARCADE VAULT",
+              "x": 187.8,
+              "y": 106,
+              "w": 337.9,
+              "h": 41,
+              "right": 525.7,
+              "bottom": 147,
+              "fontSize": "10px"
+            },
+            {
+              "text": "FIN",
+              "visibleText": "FIN",
+              "x": 535.7,
+              "y": 106,
+              "w": 76.8,
+              "h": 41,
+              "right": 612.5,
+              "bottom": 147,
+              "fontSize": "10px"
+            },
+            {
+              "text": "SALIR",
+              "visibleText": "SALIR",
+              "x": 622.5,
+              "y": 106,
+              "w": 100,
+              "h": 41,
+              "right": 722.5,
+              "bottom": 147,
+              "fontSize": "10px"
+            }
+          ],
+          "padBtns": [
+            {
+              "label": "Acelerar",
+              "disabled": false,
+              "x": 130,
+              "y": 633.6,
+              "w": 50,
+              "h": 50,
+              "right": 180,
+              "bottom": 683.6
+            },
+            {
+              "label": "Girar a la izquierda",
+              "disabled": false,
+              "x": 77,
+              "y": 686.6,
+              "w": 50,
+              "h": 50,
+              "right": 127,
+              "bottom": 736.6
+            },
+            {
+              "label": "Girar a la derecha",
+              "disabled": false,
+              "x": 183,
+              "y": 686.6,
+              "w": 50,
+              "h": 50,
+              "right": 233,
+              "bottom": 736.6
+            },
+            {
+              "label": "Abajo",
+              "disabled": true,
+              "x": 130,
+              "y": 739.6,
+              "w": 50,
+              "h": 50,
+              "right": 180,
+              "bottom": 789.6
+            },
+            {
+              "label": "Cambiar colores",
+              "disabled": true,
+              "x": 363.6,
+              "y": 664.1,
+              "w": 116.8,
+              "h": 31.5,
+              "right": 480.4,
+              "bottom": 695.6
+            },
+            {
+              "label": "Pausa",
+              "disabled": false,
+              "x": 369,
+              "y": 705.6,
+              "w": 106,
+              "h": 31.5,
+              "right": 475,
+              "bottom": 737.1
+            },
+            {
+              "label": "Acelerar",
+              "disabled": false,
+              "x": 597,
+              "y": 674.6,
+              "w": 74,
+              "h": 74,
+              "right": 671,
+              "bottom": 748.6
+            },
+            {
+              "label": "Disparar",
+              "disabled": false,
+              "x": 693,
+              "y": 674.6,
+              "w": 74,
+              "h": 74,
+              "right": 767,
+              "bottom": 748.6
+            }
+          ],
+          "notice": "GIRA EL MÓVIL METEOR STORM SE JUEGA EN VERTICAL",
+          "pauseText": "REANUDAR",
+          "overflow": []
+        },
+        "landscape": {
+          "notice": "GIRA EL MÓVIL METEOR STORM SE JUEGA EN VERTICAL",
+          "pauseText": "REANUDAR",
+          "orientation": "landscape-primary"
+        }
+      },
+      "desktop-1440": {
+        "initial": {
+          "vw": 1440,
+          "vh": 900,
+          "scrollWidth": 1440,
+          "scrollHeight": 1311,
+          "nav": false,
+          "footer": false,
+          "canvas": {
+            "x": 320,
+            "y": 204,
+            "w": 800,
+            "h": 600,
+            "right": 1120,
+            "bottom": 804
+          },
+          "canvasVisible": true,
+          "crt": {
+            "x": 296,
+            "y": 180,
+            "w": 848,
+            "h": 674,
+            "right": 1144,
+            "bottom": 854
+          },
+          "hud": {
+            "x": 194,
+            "y": 32,
+            "w": 1052,
+            "h": 130,
+            "right": 1246,
+            "bottom": 162
+          },
+          "pad": {
+            "x": 194,
+            "y": 870,
+            "w": 1052,
+            "h": 344.8,
+            "right": 1246,
+            "bottom": 1214.8
+          },
+          "padCompact": true,
+          "hudBtns": [
+            {
+              "text": "PAUSA",
+              "visibleText": "PAUSA",
+              "x": 213,
+              "y": 106,
+              "w": 100,
+              "h": 41,
+              "right": 313,
+              "bottom": 147,
+              "fontSize": "10px"
+            },
+            {
+              "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+              "visibleText": "REGRESAR AL ARCADE VAULT",
+              "x": 323,
+              "y": 106,
+              "w": 337.9,
+              "h": 41,
+              "right": 660.9,
+              "bottom": 147,
+              "fontSize": "10px"
+            },
+            {
+              "text": "FIN",
+              "visibleText": "FIN",
+              "x": 670.9,
+              "y": 106,
+              "w": 76.8,
+              "h": 41,
+              "right": 747.7,
+              "bottom": 147,
+              "fontSize": "10px"
+            },
+            {
+              "text": "SALIR",
+              "visibleText": "SALIR",
+              "x": 757.7,
+              "y": 106,
+              "w": 100,
+              "h": 41,
+              "right": 857.7,
+              "bottom": 147,
+              "fontSize": "10px"
+            }
+          ],
+          "padBtns": [
+            {
+              "label": "Acelerar",
+              "disabled": false,
+              "x": 428,
+              "y": 955.3,
+              "w": 50,
+              "h": 50,
+              "right": 478,
+              "bottom": 1005.3
+            },
+            {
+              "label": "Girar a la izquierda",
+              "disabled": false,
+              "x": 375,
+              "y": 1008.3,
+              "w": 50,
+              "h": 50,
+              "right": 425,
+              "bottom": 1058.3
+            },
+            {
+              "label": "Girar a la derecha",
+              "disabled": false,
+              "x": 481,
+              "y": 1008.3,
+              "w": 50,
+              "h": 50,
+              "right": 531,
+              "bottom": 1058.3
+            },
+            {
+              "label": "Abajo",
+              "disabled": true,
+              "x": 428,
+              "y": 1061.3,
+              "w": 50,
+              "h": 50,
+              "right": 478,
+              "bottom": 1111.3
+            },
+            {
+              "label": "Cambiar colores",
+              "disabled": true,
+              "x": 661.6,
+              "y": 985.8,
+              "w": 116.8,
+              "h": 31.5,
+              "right": 778.4,
+              "bottom": 1017.3
+            },
+            {
+              "label": "Pausa",
+              "disabled": false,
+              "x": 667,
+              "y": 1027.3,
+              "w": 106,
+              "h": 31.5,
+              "right": 773,
+              "bottom": 1058.8
+            },
+            {
+              "label": "Acelerar",
+              "disabled": false,
+              "x": 895,
+              "y": 996.3,
+              "w": 74,
+              "h": 74,
+              "right": 969,
+              "bottom": 1070.3
+            },
+            {
+              "label": "Disparar",
+              "disabled": false,
+              "x": 991,
+              "y": 996.3,
+              "w": 74,
+              "h": 74,
+              "right": 1065,
+              "bottom": 1070.3
+            }
+          ],
+          "notice": null,
+          "pauseText": "PAUSA",
+          "overflow": []
+        }
+      }
+    },
+    "falling-blocks": {
+      "mobile-390": {
+        "initial": {
+          "vw": 390,
+          "vh": 844,
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "nav": false,
+          "footer": false,
+          "canvas": {
+            "x": 23.5,
+            "y": 136,
+            "w": 343,
+            "h": 490,
+            "right": 366.5,
+            "bottom": 626
+          },
+          "canvasVisible": true,
+          "crt": {
+            "x": 17.5,
+            "y": 130,
+            "w": 355,
+            "h": 502,
+            "right": 372.5,
+            "bottom": 632
+          },
+          "hud": {
+            "x": 8,
+            "y": 8,
+            "w": 374,
+            "h": 114,
+            "right": 382,
+            "bottom": 122
+          },
+          "pad": {
+            "x": 8,
+            "y": 648,
+            "w": 374,
+            "h": 178,
+            "right": 382,
+            "bottom": 826
+          },
+          "padCompact": true,
+          "hudBtns": [
+            {
+              "text": "PAUSA",
+              "visibleText": "PAUSA",
+              "x": 17,
+              "y": 17,
+              "w": 174,
+              "h": 44,
+              "right": 191,
+              "bottom": 61,
+              "fontSize": "10px"
+            },
+            {
+              "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+              "visibleText": "ARCADE VAULT",
+              "x": 199,
+              "y": 17,
+              "w": 174,
+              "h": 44,
+              "right": 373,
+              "bottom": 61,
+              "fontSize": "10px"
+            },
+            {
+              "text": "FIN",
+              "visibleText": "FIN",
+              "x": 17,
+              "y": 69,
+              "w": 174,
+              "h": 44,
+              "right": 191,
+              "bottom": 113,
+              "fontSize": "10px"
+            },
+            {
+              "text": "SALIR",
+              "visibleText": "SALIR",
+              "x": 199,
+              "y": 69,
+              "w": 174,
+              "h": 44,
+              "right": 373,
+              "bottom": 113,
+              "fontSize": "10px"
+            }
+          ],
+          "padBtns": [
+            {
+              "label": "Rotar",
+              "disabled": false,
+              "x": 72,
+              "y": 665,
+              "w": 46,
+              "h": 46,
+              "right": 118,
+              "bottom": 711
+            },
+            {
+              "label": "Mover a la izquierda",
+              "disabled": false,
+              "x": 23,
+              "y": 714,
+              "w": 46,
+              "h": 46,
+              "right": 69,
+              "bottom": 760
+            },
+            {
+              "label": "Mover a la derecha",
+              "disabled": false,
+              "x": 121,
+              "y": 714,
+              "w": 46,
+              "h": 46,
+              "right": 167,
+              "bottom": 760
+            },
+            {
+              "label": "Bajar",
+              "disabled": false,
+              "x": 72,
+              "y": 763,
+              "w": 46,
+              "h": 46,
+              "right": 118,
+              "bottom": 809
+            },
+            {
+              "label": "Caída rápida",
+              "disabled": false,
+              "x": 223,
+              "y": 705,
+              "w": 64,
+              "h": 64,
+              "right": 287,
+              "bottom": 769
+            },
+            {
+              "label": "Rotar",
+              "disabled": false,
+              "x": 303,
+              "y": 705,
+              "w": 64,
+              "h": 64,
+              "right": 367,
+              "bottom": 769
+            }
+          ],
+          "notice": null,
+          "pauseText": "PAUSA",
+          "overflow": []
+        },
+        "smoke": {
+          "button": "Caída rápida",
+          "baselineChangedPx": 0,
+          "inputChangedPx": 6272,
+          "pass": true
+        },
+        "pauseByTouch": "REANUDAR",
+        "modal": {
+          "modal": {
+            "x": 20,
+            "y": 209.8,
+            "w": 350,
+            "h": 424.5,
+            "right": 370,
+            "bottom": 634.3
+          },
+          "input": {
+            "x": 39,
+            "y": 418.3,
+            "w": 312,
+            "h": 23,
+            "right": 351,
+            "bottom": 441.3,
+            "fontSize": "16px"
+          },
+          "buttons": [
+            {
+              "text": "GUARDAR PUNTUACIÓN",
+              "x": 39,
+              "y": 449.3,
+              "w": 312,
+              "h": 44,
+              "right": 351,
+              "bottom": 493.3
+            },
+            {
+              "text": "JUGAR DE NUEVO",
+              "x": 39,
+              "y": 511.3,
+              "w": 312,
+              "h": 44,
+              "right": 351,
+              "bottom": 555.3
+            },
+            {
+              "text": "VOLVER AL VAULT",
+              "x": 39,
+              "y": 565.3,
+              "w": 312,
+              "h": 44,
+              "right": 351,
+              "bottom": 609.3
+            }
+          ],
+          "scrollWidth": 390
+        }
+      },
+      "mobile-360": {
+        "initial": {
+          "vw": 360,
+          "vh": 640,
+          "scrollWidth": 360,
+          "scrollHeight": 640,
+          "nav": false,
+          "footer": false,
+          "canvas": {
+            "x": 79.9,
+            "y": 136,
+            "w": 200.2,
+            "h": 286,
+            "right": 280.1,
+            "bottom": 422
+          },
+          "canvasVisible": true,
+          "crt": {
+            "x": 73.9,
+            "y": 130,
+            "w": 212.2,
+            "h": 298,
+            "right": 286.1,
+            "bottom": 428
+          },
+          "hud": {
+            "x": 8,
+            "y": 8,
+            "w": 344,
+            "h": 114,
+            "right": 352,
+            "bottom": 122
+          },
+          "pad": {
+            "x": 8,
+            "y": 444,
+            "w": 344,
+            "h": 178,
+            "right": 352,
+            "bottom": 622
+          },
+          "padCompact": true,
+          "hudBtns": [
+            {
+              "text": "PAUSA",
+              "visibleText": "PAUSA",
+              "x": 17,
+              "y": 17,
+              "w": 159,
+              "h": 44,
+              "right": 176,
+              "bottom": 61,
+              "fontSize": "10px"
+            },
+            {
+              "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+              "visibleText": "ARCADE VAULT",
+              "x": 184,
+              "y": 17,
+              "w": 159,
+              "h": 44,
+              "right": 343,
+              "bottom": 61,
+              "fontSize": "10px"
+            },
+            {
+              "text": "FIN",
+              "visibleText": "FIN",
+              "x": 17,
+              "y": 69,
+              "w": 159,
+              "h": 44,
+              "right": 176,
+              "bottom": 113,
+              "fontSize": "10px"
+            },
+            {
+              "text": "SALIR",
+              "visibleText": "SALIR",
+              "x": 184,
+              "y": 69,
+              "w": 159,
+              "h": 44,
+              "right": 343,
+              "bottom": 113,
+              "fontSize": "10px"
+            }
+          ],
+          "padBtns": [
+            {
+              "label": "Rotar",
+              "disabled": false,
+              "x": 72,
+              "y": 461,
+              "w": 46,
+              "h": 46,
+              "right": 118,
+              "bottom": 507
+            },
+            {
+              "label": "Mover a la izquierda",
+              "disabled": false,
+              "x": 23,
+              "y": 510,
+              "w": 46,
+              "h": 46,
+              "right": 69,
+              "bottom": 556
+            },
+            {
+              "label": "Mover a la derecha",
+              "disabled": false,
+              "x": 121,
+              "y": 510,
+              "w": 46,
+              "h": 46,
+              "right": 167,
+              "bottom": 556
+            },
+            {
+              "label": "Bajar",
+              "disabled": false,
+              "x": 72,
+              "y": 559,
+              "w": 46,
+              "h": 46,
+              "right": 118,
+              "bottom": 605
+            },
+            {
+              "label": "Caída rápida",
+              "disabled": false,
+              "x": 193,
+              "y": 501,
+              "w": 64,
+              "h": 64,
+              "right": 257,
+              "bottom": 565
+            },
+            {
+              "label": "Rotar",
+              "disabled": false,
+              "x": 273,
+              "y": 501,
+              "w": 64,
+              "h": 64,
+              "right": 337,
+              "bottom": 565
+            }
+          ],
+          "notice": null,
+          "pauseText": "PAUSA",
+          "overflow": []
+        }
+      },
+      "mobile-844": {
+        "initial": {
+          "vw": 844,
+          "vh": 390,
+          "scrollWidth": 844,
+          "scrollHeight": 989,
+          "nav": false,
+          "footer": false,
+          "canvas": {
+            "x": 338,
+            "y": 204,
+            "w": 168,
+            "h": 240,
+            "right": 506,
+            "bottom": 444
+          },
+          "canvasVisible": false,
+          "crt": {
+            "x": 314,
+            "y": 180,
+            "w": 216,
+            "h": 352.4,
+            "right": 530,
+            "bottom": 532.4
+          },
+          "hud": {
+            "x": 24,
+            "y": 32,
+            "w": 796,
+            "h": 130,
+            "right": 820,
+            "bottom": 162
+          },
+          "pad": {
+            "x": 24,
+            "y": 548.4,
+            "w": 796,
+            "h": 344.8,
+            "right": 820,
+            "bottom": 893.2
+          },
+          "padCompact": true,
+          "hudBtns": [
+            {
+              "text": "REANUDAR",
+              "visibleText": "REANUDAR",
+              "x": 43,
+              "y": 106,
+              "w": 134.8,
+              "h": 41,
+              "right": 177.8,
+              "bottom": 147,
+              "fontSize": "10px"
+            },
+            {
+              "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+              "visibleText": "REGRESAR AL ARCADE VAULT",
+              "x": 187.8,
+              "y": 106,
+              "w": 337.9,
+              "h": 41,
+              "right": 525.7,
+              "bottom": 147,
+              "fontSize": "10px"
+            },
+            {
+              "text": "FIN",
+              "visibleText": "FIN",
+              "x": 535.7,
+              "y": 106,
+              "w": 76.8,
+              "h": 41,
+              "right": 612.5,
+              "bottom": 147,
+              "fontSize": "10px"
+            },
+            {
+              "text": "SALIR",
+              "visibleText": "SALIR",
+              "x": 622.5,
+              "y": 106,
+              "w": 100,
+              "h": 41,
+              "right": 722.5,
+              "bottom": 147,
+              "fontSize": "10px"
+            }
+          ],
+          "padBtns": [
+            {
+              "label": "Rotar",
+              "disabled": false,
+              "x": 130,
+              "y": 633.6,
+              "w": 50,
+              "h": 50,
+              "right": 180,
+              "bottom": 683.6
+            },
+            {
+              "label": "Mover a la izquierda",
+              "disabled": false,
+              "x": 77,
+              "y": 686.6,
+              "w": 50,
+              "h": 50,
+              "right": 127,
+              "bottom": 736.6
+            },
+            {
+              "label": "Mover a la derecha",
+              "disabled": false,
+              "x": 183,
+              "y": 686.6,
+              "w": 50,
+              "h": 50,
+              "right": 233,
+              "bottom": 736.6
+            },
+            {
+              "label": "Bajar",
+              "disabled": false,
+              "x": 130,
+              "y": 739.6,
+              "w": 50,
+              "h": 50,
+              "right": 180,
+              "bottom": 789.6
+            },
+            {
+              "label": "Cambiar colores",
+              "disabled": true,
+              "x": 363.6,
+              "y": 664.1,
+              "w": 116.8,
+              "h": 31.5,
+              "right": 480.4,
+              "bottom": 695.6
+            },
+            {
+              "label": "Pausa",
+              "disabled": false,
+              "x": 369,
+              "y": 705.6,
+              "w": 106,
+              "h": 31.5,
+              "right": 475,
+              "bottom": 737.1
+            },
+            {
+              "label": "Caída rápida",
+              "disabled": false,
+              "x": 597,
+              "y": 674.6,
+              "w": 74,
+              "h": 74,
+              "right": 671,
+              "bottom": 748.6
+            },
+            {
+              "label": "Rotar",
+              "disabled": false,
+              "x": 693,
+              "y": 674.6,
+              "w": 74,
+              "h": 74,
+              "right": 767,
+              "bottom": 748.6
+            }
+          ],
+          "notice": "GIRA EL MÓVIL FALLING BLOCKS SE JUEGA EN VERTICAL",
+          "pauseText": "REANUDAR",
+          "overflow": []
+        },
+        "landscape": {
+          "notice": "GIRA EL MÓVIL FALLING BLOCKS SE JUEGA EN VERTICAL",
+          "pauseText": "REANUDAR",
+          "orientation": "landscape-primary"
+        }
+      },
+      "desktop-1440": {
+        "initial": {
+          "vw": 1440,
+          "vh": 900,
+          "scrollWidth": 1440,
+          "scrollHeight": 1273,
+          "nav": false,
+          "footer": false,
+          "canvas": {
+            "x": 510,
+            "y": 147,
+            "w": 420,
+            "h": 600,
+            "right": 930,
+            "bottom": 747
+          },
+          "canvasVisible": true,
+          "crt": {
+            "x": 486,
+            "y": 123,
+            "w": 468,
+            "h": 693.6,
+            "right": 954,
+            "bottom": 816.6
+          },
+          "hud": {
+            "x": 194,
+            "y": 32,
+            "w": 1052,
+            "h": 73,
+            "right": 1246,
+            "bottom": 105
+          },
+          "pad": {
+            "x": 194,
+            "y": 832.6,
+            "w": 1052,
+            "h": 344.8,
+            "right": 1246,
+            "bottom": 1177.4
+          },
+          "padCompact": true,
+          "hudBtns": [
+            {
+              "text": "PAUSA",
+              "visibleText": "PAUSA",
+              "x": 582.3,
+              "y": 48,
+              "w": 100,
+              "h": 41,
+              "right": 682.3,
+              "bottom": 89,
+              "fontSize": "10px"
+            },
+            {
+              "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+              "visibleText": "REGRESAR AL ARCADE VAULT",
+              "x": 692.3,
+              "y": 48,
+              "w": 337.9,
+              "h": 41,
+              "right": 1030.2,
+              "bottom": 89,
+              "fontSize": "10px"
+            },
+            {
+              "text": "FIN",
+              "visibleText": "FIN",
+              "x": 1040.2,
+              "y": 48,
+              "w": 76.8,
+              "h": 41,
+              "right": 1117,
+              "bottom": 89,
+              "fontSize": "10px"
+            },
+            {
+              "text": "SALIR",
+              "visibleText": "SALIR",
+              "x": 1127,
+              "y": 48,
+              "w": 100,
+              "h": 41,
+              "right": 1227,
+              "bottom": 89,
+              "fontSize": "10px"
+            }
+          ],
+          "padBtns": [
+            {
+              "label": "Rotar",
+              "disabled": false,
+              "x": 428,
+              "y": 917.8,
+              "w": 50,
+              "h": 50,
+              "right": 478,
+              "bottom": 967.8
+            },
+            {
+              "label": "Mover a la izquierda",
+              "disabled": false,
+              "x": 375,
+              "y": 970.8,
+              "w": 50,
+              "h": 50,
+              "right": 425,
+              "bottom": 1020.8
+            },
+            {
+              "label": "Mover a la derecha",
+              "disabled": false,
+              "x": 481,
+              "y": 970.8,
+              "w": 50,
+              "h": 50,
+              "right": 531,
+              "bottom": 1020.8
+            },
+            {
+              "label": "Bajar",
+              "disabled": false,
+              "x": 428,
+              "y": 1023.8,
+              "w": 50,
+              "h": 50,
+              "right": 478,
+              "bottom": 1073.8
+            },
+            {
+              "label": "Cambiar colores",
+              "disabled": true,
+              "x": 661.6,
+              "y": 948.3,
+              "w": 116.8,
+              "h": 31.5,
+              "right": 778.4,
+              "bottom": 979.8
+            },
+            {
+              "label": "Pausa",
+              "disabled": false,
+              "x": 667,
+              "y": 989.8,
+              "w": 106,
+              "h": 31.5,
+              "right": 773,
+              "bottom": 1021.3
+            },
+            {
+              "label": "Caída rápida",
+              "disabled": false,
+              "x": 895,
+              "y": 958.8,
+              "w": 74,
+              "h": 74,
+              "right": 969,
+              "bottom": 1032.8
+            },
+            {
+              "label": "Rotar",
+              "disabled": false,
+              "x": 991,
+              "y": 958.8,
+              "w": 74,
+              "h": 74,
+              "right": 1065,
+              "bottom": 1032.8
+            }
+          ],
+          "notice": null,
+          "pauseText": "PAUSA",
+          "overflow": []
+        }
+      }
+    },
+    "brick-breaker": {
+      "mobile-390": {
+        "initial": {
+          "vw": 390,
+          "vh": 844,
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "nav": false,
+          "footer": false,
+          "canvas": {
+            "x": 14,
+            "y": 136,
+            "w": 362,
+            "h": 271.5,
+            "right": 376,
+            "bottom": 407.5
+          },
+          "canvasVisible": true,
+          "crt": {
+            "x": 8,
+            "y": 130,
+            "w": 374,
+            "h": 283.5,
+            "right": 382,
+            "bottom": 413.5
+          },
+          "hud": {
+            "x": 8,
+            "y": 8,
+            "w": 374,
+            "h": 114,
+            "right": 382,
+            "bottom": 122
+          },
+          "pad": {
+            "x": 8,
+            "y": 429.5,
+            "w": 374,
+            "h": 178,
+            "right": 382,
+            "bottom": 607.5
+          },
+          "padCompact": true,
+          "hudBtns": [
+            {
+              "text": "PAUSA",
+              "visibleText": "PAUSA",
+              "x": 17,
+              "y": 17,
+              "w": 174,
+              "h": 44,
+              "right": 191,
+              "bottom": 61,
+              "fontSize": "10px"
+            },
+            {
+              "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+              "visibleText": "ARCADE VAULT",
+              "x": 199,
+              "y": 17,
+              "w": 174,
+              "h": 44,
+              "right": 373,
+              "bottom": 61,
+              "fontSize": "10px"
+            },
+            {
+              "text": "FIN",
+              "visibleText": "FIN",
+              "x": 17,
+              "y": 69,
+              "w": 174,
+              "h": 44,
+              "right": 191,
+              "bottom": 113,
+              "fontSize": "10px"
+            },
+            {
+              "text": "SALIR",
+              "visibleText": "SALIR",
+              "x": 199,
+              "y": 69,
+              "w": 174,
+              "h": 44,
+              "right": 373,
+              "bottom": 113,
+              "fontSize": "10px"
+            }
+          ],
+          "padBtns": [
+            {
+              "label": "Arriba",
+              "disabled": true,
+              "x": 72,
+              "y": 446.5,
+              "w": 46,
+              "h": 46,
+              "right": 118,
+              "bottom": 492.5
+            },
+            {
+              "label": "Mover la pala a la izquierda",
+              "disabled": false,
+              "x": 23,
+              "y": 495.5,
+              "w": 46,
+              "h": 46,
+              "right": 69,
+              "bottom": 541.5
+            },
+            {
+              "label": "Mover la pala a la derecha",
+              "disabled": false,
+              "x": 121,
+              "y": 495.5,
+              "w": 46,
+              "h": 46,
+              "right": 167,
+              "bottom": 541.5
+            },
+            {
+              "label": "Abajo",
+              "disabled": true,
+              "x": 72,
+              "y": 544.5,
+              "w": 46,
+              "h": 46,
+              "right": 118,
+              "bottom": 590.5
+            },
+            {
+              "label": "Botón B",
+              "disabled": true,
+              "x": 223,
+              "y": 486.5,
+              "w": 64,
+              "h": 64,
+              "right": 287,
+              "bottom": 550.5
+            },
+            {
+              "label": "Botón A",
+              "disabled": true,
+              "x": 303,
+              "y": 486.5,
+              "w": 64,
+              "h": 64,
+              "right": 367,
+              "bottom": 550.5
+            }
+          ],
+          "notice": null,
+          "pauseText": "PAUSA",
+          "overflow": []
+        },
+        "smoke": {
+          "button": "Mover la pala a la izquierda",
+          "baselineChangedPx": 0,
+          "inputChangedPx": 1372,
+          "pass": true
+        },
+        "pauseByTouch": "REANUDAR",
+        "modal": {
+          "modal": {
+            "x": 20,
+            "y": 209.8,
+            "w": 350,
+            "h": 424.5,
+            "right": 370,
+            "bottom": 634.3
+          },
+          "input": {
+            "x": 39,
+            "y": 418.3,
+            "w": 312,
+            "h": 23,
+            "right": 351,
+            "bottom": 441.3,
+            "fontSize": "16px"
+          },
+          "buttons": [
+            {
+              "text": "GUARDAR PUNTUACIÓN",
+              "x": 39,
+              "y": 449.3,
+              "w": 312,
+              "h": 44,
+              "right": 351,
+              "bottom": 493.3
+            },
+            {
+              "text": "JUGAR DE NUEVO",
+              "x": 39,
+              "y": 511.3,
+              "w": 312,
+              "h": 44,
+              "right": 351,
+              "bottom": 555.3
+            },
+            {
+              "text": "VOLVER AL VAULT",
+              "x": 39,
+              "y": 565.3,
+              "w": 312,
+              "h": 44,
+              "right": 351,
+              "bottom": 609.3
+            }
+          ],
+          "scrollWidth": 390
+        }
+      },
+      "mobile-360": {
+        "initial": {
+          "vw": 360,
+          "vh": 640,
+          "scrollWidth": 360,
+          "scrollHeight": 640,
+          "nav": false,
+          "footer": false,
+          "canvas": {
+            "x": 14,
+            "y": 136,
+            "w": 332,
+            "h": 249,
+            "right": 346,
+            "bottom": 385
+          },
+          "canvasVisible": true,
+          "crt": {
+            "x": 8,
+            "y": 130,
+            "w": 344,
+            "h": 261,
+            "right": 352,
+            "bottom": 391
+          },
+          "hud": {
+            "x": 8,
+            "y": 8,
+            "w": 344,
+            "h": 114,
+            "right": 352,
+            "bottom": 122
+          },
+          "pad": {
+            "x": 8,
+            "y": 407,
+            "w": 344,
+            "h": 178,
+            "right": 352,
+            "bottom": 585
+          },
+          "padCompact": true,
+          "hudBtns": [
+            {
+              "text": "PAUSA",
+              "visibleText": "PAUSA",
+              "x": 17,
+              "y": 17,
+              "w": 159,
+              "h": 44,
+              "right": 176,
+              "bottom": 61,
+              "fontSize": "10px"
+            },
+            {
+              "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+              "visibleText": "ARCADE VAULT",
+              "x": 184,
+              "y": 17,
+              "w": 159,
+              "h": 44,
+              "right": 343,
+              "bottom": 61,
+              "fontSize": "10px"
+            },
+            {
+              "text": "FIN",
+              "visibleText": "FIN",
+              "x": 17,
+              "y": 69,
+              "w": 159,
+              "h": 44,
+              "right": 176,
+              "bottom": 113,
+              "fontSize": "10px"
+            },
+            {
+              "text": "SALIR",
+              "visibleText": "SALIR",
+              "x": 184,
+              "y": 69,
+              "w": 159,
+              "h": 44,
+              "right": 343,
+              "bottom": 113,
+              "fontSize": "10px"
+            }
+          ],
+          "padBtns": [
+            {
+              "label": "Arriba",
+              "disabled": true,
+              "x": 72,
+              "y": 424,
+              "w": 46,
+              "h": 46,
+              "right": 118,
+              "bottom": 470
+            },
+            {
+              "label": "Mover la pala a la izquierda",
+              "disabled": false,
+              "x": 23,
+              "y": 473,
+              "w": 46,
+              "h": 46,
+              "right": 69,
+              "bottom": 519
+            },
+            {
+              "label": "Mover la pala a la derecha",
+              "disabled": false,
+              "x": 121,
+              "y": 473,
+              "w": 46,
+              "h": 46,
+              "right": 167,
+              "bottom": 519
+            },
+            {
+              "label": "Abajo",
+              "disabled": true,
+              "x": 72,
+              "y": 522,
+              "w": 46,
+              "h": 46,
+              "right": 118,
+              "bottom": 568
+            },
+            {
+              "label": "Botón B",
+              "disabled": true,
+              "x": 193,
+              "y": 464,
+              "w": 64,
+              "h": 64,
+              "right": 257,
+              "bottom": 528
+            },
+            {
+              "label": "Botón A",
+              "disabled": true,
+              "x": 273,
+              "y": 464,
+              "w": 64,
+              "h": 64,
+              "right": 337,
+              "bottom": 528
+            }
+          ],
+          "notice": null,
+          "pauseText": "PAUSA",
+          "overflow": []
+        }
+      },
+      "mobile-844": {
+        "initial": {
+          "vw": 844,
+          "vh": 390,
+          "scrollWidth": 844,
+          "scrollHeight": 989,
+          "nav": false,
+          "footer": false,
+          "canvas": {
+            "x": 262,
+            "y": 204,
+            "w": 320,
+            "h": 240,
+            "right": 582,
+            "bottom": 444
+          },
+          "canvasVisible": false,
+          "crt": {
+            "x": 238,
+            "y": 180,
+            "w": 368,
+            "h": 352.4,
+            "right": 606,
+            "bottom": 532.4
+          },
+          "hud": {
+            "x": 24,
+            "y": 32,
+            "w": 796,
+            "h": 130,
+            "right": 820,
+            "bottom": 162
+          },
+          "pad": {
+            "x": 24,
+            "y": 548.4,
+            "w": 796,
+            "h": 344.8,
+            "right": 820,
+            "bottom": 893.2
+          },
+          "padCompact": true,
+          "hudBtns": [
+            {
+              "text": "REANUDAR",
+              "visibleText": "REANUDAR",
+              "x": 43,
+              "y": 106,
+              "w": 134.8,
+              "h": 41,
+              "right": 177.8,
+              "bottom": 147,
+              "fontSize": "10px"
+            },
+            {
+              "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+              "visibleText": "REGRESAR AL ARCADE VAULT",
+              "x": 187.8,
+              "y": 106,
+              "w": 337.9,
+              "h": 41,
+              "right": 525.7,
+              "bottom": 147,
+              "fontSize": "10px"
+            },
+            {
+              "text": "FIN",
+              "visibleText": "FIN",
+              "x": 535.7,
+              "y": 106,
+              "w": 76.8,
+              "h": 41,
+              "right": 612.5,
+              "bottom": 147,
+              "fontSize": "10px"
+            },
+            {
+              "text": "SALIR",
+              "visibleText": "SALIR",
+              "x": 622.5,
+              "y": 106,
+              "w": 100,
+              "h": 41,
+              "right": 722.5,
+              "bottom": 147,
+              "fontSize": "10px"
+            }
+          ],
+          "padBtns": [
+            {
+              "label": "Arriba",
+              "disabled": true,
+              "x": 130,
+              "y": 633.6,
+              "w": 50,
+              "h": 50,
+              "right": 180,
+              "bottom": 683.6
+            },
+            {
+              "label": "Mover la pala a la izquierda",
+              "disabled": false,
+              "x": 77,
+              "y": 686.6,
+              "w": 50,
+              "h": 50,
+              "right": 127,
+              "bottom": 736.6
+            },
+            {
+              "label": "Mover la pala a la derecha",
+              "disabled": false,
+              "x": 183,
+              "y": 686.6,
+              "w": 50,
+              "h": 50,
+              "right": 233,
+              "bottom": 736.6
+            },
+            {
+              "label": "Abajo",
+              "disabled": true,
+              "x": 130,
+              "y": 739.6,
+              "w": 50,
+              "h": 50,
+              "right": 180,
+              "bottom": 789.6
+            },
+            {
+              "label": "Cambiar colores",
+              "disabled": true,
+              "x": 363.6,
+              "y": 664.1,
+              "w": 116.8,
+              "h": 31.5,
+              "right": 480.4,
+              "bottom": 695.6
+            },
+            {
+              "label": "Pausa",
+              "disabled": false,
+              "x": 369,
+              "y": 705.6,
+              "w": 106,
+              "h": 31.5,
+              "right": 475,
+              "bottom": 737.1
+            },
+            {
+              "label": "Botón B",
+              "disabled": true,
+              "x": 597,
+              "y": 674.6,
+              "w": 74,
+              "h": 74,
+              "right": 671,
+              "bottom": 748.6
+            },
+            {
+              "label": "Botón A",
+              "disabled": true,
+              "x": 693,
+              "y": 674.6,
+              "w": 74,
+              "h": 74,
+              "right": 767,
+              "bottom": 748.6
+            }
+          ],
+          "notice": "GIRA EL MÓVIL BRICK BREAKER SE JUEGA EN VERTICAL",
+          "pauseText": "REANUDAR",
+          "overflow": []
+        },
+        "landscape": {
+          "notice": "GIRA EL MÓVIL BRICK BREAKER SE JUEGA EN VERTICAL",
+          "pauseText": "REANUDAR",
+          "orientation": "landscape-primary"
+        }
+      },
+      "desktop-1440": {
+        "initial": {
+          "vw": 1440,
+          "vh": 900,
+          "scrollWidth": 1440,
+          "scrollHeight": 1311,
+          "nav": false,
+          "footer": false,
+          "canvas": {
+            "x": 320,
+            "y": 204,
+            "w": 800,
+            "h": 600,
+            "right": 1120,
+            "bottom": 804
+          },
+          "canvasVisible": true,
+          "crt": {
+            "x": 296,
+            "y": 180,
+            "w": 848,
+            "h": 674,
+            "right": 1144,
+            "bottom": 854
+          },
+          "hud": {
+            "x": 194,
+            "y": 32,
+            "w": 1052,
+            "h": 130,
+            "right": 1246,
+            "bottom": 162
+          },
+          "pad": {
+            "x": 194,
+            "y": 870,
+            "w": 1052,
+            "h": 344.8,
+            "right": 1246,
+            "bottom": 1214.8
+          },
+          "padCompact": true,
+          "hudBtns": [
+            {
+              "text": "PAUSA",
+              "visibleText": "PAUSA",
+              "x": 213,
+              "y": 106,
+              "w": 100,
+              "h": 41,
+              "right": 313,
+              "bottom": 147,
+              "fontSize": "10px"
+            },
+            {
+              "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+              "visibleText": "REGRESAR AL ARCADE VAULT",
+              "x": 323,
+              "y": 106,
+              "w": 337.9,
+              "h": 41,
+              "right": 660.9,
+              "bottom": 147,
+              "fontSize": "10px"
+            },
+            {
+              "text": "FIN",
+              "visibleText": "FIN",
+              "x": 670.9,
+              "y": 106,
+              "w": 76.8,
+              "h": 41,
+              "right": 747.7,
+              "bottom": 147,
+              "fontSize": "10px"
+            },
+            {
+              "text": "SALIR",
+              "visibleText": "SALIR",
+              "x": 757.7,
+              "y": 106,
+              "w": 100,
+              "h": 41,
+              "right": 857.7,
+              "bottom": 147,
+              "fontSize": "10px"
+            }
+          ],
+          "padBtns": [
+            {
+              "label": "Arriba",
+              "disabled": true,
+              "x": 428,
+              "y": 955.3,
+              "w": 50,
+              "h": 50,
+              "right": 478,
+              "bottom": 1005.3
+            },
+            {
+              "label": "Mover la pala a la izquierda",
+              "disabled": false,
+              "x": 375,
+              "y": 1008.3,
+              "w": 50,
+              "h": 50,
+              "right": 425,
+              "bottom": 1058.3
+            },
+            {
+              "label": "Mover la pala a la derecha",
+              "disabled": false,
+              "x": 481,
+              "y": 1008.3,
+              "w": 50,
+              "h": 50,
+              "right": 531,
+              "bottom": 1058.3
+            },
+            {
+              "label": "Abajo",
+              "disabled": true,
+              "x": 428,
+              "y": 1061.3,
+              "w": 50,
+              "h": 50,
+              "right": 478,
+              "bottom": 1111.3
+            },
+            {
+              "label": "Cambiar colores",
+              "disabled": true,
+              "x": 661.6,
+              "y": 985.8,
+              "w": 116.8,
+              "h": 31.5,
+              "right": 778.4,
+              "bottom": 1017.3
+            },
+            {
+              "label": "Pausa",
+              "disabled": false,
+              "x": 667,
+              "y": 1027.3,
+              "w": 106,
+              "h": 31.5,
+              "right": 773,
+              "bottom": 1058.8
+            },
+            {
+              "label": "Botón B",
+              "disabled": true,
+              "x": 895,
+              "y": 996.3,
+              "w": 74,
+              "h": 74,
+              "right": 969,
+              "bottom": 1070.3
+            },
+            {
+              "label": "Botón A",
+              "disabled": true,
+              "x": 991,
+              "y": 996.3,
+              "w": 74,
+              "h": 74,
+              "right": 1065,
+              "bottom": 1070.3
+            }
+          ],
+          "notice": null,
+          "pauseText": "PAUSA",
+          "overflow": []
+        }
+      }
+    },
+    "snake": {
+      "mobile-390": {
+        "initial": {
+          "vw": 390,
+          "vh": 844,
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "nav": false,
+          "footer": false,
+          "canvas": {
+            "x": 14,
+            "y": 136,
+            "w": 362,
+            "h": 280.1,
+            "right": 376,
+            "bottom": 416.1
+          },
+          "canvasVisible": true,
+          "crt": {
+            "x": 8,
+            "y": 130,
+            "w": 374,
+            "h": 292.1,
+            "right": 382,
+            "bottom": 422.1
+          },
+          "hud": {
+            "x": 8,
+            "y": 8,
+            "w": 374,
+            "h": 114,
+            "right": 382,
+            "bottom": 122
+          },
+          "pad": {
+            "x": 8,
+            "y": 438.1,
+            "w": 374,
+            "h": 178,
+            "right": 382,
+            "bottom": 616.1
+          },
+          "padCompact": true,
+          "hudBtns": [
+            {
+              "text": "PAUSA",
+              "visibleText": "PAUSA",
+              "x": 17,
+              "y": 17,
+              "w": 174,
+              "h": 44,
+              "right": 191,
+              "bottom": 61,
+              "fontSize": "10px"
+            },
+            {
+              "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+              "visibleText": "ARCADE VAULT",
+              "x": 199,
+              "y": 17,
+              "w": 174,
+              "h": 44,
+              "right": 373,
+              "bottom": 61,
+              "fontSize": "10px"
+            },
+            {
+              "text": "FIN",
+              "visibleText": "FIN",
+              "x": 17,
+              "y": 69,
+              "w": 174,
+              "h": 44,
+              "right": 191,
+              "bottom": 113,
+              "fontSize": "10px"
+            },
+            {
+              "text": "SALIR",
+              "visibleText": "SALIR",
+              "x": 199,
+              "y": 69,
+              "w": 174,
+              "h": 44,
+              "right": 373,
+              "bottom": 113,
+              "fontSize": "10px"
+            }
+          ],
+          "padBtns": [
+            {
+              "label": "Girar arriba",
+              "disabled": false,
+              "x": 72,
+              "y": 455.1,
+              "w": 46,
+              "h": 46,
+              "right": 118,
+              "bottom": 501.1
+            },
+            {
+              "label": "Girar a la izquierda",
+              "disabled": false,
+              "x": 23,
+              "y": 504.1,
+              "w": 46,
+              "h": 46,
+              "right": 69,
+              "bottom": 550.1
+            },
+            {
+              "label": "Girar a la derecha",
+              "disabled": false,
+              "x": 121,
+              "y": 504.1,
+              "w": 46,
+              "h": 46,
+              "right": 167,
+              "bottom": 550.1
+            },
+            {
+              "label": "Girar abajo",
+              "disabled": false,
+              "x": 72,
+              "y": 553.1,
+              "w": 46,
+              "h": 46,
+              "right": 118,
+              "bottom": 599.1
+            },
+            {
+              "label": "Botón B",
+              "disabled": true,
+              "x": 223,
+              "y": 495.1,
+              "w": 64,
+              "h": 64,
+              "right": 287,
+              "bottom": 559.1
+            },
+            {
+              "label": "Botón A",
+              "disabled": true,
+              "x": 303,
+              "y": 495.1,
+              "w": 64,
+              "h": 64,
+              "right": 367,
+              "bottom": 559.1
+            }
+          ],
+          "notice": null,
+          "pauseText": "PAUSA",
+          "overflow": []
+        },
+        "smoke": {
+          "button": "Girar arriba",
+          "baselineChangedPx": 5190,
+          "inputChangedPx": 5190,
+          "pass": false
+        },
+        "pauseByTouch": "REANUDAR",
+        "modal": {
+          "modal": {
+            "x": 20,
+            "y": 209.8,
+            "w": 350,
+            "h": 424.5,
+            "right": 370,
+            "bottom": 634.3
+          },
+          "input": {
+            "x": 39,
+            "y": 418.3,
+            "w": 312,
+            "h": 23,
+            "right": 351,
+            "bottom": 441.3,
+            "fontSize": "16px"
+          },
+          "buttons": [
+            {
+              "text": "GUARDAR PUNTUACIÓN",
+              "x": 39,
+              "y": 449.3,
+              "w": 312,
+              "h": 44,
+              "right": 351,
+              "bottom": 493.3
+            },
+            {
+              "text": "JUGAR DE NUEVO",
+              "x": 39,
+              "y": 511.3,
+              "w": 312,
+              "h": 44,
+              "right": 351,
+              "bottom": 555.3
+            },
+            {
+              "text": "VOLVER AL VAULT",
+              "x": 39,
+              "y": 565.3,
+              "w": 312,
+              "h": 44,
+              "right": 351,
+              "bottom": 609.3
+            }
+          ],
+          "scrollWidth": 390
+        }
+      },
+      "mobile-360": {
+        "initial": {
+          "vw": 360,
+          "vh": 640,
+          "scrollWidth": 360,
+          "scrollHeight": 640,
+          "nav": false,
+          "footer": false,
+          "canvas": {
+            "x": 14,
+            "y": 136,
+            "w": 332,
+            "h": 256.9,
+            "right": 346,
+            "bottom": 392.9
+          },
+          "canvasVisible": true,
+          "crt": {
+            "x": 8,
+            "y": 130,
+            "w": 344,
+            "h": 268.9,
+            "right": 352,
+            "bottom": 398.9
+          },
+          "hud": {
+            "x": 8,
+            "y": 8,
+            "w": 344,
+            "h": 114,
+            "right": 352,
+            "bottom": 122
+          },
+          "pad": {
+            "x": 8,
+            "y": 414.9,
+            "w": 344,
+            "h": 178,
+            "right": 352,
+            "bottom": 592.9
+          },
+          "padCompact": true,
+          "hudBtns": [
+            {
+              "text": "PAUSA",
+              "visibleText": "PAUSA",
+              "x": 17,
+              "y": 17,
+              "w": 159,
+              "h": 44,
+              "right": 176,
+              "bottom": 61,
+              "fontSize": "10px"
+            },
+            {
+              "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+              "visibleText": "ARCADE VAULT",
+              "x": 184,
+              "y": 17,
+              "w": 159,
+              "h": 44,
+              "right": 343,
+              "bottom": 61,
+              "fontSize": "10px"
+            },
+            {
+              "text": "FIN",
+              "visibleText": "FIN",
+              "x": 17,
+              "y": 69,
+              "w": 159,
+              "h": 44,
+              "right": 176,
+              "bottom": 113,
+              "fontSize": "10px"
+            },
+            {
+              "text": "SALIR",
+              "visibleText": "SALIR",
+              "x": 184,
+              "y": 69,
+              "w": 159,
+              "h": 44,
+              "right": 343,
+              "bottom": 113,
+              "fontSize": "10px"
+            }
+          ],
+          "padBtns": [
+            {
+              "label": "Girar arriba",
+              "disabled": false,
+              "x": 72,
+              "y": 431.9,
+              "w": 46,
+              "h": 46,
+              "right": 118,
+              "bottom": 477.9
+            },
+            {
+              "label": "Girar a la izquierda",
+              "disabled": false,
+              "x": 23,
+              "y": 480.9,
+              "w": 46,
+              "h": 46,
+              "right": 69,
+              "bottom": 526.9
+            },
+            {
+              "label": "Girar a la derecha",
+              "disabled": false,
+              "x": 121,
+              "y": 480.9,
+              "w": 46,
+              "h": 46,
+              "right": 167,
+              "bottom": 526.9
+            },
+            {
+              "label": "Girar abajo",
+              "disabled": false,
+              "x": 72,
+              "y": 529.9,
+              "w": 46,
+              "h": 46,
+              "right": 118,
+              "bottom": 575.9
+            },
+            {
+              "label": "Botón B",
+              "disabled": true,
+              "x": 193,
+              "y": 471.9,
+              "w": 64,
+              "h": 64,
+              "right": 257,
+              "bottom": 535.9
+            },
+            {
+              "label": "Botón A",
+              "disabled": true,
+              "x": 273,
+              "y": 471.9,
+              "w": 64,
+              "h": 64,
+              "right": 337,
+              "bottom": 535.9
+            }
+          ],
+          "notice": null,
+          "pauseText": "PAUSA",
+          "overflow": []
+        }
+      },
+      "mobile-844": {
+        "initial": {
+          "vw": 844,
+          "vh": 390,
+          "scrollWidth": 844,
+          "scrollHeight": 989,
+          "nav": false,
+          "footer": false,
+          "canvas": {
+            "x": 266.9,
+            "y": 204,
+            "w": 310.1,
+            "h": 240,
+            "right": 577.1,
+            "bottom": 444
+          },
+          "canvasVisible": false,
+          "crt": {
+            "x": 242.9,
+            "y": 180,
+            "w": 358.1,
+            "h": 352.4,
+            "right": 601.1,
+            "bottom": 532.4
+          },
+          "hud": {
+            "x": 24,
+            "y": 32,
+            "w": 796,
+            "h": 130,
+            "right": 820,
+            "bottom": 162
+          },
+          "pad": {
+            "x": 24,
+            "y": 548.4,
+            "w": 796,
+            "h": 344.8,
+            "right": 820,
+            "bottom": 893.2
+          },
+          "padCompact": true,
+          "hudBtns": [
+            {
+              "text": "REANUDAR",
+              "visibleText": "REANUDAR",
+              "x": 43,
+              "y": 106,
+              "w": 134.8,
+              "h": 41,
+              "right": 177.8,
+              "bottom": 147,
+              "fontSize": "10px"
+            },
+            {
+              "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+              "visibleText": "REGRESAR AL ARCADE VAULT",
+              "x": 187.8,
+              "y": 106,
+              "w": 337.9,
+              "h": 41,
+              "right": 525.7,
+              "bottom": 147,
+              "fontSize": "10px"
+            },
+            {
+              "text": "FIN",
+              "visibleText": "FIN",
+              "x": 535.7,
+              "y": 106,
+              "w": 76.8,
+              "h": 41,
+              "right": 612.5,
+              "bottom": 147,
+              "fontSize": "10px"
+            },
+            {
+              "text": "SALIR",
+              "visibleText": "SALIR",
+              "x": 622.5,
+              "y": 106,
+              "w": 100,
+              "h": 41,
+              "right": 722.5,
+              "bottom": 147,
+              "fontSize": "10px"
+            }
+          ],
+          "padBtns": [
+            {
+              "label": "Girar arriba",
+              "disabled": false,
+              "x": 130,
+              "y": 633.6,
+              "w": 50,
+              "h": 50,
+              "right": 180,
+              "bottom": 683.6
+            },
+            {
+              "label": "Girar a la izquierda",
+              "disabled": false,
+              "x": 77,
+              "y": 686.6,
+              "w": 50,
+              "h": 50,
+              "right": 127,
+              "bottom": 736.6
+            },
+            {
+              "label": "Girar a la derecha",
+              "disabled": false,
+              "x": 183,
+              "y": 686.6,
+              "w": 50,
+              "h": 50,
+              "right": 233,
+              "bottom": 736.6
+            },
+            {
+              "label": "Girar abajo",
+              "disabled": false,
+              "x": 130,
+              "y": 739.6,
+              "w": 50,
+              "h": 50,
+              "right": 180,
+              "bottom": 789.6
+            },
+            {
+              "label": "Cambiar colores",
+              "disabled": true,
+              "x": 363.6,
+              "y": 664.1,
+              "w": 116.8,
+              "h": 31.5,
+              "right": 480.4,
+              "bottom": 695.6
+            },
+            {
+              "label": "Pausa",
+              "disabled": false,
+              "x": 369,
+              "y": 705.6,
+              "w": 106,
+              "h": 31.5,
+              "right": 475,
+              "bottom": 737.1
+            },
+            {
+              "label": "Botón B",
+              "disabled": true,
+              "x": 597,
+              "y": 674.6,
+              "w": 74,
+              "h": 74,
+              "right": 671,
+              "bottom": 748.6
+            },
+            {
+              "label": "Botón A",
+              "disabled": true,
+              "x": 693,
+              "y": 674.6,
+              "w": 74,
+              "h": 74,
+              "right": 767,
+              "bottom": 748.6
+            }
+          ],
+          "notice": "GIRA EL MÓVIL NEON SNAKE SE JUEGA EN VERTICAL",
+          "pauseText": "REANUDAR",
+          "overflow": []
+        },
+        "landscape": {
+          "notice": "GIRA EL MÓVIL NEON SNAKE SE JUEGA EN VERTICAL",
+          "pauseText": "REANUDAR",
+          "orientation": "landscape-primary"
+        }
+      },
+      "desktop-1440": {
+        "initial": {
+          "vw": 1440,
+          "vh": 900,
+          "scrollWidth": 1440,
+          "scrollHeight": 1231,
+          "nav": false,
+          "footer": false,
+          "canvas": {
+            "x": 384,
+            "y": 204,
+            "w": 672,
+            "h": 520,
+            "right": 1056,
+            "bottom": 724
+          },
+          "canvasVisible": true,
+          "crt": {
+            "x": 360,
+            "y": 180,
+            "w": 720,
+            "h": 594,
+            "right": 1080,
+            "bottom": 774
+          },
+          "hud": {
+            "x": 194,
+            "y": 32,
+            "w": 1052,
+            "h": 130,
+            "right": 1246,
+            "bottom": 162
+          },
+          "pad": {
+            "x": 194,
+            "y": 790,
+            "w": 1052,
+            "h": 344.8,
+            "right": 1246,
+            "bottom": 1134.8
+          },
+          "padCompact": true,
+          "hudBtns": [
+            {
+              "text": "PAUSA",
+              "visibleText": "PAUSA",
+              "x": 213,
+              "y": 106,
+              "w": 100,
+              "h": 41,
+              "right": 313,
+              "bottom": 147,
+              "fontSize": "10px"
+            },
+            {
+              "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+              "visibleText": "REGRESAR AL ARCADE VAULT",
+              "x": 323,
+              "y": 106,
+              "w": 337.9,
+              "h": 41,
+              "right": 660.9,
+              "bottom": 147,
+              "fontSize": "10px"
+            },
+            {
+              "text": "FIN",
+              "visibleText": "FIN",
+              "x": 670.9,
+              "y": 106,
+              "w": 76.8,
+              "h": 41,
+              "right": 747.7,
+              "bottom": 147,
+              "fontSize": "10px"
+            },
+            {
+              "text": "SALIR",
+              "visibleText": "SALIR",
+              "x": 757.7,
+              "y": 106,
+              "w": 100,
+              "h": 41,
+              "right": 857.7,
+              "bottom": 147,
+              "fontSize": "10px"
+            }
+          ],
+          "padBtns": [
+            {
+              "label": "Girar arriba",
+              "disabled": false,
+              "x": 428,
+              "y": 875.3,
+              "w": 50,
+              "h": 50,
+              "right": 478,
+              "bottom": 925.3
+            },
+            {
+              "label": "Girar a la izquierda",
+              "disabled": false,
+              "x": 375,
+              "y": 928.3,
+              "w": 50,
+              "h": 50,
+              "right": 425,
+              "bottom": 978.3
+            },
+            {
+              "label": "Girar a la derecha",
+              "disabled": false,
+              "x": 481,
+              "y": 928.3,
+              "w": 50,
+              "h": 50,
+              "right": 531,
+              "bottom": 978.3
+            },
+            {
+              "label": "Girar abajo",
+              "disabled": false,
+              "x": 428,
+              "y": 981.3,
+              "w": 50,
+              "h": 50,
+              "right": 478,
+              "bottom": 1031.3
+            },
+            {
+              "label": "Cambiar colores",
+              "disabled": true,
+              "x": 661.6,
+              "y": 905.8,
+              "w": 116.8,
+              "h": 31.5,
+              "right": 778.4,
+              "bottom": 937.3
+            },
+            {
+              "label": "Pausa",
+              "disabled": false,
+              "x": 667,
+              "y": 947.3,
+              "w": 106,
+              "h": 31.5,
+              "right": 773,
+              "bottom": 978.8
+            },
+            {
+              "label": "Botón B",
+              "disabled": true,
+              "x": 895,
+              "y": 916.3,
+              "w": 74,
+              "h": 74,
+              "right": 969,
+              "bottom": 990.3
+            },
+            {
+              "label": "Botón A",
+              "disabled": true,
+              "x": 991,
+              "y": 916.3,
+              "w": 74,
+              "h": 74,
+              "right": 1065,
+              "bottom": 990.3
+            }
+          ],
+          "notice": null,
+          "pauseText": "PAUSA",
+          "overflow": []
+        }
+      }
+    },
+    "neon-ascent": {
+      "mobile-390": {
+        "initial": {
+          "vw": 390,
+          "vh": 844,
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "nav": false,
+          "footer": false,
+          "canvas": {
+            "x": 34.2,
+            "y": 136,
+            "w": 321.6,
+            "h": 490,
+            "right": 355.8,
+            "bottom": 626
+          },
+          "canvasVisible": true,
+          "crt": {
+            "x": 28.2,
+            "y": 130,
+            "w": 333.6,
+            "h": 502,
+            "right": 361.8,
+            "bottom": 632
+          },
+          "hud": {
+            "x": 8,
+            "y": 8,
+            "w": 374,
+            "h": 114,
+            "right": 382,
+            "bottom": 122
+          },
+          "pad": {
+            "x": 8,
+            "y": 648,
+            "w": 374,
+            "h": 178,
+            "right": 382,
+            "bottom": 826
+          },
+          "padCompact": true,
+          "hudBtns": [
+            {
+              "text": "PAUSA",
+              "visibleText": "PAUSA",
+              "x": 17,
+              "y": 17,
+              "w": 113.3,
+              "h": 44,
+              "right": 130.3,
+              "bottom": 61,
+              "fontSize": "10px"
+            },
+            {
+              "text": "COLORES: CLASSICCOLORES",
+              "visibleText": "COLORES",
+              "x": 138.3,
+              "y": 17,
+              "w": 113.3,
+              "h": 44,
+              "right": 251.7,
+              "bottom": 61,
+              "fontSize": "10px"
+            },
+            {
+              "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+              "visibleText": "ARCADE VAULT",
+              "x": 259.7,
+              "y": 17,
+              "w": 113.3,
+              "h": 44,
+              "right": 373,
+              "bottom": 61,
+              "fontSize": "10px"
+            },
+            {
+              "text": "FIN",
+              "visibleText": "FIN",
+              "x": 17,
+              "y": 69,
+              "w": 174,
+              "h": 44,
+              "right": 191,
+              "bottom": 113,
+              "fontSize": "10px"
+            },
+            {
+              "text": "SALIR",
+              "visibleText": "SALIR",
+              "x": 199,
+              "y": 69,
+              "w": 174,
+              "h": 44,
+              "right": 373,
+              "bottom": 113,
+              "fontSize": "10px"
+            }
+          ],
+          "padBtns": [
+            {
+              "label": "Saltar",
+              "disabled": false,
+              "x": 72,
+              "y": 665,
+              "w": 46,
+              "h": 46,
+              "right": 118,
+              "bottom": 711
+            },
+            {
+              "label": "Saltar a la izquierda",
+              "disabled": false,
+              "x": 23,
+              "y": 714,
+              "w": 46,
+              "h": 46,
+              "right": 69,
+              "bottom": 760
+            },
+            {
+              "label": "Saltar a la derecha",
+              "disabled": false,
+              "x": 121,
+              "y": 714,
+              "w": 46,
+              "h": 46,
+              "right": 167,
+              "bottom": 760
+            },
+            {
+              "label": "Abajo",
+              "disabled": true,
+              "x": 72,
+              "y": 763,
+              "w": 46,
+              "h": 46,
+              "right": 118,
+              "bottom": 809
+            },
+            {
+              "label": "Saltar",
+              "disabled": false,
+              "x": 223,
+              "y": 705,
+              "w": 64,
+              "h": 64,
+              "right": 287,
+              "bottom": 769
+            },
+            {
+              "label": "Saltar",
+              "disabled": false,
+              "x": 303,
+              "y": 705,
+              "w": 64,
+              "h": 64,
+              "right": 367,
+              "bottom": 769
+            }
+          ],
+          "notice": null,
+          "pauseText": "PAUSA",
+          "overflow": []
+        },
+        "smoke": {
+          "button": "Saltar",
+          "baselineChangedPx": 14892,
+          "inputChangedPx": 38830,
+          "pass": true
+        },
+        "pauseByTouch": "REANUDAR",
+        "modal": {
+          "modal": {
+            "x": 20,
+            "y": 209.8,
+            "w": 350,
+            "h": 424.5,
+            "right": 370,
+            "bottom": 634.3
+          },
+          "input": {
+            "x": 39,
+            "y": 418.3,
+            "w": 312,
+            "h": 23,
+            "right": 351,
+            "bottom": 441.3,
+            "fontSize": "16px"
+          },
+          "buttons": [
+            {
+              "text": "GUARDAR PUNTUACIÓN",
+              "x": 39,
+              "y": 449.3,
+              "w": 312,
+              "h": 44,
+              "right": 351,
+              "bottom": 493.3
+            },
+            {
+              "text": "JUGAR DE NUEVO",
+              "x": 39,
+              "y": 511.3,
+              "w": 312,
+              "h": 44,
+              "right": 351,
+              "bottom": 555.3
+            },
+            {
+              "text": "VOLVER AL VAULT",
+              "x": 39,
+              "y": 565.3,
+              "w": 312,
+              "h": 44,
+              "right": 351,
+              "bottom": 609.3
+            }
+          ],
+          "scrollWidth": 390
+        }
+      },
+      "mobile-360": {
+        "initial": {
+          "vw": 360,
+          "vh": 640,
+          "scrollWidth": 360,
+          "scrollHeight": 640,
+          "nav": false,
+          "footer": false,
+          "canvas": {
+            "x": 86.2,
+            "y": 136,
+            "w": 187.7,
+            "h": 286,
+            "right": 273.8,
+            "bottom": 422
+          },
+          "canvasVisible": true,
+          "crt": {
+            "x": 80.2,
+            "y": 130,
+            "w": 199.7,
+            "h": 298,
+            "right": 279.8,
+            "bottom": 428
+          },
+          "hud": {
+            "x": 8,
+            "y": 8,
+            "w": 344,
+            "h": 114,
+            "right": 352,
+            "bottom": 122
+          },
+          "pad": {
+            "x": 8,
+            "y": 444,
+            "w": 344,
+            "h": 178,
+            "right": 352,
+            "bottom": 622
+          },
+          "padCompact": true,
+          "hudBtns": [
+            {
+              "text": "PAUSA",
+              "visibleText": "PAUSA",
+              "x": 17,
+              "y": 17,
+              "w": 103.3,
+              "h": 44,
+              "right": 120.3,
+              "bottom": 61,
+              "fontSize": "10px"
+            },
+            {
+              "text": "COLORES: CLASSICCOLORES",
+              "visibleText": "COLORES",
+              "x": 128.3,
+              "y": 17,
+              "w": 103.3,
+              "h": 44,
+              "right": 231.7,
+              "bottom": 61,
+              "fontSize": "10px"
+            },
+            {
+              "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+              "visibleText": "ARCADE VAULT",
+              "x": 239.7,
+              "y": 17,
+              "w": 103.3,
+              "h": 44,
+              "right": 343,
+              "bottom": 61,
+              "fontSize": "10px"
+            },
+            {
+              "text": "FIN",
+              "visibleText": "FIN",
+              "x": 17,
+              "y": 69,
+              "w": 159,
+              "h": 44,
+              "right": 176,
+              "bottom": 113,
+              "fontSize": "10px"
+            },
+            {
+              "text": "SALIR",
+              "visibleText": "SALIR",
+              "x": 184,
+              "y": 69,
+              "w": 159,
+              "h": 44,
+              "right": 343,
+              "bottom": 113,
+              "fontSize": "10px"
+            }
+          ],
+          "padBtns": [
+            {
+              "label": "Saltar",
+              "disabled": false,
+              "x": 72,
+              "y": 461,
+              "w": 46,
+              "h": 46,
+              "right": 118,
+              "bottom": 507
+            },
+            {
+              "label": "Saltar a la izquierda",
+              "disabled": false,
+              "x": 23,
+              "y": 510,
+              "w": 46,
+              "h": 46,
+              "right": 69,
+              "bottom": 556
+            },
+            {
+              "label": "Saltar a la derecha",
+              "disabled": false,
+              "x": 121,
+              "y": 510,
+              "w": 46,
+              "h": 46,
+              "right": 167,
+              "bottom": 556
+            },
+            {
+              "label": "Abajo",
+              "disabled": true,
+              "x": 72,
+              "y": 559,
+              "w": 46,
+              "h": 46,
+              "right": 118,
+              "bottom": 605
+            },
+            {
+              "label": "Saltar",
+              "disabled": false,
+              "x": 193,
+              "y": 501,
+              "w": 64,
+              "h": 64,
+              "right": 257,
+              "bottom": 565
+            },
+            {
+              "label": "Saltar",
+              "disabled": false,
+              "x": 273,
+              "y": 501,
+              "w": 64,
+              "h": 64,
+              "right": 337,
+              "bottom": 565
+            }
+          ],
+          "notice": null,
+          "pauseText": "PAUSA",
+          "overflow": []
+        }
+      },
+      "mobile-844": {
+        "initial": {
+          "vw": 844,
+          "vh": 390,
+          "scrollWidth": 844,
+          "scrollHeight": 1004,
+          "nav": false,
+          "footer": false,
+          "canvas": {
+            "x": 343.3,
+            "y": 219,
+            "w": 157.5,
+            "h": 240,
+            "right": 500.8,
+            "bottom": 459
+          },
+          "canvasVisible": false,
+          "crt": {
+            "x": 319.3,
+            "y": 195,
+            "w": 205.5,
+            "h": 352.4,
+            "right": 524.8,
+            "bottom": 547.4
+          },
+          "hud": {
+            "x": 24,
+            "y": 32,
+            "w": 796,
+            "h": 145,
+            "right": 820,
+            "bottom": 177
+          },
+          "pad": {
+            "x": 24,
+            "y": 563.4,
+            "w": 796,
+            "h": 344.8,
+            "right": 820,
+            "bottom": 908.2
+          },
+          "padCompact": true,
+          "hudBtns": [
+            {
+              "text": "REANUDAR",
+              "visibleText": "REANUDAR",
+              "x": 43,
+              "y": 106,
+              "w": 134.8,
+              "h": 56,
+              "right": 177.8,
+              "bottom": 162,
+              "fontSize": "10px"
+            },
+            {
+              "text": "COLORES: CLASSICCOLORES",
+              "visibleText": "COLORES: CLASSIC",
+              "x": 187.8,
+              "y": 106,
+              "w": 166.3,
+              "h": 56,
+              "right": 354.1,
+              "bottom": 162,
+              "fontSize": "10px"
+            },
+            {
+              "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+              "visibleText": "REGRESAR AL ARCADE VAULT",
+              "x": 364.1,
+              "y": 106,
+              "w": 240.1,
+              "h": 56,
+              "right": 604.2,
+              "bottom": 162,
+              "fontSize": "10px"
+            },
+            {
+              "text": "FIN",
+              "visibleText": "FIN",
+              "x": 614.2,
+              "y": 106,
+              "w": 76.8,
+              "h": 56,
+              "right": 691,
+              "bottom": 162,
+              "fontSize": "10px"
+            },
+            {
+              "text": "SALIR",
+              "visibleText": "SALIR",
+              "x": 701,
+              "y": 106,
+              "w": 100,
+              "h": 56,
+              "right": 801,
+              "bottom": 162,
+              "fontSize": "10px"
+            }
+          ],
+          "padBtns": [
+            {
+              "label": "Saltar",
+              "disabled": false,
+              "x": 130,
+              "y": 648.6,
+              "w": 50,
+              "h": 50,
+              "right": 180,
+              "bottom": 698.6
+            },
+            {
+              "label": "Saltar a la izquierda",
+              "disabled": false,
+              "x": 77,
+              "y": 701.6,
+              "w": 50,
+              "h": 50,
+              "right": 127,
+              "bottom": 751.6
+            },
+            {
+              "label": "Saltar a la derecha",
+              "disabled": false,
+              "x": 183,
+              "y": 701.6,
+              "w": 50,
+              "h": 50,
+              "right": 233,
+              "bottom": 751.6
+            },
+            {
+              "label": "Abajo",
+              "disabled": true,
+              "x": 130,
+              "y": 754.6,
+              "w": 50,
+              "h": 50,
+              "right": 180,
+              "bottom": 804.6
+            },
+            {
+              "label": "Cambiar colores",
+              "disabled": false,
+              "x": 363.6,
+              "y": 679.1,
+              "w": 116.8,
+              "h": 31.5,
+              "right": 480.4,
+              "bottom": 710.6
+            },
+            {
+              "label": "Pausa",
+              "disabled": false,
+              "x": 369,
+              "y": 720.6,
+              "w": 106,
+              "h": 31.5,
+              "right": 475,
+              "bottom": 752.1
+            },
+            {
+              "label": "Saltar",
+              "disabled": false,
+              "x": 597,
+              "y": 689.6,
+              "w": 74,
+              "h": 74,
+              "right": 671,
+              "bottom": 763.6
+            },
+            {
+              "label": "Saltar",
+              "disabled": false,
+              "x": 693,
+              "y": 689.6,
+              "w": 74,
+              "h": 74,
+              "right": 767,
+              "bottom": 763.6
+            }
+          ],
+          "notice": "GIRA EL MÓVIL NEON ASCENT SE JUEGA EN VERTICAL",
+          "pauseText": "REANUDAR",
+          "overflow": []
+        },
+        "landscape": {
+          "notice": "GIRA EL MÓVIL NEON ASCENT SE JUEGA EN VERTICAL",
+          "pauseText": "REANUDAR",
+          "orientation": "landscape-primary"
+        }
+      },
+      "desktop-1440": {
+        "initial": {
+          "vw": 1440,
+          "vh": 900,
+          "scrollWidth": 1440,
+          "scrollHeight": 1330,
+          "nav": false,
+          "footer": false,
+          "canvas": {
+            "x": 523.1,
+            "y": 204,
+            "w": 393.8,
+            "h": 600,
+            "right": 916.9,
+            "bottom": 804
+          },
+          "canvasVisible": true,
+          "crt": {
+            "x": 499.1,
+            "y": 180,
+            "w": 441.8,
+            "h": 693.6,
+            "right": 940.9,
+            "bottom": 873.6
+          },
+          "hud": {
+            "x": 194,
+            "y": 32,
+            "w": 1052,
+            "h": 130,
+            "right": 1246,
+            "bottom": 162
+          },
+          "pad": {
+            "x": 194,
+            "y": 889.6,
+            "w": 1052,
+            "h": 344.8,
+            "right": 1246,
+            "bottom": 1234.4
+          },
+          "padCompact": true,
+          "hudBtns": [
+            {
+              "text": "PAUSA",
+              "visibleText": "PAUSA",
+              "x": 213,
+              "y": 106,
+              "w": 100,
+              "h": 41,
+              "right": 313,
+              "bottom": 147,
+              "fontSize": "10px"
+            },
+            {
+              "text": "COLORES: CLASSICCOLORES",
+              "visibleText": "COLORES: CLASSIC",
+              "x": 323,
+              "y": 106,
+              "w": 227.6,
+              "h": 41,
+              "right": 550.6,
+              "bottom": 147,
+              "fontSize": "10px"
+            },
+            {
+              "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+              "visibleText": "REGRESAR AL ARCADE VAULT",
+              "x": 560.6,
+              "y": 106,
+              "w": 337.9,
+              "h": 41,
+              "right": 898.5,
+              "bottom": 147,
+              "fontSize": "10px"
+            },
+            {
+              "text": "FIN",
+              "visibleText": "FIN",
+              "x": 908.5,
+              "y": 106,
+              "w": 76.8,
+              "h": 41,
+              "right": 985.3,
+              "bottom": 147,
+              "fontSize": "10px"
+            },
+            {
+              "text": "SALIR",
+              "visibleText": "SALIR",
+              "x": 995.3,
+              "y": 106,
+              "w": 100,
+              "h": 41,
+              "right": 1095.3,
+              "bottom": 147,
+              "fontSize": "10px"
+            }
+          ],
+          "padBtns": [
+            {
+              "label": "Saltar",
+              "disabled": false,
+              "x": 428,
+              "y": 974.8,
+              "w": 50,
+              "h": 50,
+              "right": 478,
+              "bottom": 1024.8
+            },
+            {
+              "label": "Saltar a la izquierda",
+              "disabled": false,
+              "x": 375,
+              "y": 1027.8,
+              "w": 50,
+              "h": 50,
+              "right": 425,
+              "bottom": 1077.8
+            },
+            {
+              "label": "Saltar a la derecha",
+              "disabled": false,
+              "x": 481,
+              "y": 1027.8,
+              "w": 50,
+              "h": 50,
+              "right": 531,
+              "bottom": 1077.8
+            },
+            {
+              "label": "Abajo",
+              "disabled": true,
+              "x": 428,
+              "y": 1080.8,
+              "w": 50,
+              "h": 50,
+              "right": 478,
+              "bottom": 1130.8
+            },
+            {
+              "label": "Cambiar colores",
+              "disabled": false,
+              "x": 661.6,
+              "y": 1005.3,
+              "w": 116.8,
+              "h": 31.5,
+              "right": 778.4,
+              "bottom": 1036.8
+            },
+            {
+              "label": "Pausa",
+              "disabled": false,
+              "x": 667,
+              "y": 1046.8,
+              "w": 106,
+              "h": 31.5,
+              "right": 773,
+              "bottom": 1078.3
+            },
+            {
+              "label": "Saltar",
+              "disabled": false,
+              "x": 895,
+              "y": 1015.8,
+              "w": 74,
+              "h": 74,
+              "right": 969,
+              "bottom": 1089.8
+            },
+            {
+              "label": "Saltar",
+              "disabled": false,
+              "x": 991,
+              "y": 1015.8,
+              "w": 74,
+              "h": 74,
+              "right": 1065,
+              "bottom": 1089.8
+            }
+          ],
+          "notice": null,
+          "pauseText": "PAUSA",
+          "overflow": []
+        }
+      }
+    },
+    "circuit-cross": {
+      "mobile-390": {
+        "initial": {
+          "vw": 390,
+          "vh": 844,
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "nav": false,
+          "footer": false,
+          "canvas": {
+            "x": 14,
+            "y": 136,
+            "w": 362,
+            "h": 482.7,
+            "right": 376,
+            "bottom": 618.7
+          },
+          "canvasVisible": true,
+          "crt": {
+            "x": 8,
+            "y": 130,
+            "w": 374,
+            "h": 494.7,
+            "right": 382,
+            "bottom": 624.7
+          },
+          "hud": {
+            "x": 8,
+            "y": 8,
+            "w": 374,
+            "h": 114,
+            "right": 382,
+            "bottom": 122
+          },
+          "pad": {
+            "x": 8,
+            "y": 640.7,
+            "w": 374,
+            "h": 178,
+            "right": 382,
+            "bottom": 818.7
+          },
+          "padCompact": true,
+          "hudBtns": [
+            {
+              "text": "PAUSA",
+              "visibleText": "PAUSA",
+              "x": 17,
+              "y": 17,
+              "w": 113.3,
+              "h": 44,
+              "right": 130.3,
+              "bottom": 61,
+              "fontSize": "10px"
+            },
+            {
+              "text": "COLORES: CLASSICCOLORES",
+              "visibleText": "COLORES",
+              "x": 138.3,
+              "y": 17,
+              "w": 113.3,
+              "h": 44,
+              "right": 251.7,
+              "bottom": 61,
+              "fontSize": "10px"
+            },
+            {
+              "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+              "visibleText": "ARCADE VAULT",
+              "x": 259.7,
+              "y": 17,
+              "w": 113.3,
+              "h": 44,
+              "right": 373,
+              "bottom": 61,
+              "fontSize": "10px"
+            },
+            {
+              "text": "FIN",
+              "visibleText": "FIN",
+              "x": 17,
+              "y": 69,
+              "w": 174,
+              "h": 44,
+              "right": 191,
+              "bottom": 113,
+              "fontSize": "10px"
+            },
+            {
+              "text": "SALIR",
+              "visibleText": "SALIR",
+              "x": 199,
+              "y": 69,
+              "w": 174,
+              "h": 44,
+              "right": 373,
+              "bottom": 113,
+              "fontSize": "10px"
+            }
+          ],
+          "padBtns": [
+            {
+              "label": "Arriba",
+              "disabled": false,
+              "x": 72,
+              "y": 657.7,
+              "w": 46,
+              "h": 46,
+              "right": 118,
+              "bottom": 703.7
+            },
+            {
+              "label": "Izquierda",
+              "disabled": false,
+              "x": 23,
+              "y": 706.7,
+              "w": 46,
+              "h": 46,
+              "right": 69,
+              "bottom": 752.7
+            },
+            {
+              "label": "Derecha",
+              "disabled": false,
+              "x": 121,
+              "y": 706.7,
+              "w": 46,
+              "h": 46,
+              "right": 167,
+              "bottom": 752.7
+            },
+            {
+              "label": "Abajo",
+              "disabled": false,
+              "x": 72,
+              "y": 755.7,
+              "w": 46,
+              "h": 46,
+              "right": 118,
+              "bottom": 801.7
+            },
+            {
+              "label": "Avanzar",
+              "disabled": false,
+              "x": 223,
+              "y": 697.7,
+              "w": 64,
+              "h": 64,
+              "right": 287,
+              "bottom": 761.7
+            },
+            {
+              "label": "Avanzar",
+              "disabled": false,
+              "x": 303,
+              "y": 697.7,
+              "w": 64,
+              "h": 64,
+              "right": 367,
+              "bottom": 761.7
+            }
+          ],
+          "notice": null,
+          "pauseText": "PAUSA",
+          "overflow": []
+        },
+        "smoke": {
+          "button": "Arriba",
+          "baselineChangedPx": 3892,
+          "inputChangedPx": 4442,
+          "pass": false
+        },
+        "pauseByTouch": "REANUDAR",
+        "modal": {
+          "modal": {
+            "x": 20,
+            "y": 209.8,
+            "w": 350,
+            "h": 424.5,
+            "right": 370,
+            "bottom": 634.3
+          },
+          "input": {
+            "x": 39,
+            "y": 418.3,
+            "w": 312,
+            "h": 23,
+            "right": 351,
+            "bottom": 441.3,
+            "fontSize": "16px"
+          },
+          "buttons": [
+            {
+              "text": "GUARDAR PUNTUACIÓN",
+              "x": 39,
+              "y": 449.3,
+              "w": 312,
+              "h": 44,
+              "right": 351,
+              "bottom": 493.3
+            },
+            {
+              "text": "JUGAR DE NUEVO",
+              "x": 39,
+              "y": 511.3,
+              "w": 312,
+              "h": 44,
+              "right": 351,
+              "bottom": 555.3
+            },
+            {
+              "text": "VOLVER AL VAULT",
+              "x": 39,
+              "y": 565.3,
+              "w": 312,
+              "h": 44,
+              "right": 351,
+              "bottom": 609.3
+            }
+          ],
+          "scrollWidth": 390
+        }
+      },
+      "mobile-360": {
+        "initial": {
+          "vw": 360,
+          "vh": 640,
+          "scrollWidth": 360,
+          "scrollHeight": 640,
+          "nav": false,
+          "footer": false,
+          "canvas": {
+            "x": 72.8,
+            "y": 136,
+            "w": 214.5,
+            "h": 286,
+            "right": 287.3,
+            "bottom": 422
+          },
+          "canvasVisible": true,
+          "crt": {
+            "x": 66.8,
+            "y": 130,
+            "w": 226.5,
+            "h": 298,
+            "right": 293.3,
+            "bottom": 428
+          },
+          "hud": {
+            "x": 8,
+            "y": 8,
+            "w": 344,
+            "h": 114,
+            "right": 352,
+            "bottom": 122
+          },
+          "pad": {
+            "x": 8,
+            "y": 444,
+            "w": 344,
+            "h": 178,
+            "right": 352,
+            "bottom": 622
+          },
+          "padCompact": true,
+          "hudBtns": [
+            {
+              "text": "PAUSA",
+              "visibleText": "PAUSA",
+              "x": 17,
+              "y": 17,
+              "w": 103.3,
+              "h": 44,
+              "right": 120.3,
+              "bottom": 61,
+              "fontSize": "10px"
+            },
+            {
+              "text": "COLORES: CLASSICCOLORES",
+              "visibleText": "COLORES",
+              "x": 128.3,
+              "y": 17,
+              "w": 103.3,
+              "h": 44,
+              "right": 231.7,
+              "bottom": 61,
+              "fontSize": "10px"
+            },
+            {
+              "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+              "visibleText": "ARCADE VAULT",
+              "x": 239.7,
+              "y": 17,
+              "w": 103.3,
+              "h": 44,
+              "right": 343,
+              "bottom": 61,
+              "fontSize": "10px"
+            },
+            {
+              "text": "FIN",
+              "visibleText": "FIN",
+              "x": 17,
+              "y": 69,
+              "w": 159,
+              "h": 44,
+              "right": 176,
+              "bottom": 113,
+              "fontSize": "10px"
+            },
+            {
+              "text": "SALIR",
+              "visibleText": "SALIR",
+              "x": 184,
+              "y": 69,
+              "w": 159,
+              "h": 44,
+              "right": 343,
+              "bottom": 113,
+              "fontSize": "10px"
+            }
+          ],
+          "padBtns": [
+            {
+              "label": "Arriba",
+              "disabled": false,
+              "x": 72,
+              "y": 461,
+              "w": 46,
+              "h": 46,
+              "right": 118,
+              "bottom": 507
+            },
+            {
+              "label": "Izquierda",
+              "disabled": false,
+              "x": 23,
+              "y": 510,
+              "w": 46,
+              "h": 46,
+              "right": 69,
+              "bottom": 556
+            },
+            {
+              "label": "Derecha",
+              "disabled": false,
+              "x": 121,
+              "y": 510,
+              "w": 46,
+              "h": 46,
+              "right": 167,
+              "bottom": 556
+            },
+            {
+              "label": "Abajo",
+              "disabled": false,
+              "x": 72,
+              "y": 559,
+              "w": 46,
+              "h": 46,
+              "right": 118,
+              "bottom": 605
+            },
+            {
+              "label": "Avanzar",
+              "disabled": false,
+              "x": 193,
+              "y": 501,
+              "w": 64,
+              "h": 64,
+              "right": 257,
+              "bottom": 565
+            },
+            {
+              "label": "Avanzar",
+              "disabled": false,
+              "x": 273,
+              "y": 501,
+              "w": 64,
+              "h": 64,
+              "right": 337,
+              "bottom": 565
+            }
+          ],
+          "notice": null,
+          "pauseText": "PAUSA",
+          "overflow": []
+        }
+      },
+      "mobile-844": {
+        "initial": {
+          "vw": 844,
+          "vh": 390,
+          "scrollWidth": 844,
+          "scrollHeight": 1004,
+          "nav": false,
+          "footer": false,
+          "canvas": {
+            "x": 332,
+            "y": 219,
+            "w": 180,
+            "h": 240,
+            "right": 512,
+            "bottom": 459
+          },
+          "canvasVisible": false,
+          "crt": {
+            "x": 308,
+            "y": 195,
+            "w": 228,
+            "h": 352.4,
+            "right": 536,
+            "bottom": 547.4
+          },
+          "hud": {
+            "x": 24,
+            "y": 32,
+            "w": 796,
+            "h": 145,
+            "right": 820,
+            "bottom": 177
+          },
+          "pad": {
+            "x": 24,
+            "y": 563.4,
+            "w": 796,
+            "h": 344.8,
+            "right": 820,
+            "bottom": 908.2
+          },
+          "padCompact": true,
+          "hudBtns": [
+            {
+              "text": "REANUDAR",
+              "visibleText": "REANUDAR",
+              "x": 43,
+              "y": 106,
+              "w": 134.8,
+              "h": 56,
+              "right": 177.8,
+              "bottom": 162,
+              "fontSize": "10px"
+            },
+            {
+              "text": "COLORES: CLASSICCOLORES",
+              "visibleText": "COLORES: CLASSIC",
+              "x": 187.8,
+              "y": 106,
+              "w": 166.3,
+              "h": 56,
+              "right": 354.1,
+              "bottom": 162,
+              "fontSize": "10px"
+            },
+            {
+              "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+              "visibleText": "REGRESAR AL ARCADE VAULT",
+              "x": 364.1,
+              "y": 106,
+              "w": 240.1,
+              "h": 56,
+              "right": 604.2,
+              "bottom": 162,
+              "fontSize": "10px"
+            },
+            {
+              "text": "FIN",
+              "visibleText": "FIN",
+              "x": 614.2,
+              "y": 106,
+              "w": 76.8,
+              "h": 56,
+              "right": 691,
+              "bottom": 162,
+              "fontSize": "10px"
+            },
+            {
+              "text": "SALIR",
+              "visibleText": "SALIR",
+              "x": 701,
+              "y": 106,
+              "w": 100,
+              "h": 56,
+              "right": 801,
+              "bottom": 162,
+              "fontSize": "10px"
+            }
+          ],
+          "padBtns": [
+            {
+              "label": "Arriba",
+              "disabled": false,
+              "x": 130,
+              "y": 648.6,
+              "w": 50,
+              "h": 50,
+              "right": 180,
+              "bottom": 698.6
+            },
+            {
+              "label": "Izquierda",
+              "disabled": false,
+              "x": 77,
+              "y": 701.6,
+              "w": 50,
+              "h": 50,
+              "right": 127,
+              "bottom": 751.6
+            },
+            {
+              "label": "Derecha",
+              "disabled": false,
+              "x": 183,
+              "y": 701.6,
+              "w": 50,
+              "h": 50,
+              "right": 233,
+              "bottom": 751.6
+            },
+            {
+              "label": "Abajo",
+              "disabled": false,
+              "x": 130,
+              "y": 754.6,
+              "w": 50,
+              "h": 50,
+              "right": 180,
+              "bottom": 804.6
+            },
+            {
+              "label": "Cambiar colores",
+              "disabled": false,
+              "x": 363.6,
+              "y": 679.1,
+              "w": 116.8,
+              "h": 31.5,
+              "right": 480.4,
+              "bottom": 710.6
+            },
+            {
+              "label": "Pausa",
+              "disabled": false,
+              "x": 369,
+              "y": 720.6,
+              "w": 106,
+              "h": 31.5,
+              "right": 475,
+              "bottom": 752.1
+            },
+            {
+              "label": "Avanzar",
+              "disabled": false,
+              "x": 597,
+              "y": 689.6,
+              "w": 74,
+              "h": 74,
+              "right": 671,
+              "bottom": 763.6
+            },
+            {
+              "label": "Avanzar",
+              "disabled": false,
+              "x": 693,
+              "y": 689.6,
+              "w": 74,
+              "h": 74,
+              "right": 767,
+              "bottom": 763.6
+            }
+          ],
+          "notice": "GIRA EL MÓVIL CIRCUIT CROSS SE JUEGA EN VERTICAL",
+          "pauseText": "REANUDAR",
+          "overflow": []
+        },
+        "landscape": {
+          "notice": "GIRA EL MÓVIL CIRCUIT CROSS SE JUEGA EN VERTICAL",
+          "pauseText": "REANUDAR",
+          "orientation": "landscape-primary"
+        }
+      },
+      "desktop-1440": {
+        "initial": {
+          "vw": 1440,
+          "vh": 900,
+          "scrollWidth": 1440,
+          "scrollHeight": 1290,
+          "nav": false,
+          "footer": false,
+          "canvas": {
+            "x": 510,
+            "y": 204,
+            "w": 420,
+            "h": 560,
+            "right": 930,
+            "bottom": 764
+          },
+          "canvasVisible": true,
+          "crt": {
+            "x": 486,
+            "y": 180,
+            "w": 468,
+            "h": 653.6,
+            "right": 954,
+            "bottom": 833.6
+          },
+          "hud": {
+            "x": 194,
+            "y": 32,
+            "w": 1052,
+            "h": 130,
+            "right": 1246,
+            "bottom": 162
+          },
+          "pad": {
+            "x": 194,
+            "y": 849.6,
+            "w": 1052,
+            "h": 344.8,
+            "right": 1246,
+            "bottom": 1194.4
+          },
+          "padCompact": true,
+          "hudBtns": [
+            {
+              "text": "PAUSA",
+              "visibleText": "PAUSA",
+              "x": 213,
+              "y": 106,
+              "w": 100,
+              "h": 41,
+              "right": 313,
+              "bottom": 147,
+              "fontSize": "10px"
+            },
+            {
+              "text": "COLORES: CLASSICCOLORES",
+              "visibleText": "COLORES: CLASSIC",
+              "x": 323,
+              "y": 106,
+              "w": 227.6,
+              "h": 41,
+              "right": 550.6,
+              "bottom": 147,
+              "fontSize": "10px"
+            },
+            {
+              "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+              "visibleText": "REGRESAR AL ARCADE VAULT",
+              "x": 560.6,
+              "y": 106,
+              "w": 337.9,
+              "h": 41,
+              "right": 898.5,
+              "bottom": 147,
+              "fontSize": "10px"
+            },
+            {
+              "text": "FIN",
+              "visibleText": "FIN",
+              "x": 908.5,
+              "y": 106,
+              "w": 76.8,
+              "h": 41,
+              "right": 985.3,
+              "bottom": 147,
+              "fontSize": "10px"
+            },
+            {
+              "text": "SALIR",
+              "visibleText": "SALIR",
+              "x": 995.3,
+              "y": 106,
+              "w": 100,
+              "h": 41,
+              "right": 1095.3,
+              "bottom": 147,
+              "fontSize": "10px"
+            }
+          ],
+          "padBtns": [
+            {
+              "label": "Arriba",
+              "disabled": false,
+              "x": 428,
+              "y": 934.8,
+              "w": 50,
+              "h": 50,
+              "right": 478,
+              "bottom": 984.8
+            },
+            {
+              "label": "Izquierda",
+              "disabled": false,
+              "x": 375,
+              "y": 987.8,
+              "w": 50,
+              "h": 50,
+              "right": 425,
+              "bottom": 1037.8
+            },
+            {
+              "label": "Derecha",
+              "disabled": false,
+              "x": 481,
+              "y": 987.8,
+              "w": 50,
+              "h": 50,
+              "right": 531,
+              "bottom": 1037.8
+            },
+            {
+              "label": "Abajo",
+              "disabled": false,
+              "x": 428,
+              "y": 1040.8,
+              "w": 50,
+              "h": 50,
+              "right": 478,
+              "bottom": 1090.8
+            },
+            {
+              "label": "Cambiar colores",
+              "disabled": false,
+              "x": 661.6,
+              "y": 965.3,
+              "w": 116.8,
+              "h": 31.5,
+              "right": 778.4,
+              "bottom": 996.8
+            },
+            {
+              "label": "Pausa",
+              "disabled": false,
+              "x": 667,
+              "y": 1006.8,
+              "w": 106,
+              "h": 31.5,
+              "right": 773,
+              "bottom": 1038.3
+            },
+            {
+              "label": "Avanzar",
+              "disabled": false,
+              "x": 895,
+              "y": 975.8,
+              "w": 74,
+              "h": 74,
+              "right": 969,
+              "bottom": 1049.8
+            },
+            {
+              "label": "Avanzar",
+              "disabled": false,
+              "x": 991,
+              "y": 975.8,
+              "w": 74,
+              "h": 74,
+              "right": 1065,
+              "bottom": 1049.8
+            }
+          ],
+          "notice": null,
+          "pauseText": "PAUSA",
+          "overflow": []
+        }
+      }
+    }
+  },
+  "pages": {
+    "home": {
+      "vw": 396,
+      "vh": 857,
+      "scrollWidth": 396,
+      "scrollHeight": 6284,
+      "nav": true,
+      "footer": true,
+      "canvas": null,
+      "canvasVisible": null,
+      "crt": null,
+      "hud": null,
+      "pad": null,
+      "padCompact": null,
+      "hudBtns": [],
+      "padBtns": [],
+      "notice": null,
+      "pauseText": null,
+      "overflow": [
+        {
+          "el": "div.pixel.neon-cyan",
+          "right": 696
+        },
+        {
+          "el": "a.active",
+          "right": 696
+        },
+        {
+          "el": "a",
+          "right": 696
+        },
+        {
+          "el": "a",
+          "right": 696
+        },
+        {
+          "el": "a",
+          "right": 696
+        },
+        {
+          "el": "a",
+          "right": 696
+        },
+        {
+          "el": "div",
+          "right": 696
+        },
+        {
+          "el": "div.pixel",
+          "right": 696
+        }
+      ],
+      "navRect": {
+        "x": 0,
+        "right": 390,
+        "w": 390,
+        "scrollW": 396
+      },
+      "navChildren": [
+        {
+          "el": "button.btn.ghost.hamburger",
+          "right": 396.3,
+          "w": 50.5
+        }
+      ],
+      "scrollX": 0
+    },
+    "library": {
+      "vw": 396,
+      "vh": 857,
+      "scrollWidth": 396,
+      "scrollHeight": 3113,
+      "nav": true,
+      "footer": true,
+      "canvas": null,
+      "canvasVisible": null,
+      "crt": null,
+      "hud": null,
+      "pad": null,
+      "padCompact": null,
+      "hudBtns": [],
+      "padBtns": [],
+      "notice": null,
+      "pauseText": null,
+      "overflow": [
+        {
+          "el": "div.pixel.neon-cyan",
+          "right": 696
+        },
+        {
+          "el": "a",
+          "right": 696
+        },
+        {
+          "el": "a.active",
+          "right": 696
+        },
+        {
+          "el": "a",
+          "right": 696
+        },
+        {
+          "el": "a",
+          "right": 696
+        },
+        {
+          "el": "a",
+          "right": 696
+        },
+        {
+          "el": "div",
+          "right": 696
+        },
+        {
+          "el": "div.pixel",
+          "right": 696
+        }
+      ],
+      "navRect": {
+        "x": 0,
+        "right": 390,
+        "w": 390,
+        "scrollW": 396
+      },
+      "navChildren": [
+        {
+          "el": "button.btn.ghost.hamburger",
+          "right": 396.3,
+          "w": 50.5
+        }
+      ],
+      "scrollX": 0
+    },
+    "game-detail": {
+      "vw": 396,
+      "vh": 857,
+      "scrollWidth": 396,
+      "scrollHeight": 1108,
+      "nav": true,
+      "footer": true,
+      "canvas": null,
+      "canvasVisible": null,
+      "crt": null,
+      "hud": null,
+      "pad": null,
+      "padCompact": null,
+      "hudBtns": [],
+      "padBtns": [],
+      "notice": null,
+      "pauseText": null,
+      "overflow": [
+        {
+          "el": "div.pixel.neon-cyan",
+          "right": 696
+        },
+        {
+          "el": "a",
+          "right": 696
+        },
+        {
+          "el": "a.active",
+          "right": 696
+        },
+        {
+          "el": "a",
+          "right": 696
+        },
+        {
+          "el": "a",
+          "right": 696
+        },
+        {
+          "el": "a",
+          "right": 696
+        },
+        {
+          "el": "div",
+          "right": 696
+        },
+        {
+          "el": "div.pixel",
+          "right": 696
+        }
+      ],
+      "navRect": {
+        "x": 0,
+        "right": 390,
+        "w": 390,
+        "scrollW": 396
+      },
+      "navChildren": [
+        {
+          "el": "button.btn.ghost.hamburger",
+          "right": 396.3,
+          "w": 50.5
+        }
+      ],
+      "scrollX": 0
+    },
+    "hall-of-fame": {
+      "vw": 396,
+      "vh": 857,
+      "scrollWidth": 396,
+      "scrollHeight": 857,
+      "nav": true,
+      "footer": true,
+      "canvas": null,
+      "canvasVisible": null,
+      "crt": null,
+      "hud": null,
+      "pad": null,
+      "padCompact": null,
+      "hudBtns": [],
+      "padBtns": [],
+      "notice": null,
+      "pauseText": null,
+      "overflow": [
+        {
+          "el": "div.pixel.neon-cyan",
+          "right": 696
+        },
+        {
+          "el": "a",
+          "right": 696
+        },
+        {
+          "el": "a",
+          "right": 696
+        },
+        {
+          "el": "a.active",
+          "right": 696
+        },
+        {
+          "el": "a",
+          "right": 696
+        },
+        {
+          "el": "a",
+          "right": 696
+        },
+        {
+          "el": "div",
+          "right": 696
+        },
+        {
+          "el": "div.pixel",
+          "right": 696
+        }
+      ],
+      "navRect": {
+        "x": 0,
+        "right": 390,
+        "w": 390,
+        "scrollW": 396
+      },
+      "navChildren": [
+        {
+          "el": "button.btn.ghost.hamburger",
+          "right": 396.3,
+          "w": 50.5
+        }
+      ],
+      "scrollX": 0
+    },
+    "about": {
+      "vw": 396,
+      "vh": 857,
+      "scrollWidth": 396,
+      "scrollHeight": 1869,
+      "nav": true,
+      "footer": true,
+      "canvas": null,
+      "canvasVisible": null,
+      "crt": null,
+      "hud": null,
+      "pad": null,
+      "padCompact": null,
+      "hudBtns": [],
+      "padBtns": [],
+      "notice": null,
+      "pauseText": null,
+      "overflow": [
+        {
+          "el": "div.pixel.neon-cyan",
+          "right": 696
+        },
+        {
+          "el": "a",
+          "right": 696
+        },
+        {
+          "el": "a",
+          "right": 696
+        },
+        {
+          "el": "a",
+          "right": 696
+        },
+        {
+          "el": "a.active",
+          "right": 696
+        },
+        {
+          "el": "a",
+          "right": 696
+        },
+        {
+          "el": "div",
+          "right": 696
+        },
+        {
+          "el": "div.pixel",
+          "right": 696
+        }
+      ],
+      "navRect": {
+        "x": 0,
+        "right": 390,
+        "w": 390,
+        "scrollW": 396
+      },
+      "navChildren": [
+        {
+          "el": "button.btn.ghost.hamburger",
+          "right": 396.3,
+          "w": 50.5
+        }
+      ],
+      "scrollX": 0
+    },
+    "auth": {
+      "vw": 396,
+      "vh": 857,
+      "scrollWidth": 396,
+      "scrollHeight": 936,
+      "nav": true,
+      "footer": true,
+      "canvas": null,
+      "canvasVisible": null,
+      "crt": null,
+      "hud": null,
+      "pad": null,
+      "padCompact": null,
+      "hudBtns": [],
+      "padBtns": [],
+      "notice": null,
+      "pauseText": null,
+      "overflow": [
+        {
+          "el": "div.pixel.neon-cyan",
+          "right": 696
+        },
+        {
+          "el": "a",
+          "right": 696
+        },
+        {
+          "el": "a",
+          "right": 696
+        },
+        {
+          "el": "a",
+          "right": 696
+        },
+        {
+          "el": "a",
+          "right": 696
+        },
+        {
+          "el": "a.active",
+          "right": 696
+        },
+        {
+          "el": "div",
+          "right": 696
+        },
+        {
+          "el": "div.pixel",
+          "right": 696
+        }
+      ],
+      "navRect": {
+        "x": 0,
+        "right": 390,
+        "w": 390,
+        "scrollW": 396
+      },
+      "navChildren": [
+        {
+          "el": "button.btn.ghost.hamburger",
+          "right": 396.3,
+          "w": 50.5
+        }
+      ],
+      "scrollX": 0
+    },
+    "detail-asteroids": {
+      "scrollWidth": 396
+    },
+    "detail-falling-blocks": {
+      "scrollWidth": 396
+    },
+    "detail-brick-breaker": {
+      "scrollWidth": 396
+    },
+    "detail-snake": {
+      "scrollWidth": 396
+    },
+    "detail-neon-ascent": {
+      "scrollWidth": 396
+    },
+    "detail-circuit-cross": {
+      "scrollWidth": 396
+    }
+  },
+  "keyboardEnterOnPad": {
+    "game": "brick-breaker",
+    "baselineChangedPx": 0,
+    "afterEnterChangedPx": 1376
+  }
+}
