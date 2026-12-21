@@ -18,7 +18,7 @@ Tema: **$ARGUMENTS** (si está vacío, pregunta el tema con AskUserQuestion ante
 5. **Elige**: AskUserQuestion con las 3 propuestas (recomendada primero) más "Ninguna". Si el usuario quiere mezclar ideas, combina los specs y confirma antes de guardar.
 6. **Guarda** la elegida como `specs/NN-<id>-game.md`: `NN` = siguiente número libre en `specs/`, estado `Borrador`, sustituyendo `NN` en el texto. Comprueba que el `id` no exista en `features/arcade/playable.ts`.
 7. **Registra** en `.claude/agent-memory/game-jam/MEMORY.md`: una fila en "Temas jugados" y una fila por propuesta en "Registro de sugerencias" con sus puntos (`aceptada` con ruta del spec para la elegida, `rechazada` + motivo breve para las otras, o las 3 `rechazada` si fue "Ninguna").
-8. **Cierra** con: ruta del spec, decisiones abiertas que trae el spec y el siguiente paso: revisarlo, cambiar el estado a aprobado y ejecutar `/spec-impl NN-<id>-game`.
+8. **Cierra** con: ruta del spec, decisiones abiertas que trae el spec y el siguiente paso: revisarlo, cambiar el estado a aprobado y ejecutar `/spec-implement-game NN-<id>-game` (implementa y después audita skins y móvil).
 
 ## Reglas
 - No escribas código, migraciones ni rutas: solo el spec y la memoria.
