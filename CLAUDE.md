@@ -99,13 +99,14 @@ Six skills are installed with the `skills` CLI (`npx skills@latest add ...`) and
 
 ## Project subagents (`.claude/agents/`)
 
-Five project subagents, each with persistent project memory (`memory: project`): its log of past suggestions lives in `.claude/agent-memory/<agent>/MEMORY.md` (versioned; loaded into the agent's prompt automatically). Each one reads its log before proposing, avoids repeating ideas, and appends its new suggestions with a status (`propuesta`, `aceptada`, `rechazada`, `implementada`). When a suggestion is accepted or rejected, tell the agent (or edit its `MEMORY.md`) so the status stays current. None of them edits app code: they write at most `Borrador` specs in `specs/`, reports in `docs/evidence/`, and their own memory.
+Six project subagents, each with persistent project memory (`memory: project`): its log of past suggestions lives in `.claude/agent-memory/<agent>/MEMORY.md` (versioned; loaded into the agent's prompt automatically). Each one reads its log before proposing, avoids repeating ideas, and appends its new suggestions with a status (`propuesta`, `aceptada`, `rechazada`, `implementada`). When a suggestion is accepted or rejected, tell the agent (or edit its `MEMORY.md`) so the status stays current. None of them edits app code: they write at most `Borrador` specs in `specs/`, reports in `docs/evidence/`, and their own memory.
 
 - `game-planner` — decides which NEW game fits the platform (category gaps, canvas/`ArcadePlayer` viability, touch controls, `max_score`, originality); ranks candidates and, on request, drafts the spec.
 - `game-expander` — expansion ideas for the implemented games (modes, levels, power-ups, achievements), flagging `max_score`/migration and engine-test impact.
 - `mobile-porter` — audits mobile web (390 px) and PWA readiness with Playwright; report in `docs/evidence/mobile-audit-<date>/`.
 - `skin-designer` — checks that every real game has at least 3 skins: `classic` (default), `neon`, `retro`. There is no skin system yet, so its first output is that system's spec.
 - `game-jam` — one game proposal with a full spec for a theme and an angle. Run it through the local skill `/game-jam <tema>` (`.claude/skills/game-jam/`, user-invoked only), which launches 3 in parallel, lets the user choose one, saves it as `specs/NN-<id>-game.md` (`Borrador`) and records all three in the game-jam memory (the parallel agents only read it).
+- `game-performance-booster` — audits the performance of one real game given its id (validated against `PLAYABLE_GAME_IDS`): a static checklist of the canvas/loop anti-patterns already solved in SPEC 05/10/15 (`onStats` per frame, live `shadowBlur`, static art redrawn, per-frame allocations, unbounded worlds, ...) plus fps/p95 per skin with CPU ×4 and the route's Web Vitals, compared with the baselines in its memory; it also validates performance problems passed to it. Report in `docs/evidence/perf-<id>-<date>/`.
 
 ## Visual verification (Playwright MCP)
 
