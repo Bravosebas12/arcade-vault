@@ -15,7 +15,7 @@ Pendientes del proyecto y decisiones que guían a los agentes (`.claude/agents/`
 
 ## Móvil (prioridad 2)
 - [ ] Controles táctiles para `asteroids` (METEOR STORM): hoy solo teclado.
-- [ ] Controles táctiles para `falling-blocks` (FALLING BLOCKS): hoy solo teclado.
+- [x] Controles táctiles para `falling-blocks` (FALLING BLOCKS): mando virtual con autorrepetición y pantalla inmersiva (SPEC 12, `docs/evidence/spec-12/`).
 - [ ] Controles táctiles para `snake` (NEON SNAKE): hoy solo teclado.
 - [ ] Primera auditoría móvil con `@mobile-porter` (390 px y horizontal) de todo el sitio. Ya hecha solo para la pantalla de NEON ASCENT (`docs/evidence/spec-10/`, PR #30); de ella salieron el arreglo del modal de GAME OVER (PR #32) y este pendiente:
   - [ ] La barra de navegación (`.av-nav`) se desplaza 6 px en horizontal a 390 px en las demás páginas.

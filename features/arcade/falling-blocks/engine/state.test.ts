@@ -5,6 +5,7 @@ import {
   createFallingBlocksState,
   fallingBlocksStats,
   ghostY,
+  pieceLocked,
   stepFallingBlocks,
   type FallingBlocksPiece,
   type FallingBlocksState,
@@ -226,5 +227,41 @@ describe("game over", () => {
 describe("fallingBlocksStats", () => {
   it("returns { score, lives: null, level }", () => {
     expect(fallingBlocksStats(game({ score: 1234, level: 4, lines: 35 }))).toEqual({ score: 1234, lives: null, level: 4 });
+  });
+});
+
+describe("pieceLocked", () => {
+  const rng = pickO;
+
+  it("is true after a hard drop", () => {
+    const before = game({ current: piece(T, 3, 0) });
+    expect(pieceLocked(before, applyFallingBlocksAction(before, "hardDrop", rng))).toBe(true);
+  });
+
+  it("is true after a soft drop that locks the piece, false after one that only moves it down", () => {
+    const resting = game({ current: piece(O, 4, ROWS - 2) });
+    expect(pieceLocked(resting, applyFallingBlocksAction(resting, "softDrop", rng))).toBe(true);
+    const falling = game({ current: piece(O, 4, 0) });
+    expect(pieceLocked(falling, applyFallingBlocksAction(falling, "softDrop", rng))).toBe(false);
+  });
+
+  it("is false after moving or rotating", () => {
+    const before = game({ current: piece(T, 3, 2) });
+    for (const action of ["left", "right", "rotate"] as const) {
+      expect(pieceLocked(before, applyFallingBlocksAction(before, action, rng))).toBe(false);
+    }
+  });
+
+  it("is false after an automatic step that only moves the piece down, true after one that locks it", () => {
+    const falling = game({ current: piece(O, 4, 0) });
+    expect(pieceLocked(falling, stepFallingBlocks(falling, falling.dropInterval, rng))).toBe(false);
+    expect(pieceLocked(falling, stepFallingBlocks(falling, 0.01, rng))).toBe(false);
+    const resting = game({ current: piece(O, 4, ROWS - 2) });
+    expect(pieceLocked(resting, stepFallingBlocks(resting, resting.dropInterval, rng))).toBe(true);
+  });
+
+  it("is false for the same state", () => {
+    const state = game();
+    expect(pieceLocked(state, state)).toBe(false);
   });
 });

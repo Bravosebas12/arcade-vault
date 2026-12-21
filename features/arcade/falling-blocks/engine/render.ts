@@ -32,6 +32,15 @@ const CONTROLS: readonly [keys: string, label: string][] = [
   ["P", "pausa"],
 ];
 
+/** With the virtual gamepad (SPEC 12) the rows name the keys and the gamepad buttons. */
+const PAD_CONTROLS: readonly [keys: string, label: string][] = [
+  ["← →", "mover"],
+  ["↑ X A", "rotar"],
+  ["↓", "bajar"],
+  ["Spc B", "caída"],
+  ["P", "pausa"],
+];
+
 /** Sets the font, shrinking it so `text` fits in `maxWidth`. */
 function fitFont(ctx: CanvasRenderingContext2D, text: string, size: number, family: string, maxWidth: number, weight = "") {
   const font = (px: number) => `${weight ? weight + " " : ""}${px}px ${family}`;
@@ -104,7 +113,7 @@ function drawNext(ctx: CanvasRenderingContext2D, state: FallingBlocksState, top:
 // The column sizes and offsets below are logical px at scale 1; `s` enlarges the texts when the
 // canvas is displayed narrower than W (phones), up to what the 120×600 column can hold.
 
-function drawPanel(ctx: CanvasRenderingContext2D, state: FallingBlocksState, hudScale: number, palette: ArcadePalette) {
+function drawPanel(ctx: CanvasRenderingContext2D, state: FallingBlocksState, hudScale: number, palette: ArcadePalette, pad: boolean) {
   const s = Math.min(hudScale, MAX_PANEL_SCALE);
   // Same GameStats the canvas notifies to React, so the column and the player HUD always match.
   const { score, level } = fallingBlocksStats(state);
@@ -138,10 +147,20 @@ function drawPanel(ctx: CanvasRenderingContext2D, state: FallingBlocksState, hud
   y += 8 * s;
   drawLabel(ctx, "CONTROLS", y, s, palette);
   y += 6 * s;
-  for (const [keys, label] of CONTROLS) {
+  const rows = pad ? PAD_CONTROLS : CONTROLS;
+  // The gamepad rows are longer: they all take the size that fits the widest one, so they line up.
+  let widest: string | null = null;
+  if (pad) {
+    ctx.font = `${11 * s}px ${MONO}`;
+    for (const [keys, label] of rows) {
+      const text = `${keys} ${label}`;
+      if (widest === null || ctx.measureText(text).width > ctx.measureText(widest).width) widest = text;
+    }
+  }
+  for (const [keys, label] of rows) {
     y += 16 * s;
     const text = `${keys} ${label}`;
-    fitFont(ctx, text, 11 * s, MONO, PANEL_INNER);
+    fitFont(ctx, widest ?? text, 11 * s, MONO, PANEL_INNER);
     ctx.fillStyle = palette.magenta;
     ctx.fillText(keys, PANEL_X, y);
     ctx.fillStyle = palette.ink;
@@ -169,20 +188,21 @@ function drawOverlay(ctx: CanvasRenderingContext2D, title: string, sub: string, 
 /**
  * Draws the board, the ghost and current piece, the side column (SCORE, LINES, LEVEL, NEXT,
  * CONTROLS) and the "PAUSA" or "GAME OVER" / "Puntuación: X" screens. `hudScale` (see
- * features/arcade/lib/hud-scale.ts) only enlarges the texts.
+ * features/arcade/lib/hud-scale.ts) only enlarges the texts; `pad` (the player shows the virtual
+ * gamepad) lists the gamepad buttons in CONTROLS.
  */
 export function drawFallingBlocks(
   ctx: CanvasRenderingContext2D,
   state: FallingBlocksState,
   palette: ArcadePalette,
-  options: { paused: boolean; hudScale?: number },
+  options: { paused: boolean; hudScale?: number; pad?: boolean },
 ) {
   const s = options.hudScale ?? 1;
   ctx.fillStyle = palette.bg;
   ctx.fillRect(0, 0, W, H);
 
   drawBoard(ctx, state, palette);
-  drawPanel(ctx, state, s, palette);
+  drawPanel(ctx, state, s, palette, options.pad ?? false);
 
   if (state.phase === "gameover") drawOverlay(ctx, "GAME OVER", `Puntuación: ${state.score}`, BOARD_H / 2, s, palette);
   // Above the center, so the CRT "EN PAUSA" shown over the canvas does not cover it.

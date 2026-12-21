@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { IMMERSIVE_PATHS, isImmersivePath } from "@/shared/lib/immersive-paths";
 
 describe("isImmersivePath", () => {
-  it("lists the NEON ASCENT, CIRCUIT CROSS and METEOR STORM players", () => {
-    expect(IMMERSIVE_PATHS).toEqual(["/juegos/neon-ascent/jugar", "/juegos/circuit-cross/jugar", "/juegos/asteroids/jugar"]);
+  it("lists the NEON ASCENT, CIRCUIT CROSS, METEOR STORM and FALLING BLOCKS players", () => {
+    expect(IMMERSIVE_PATHS).toEqual(["/juegos/neon-ascent/jugar", "/juegos/circuit-cross/jugar", "/juegos/asteroids/jugar", "/juegos/falling-blocks/jugar"]);
   });
 
   it("is true for the immersive players (with or without a trailing slash)", () => {
@@ -11,6 +11,7 @@ describe("isImmersivePath", () => {
     expect(isImmersivePath("/juegos/neon-ascent/jugar/")).toBe(true);
     expect(isImmersivePath("/juegos/circuit-cross/jugar")).toBe(true);
     expect(isImmersivePath("/juegos/asteroids/jugar")).toBe(true);
+    expect(isImmersivePath("/juegos/falling-blocks/jugar")).toBe(true);
   });
 
   it("is false for the rest of the site and the other games", () => {
@@ -23,7 +24,7 @@ describe("isImmersivePath", () => {
       "/juegos/neon-ascent",
       "/juegos/circuit-cross",
       "/juegos/asteroids",
-      "/juegos/falling-blocks/jugar",
+      "/juegos/falling-blocks",
       "/juegos/brick-breaker/jugar",
       "/juegos/snake/jugar",
     ]) {
