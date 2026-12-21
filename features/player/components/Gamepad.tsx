@@ -47,8 +47,9 @@ export type GamepadProps = {
   /**
    * Optional (SPEC 11): called when a held button is released (pointerup, pointercancel,
    * lostpointercapture). It may be called more than once per press (pointerup is followed by
-   * lostpointercapture), so the consumer must be idempotent. Never for disabled buttons, and not
-   * for keyboard activation (Enter/Space on a focused button), which is a press without a hold.
+   * lostpointercapture), so the consumer must be idempotent. Never for disabled buttons. Keyboard
+   * activation (Enter/Space on a focused button) is a press without a hold: onPress is followed
+   * right away by onRelease, so the button never stays held.
    */
   onRelease?: (button: PadButton) => void;
 };
@@ -110,7 +111,9 @@ export function Gamepad({ onPress, disabled = [], theme = "classic", brand, lege
       onClick: (e: MouseEvent<HTMLButtonElement>) => {
         if (e.detail !== 0) return;
         onGesture?.();
-        if (!isDisabled) onPress(button);
+        if (isDisabled) return;
+        onPress(button);
+        onRelease?.(button);
       },
       onContextMenu: (e: MouseEvent<HTMLButtonElement>) => e.preventDefault(),
     };
