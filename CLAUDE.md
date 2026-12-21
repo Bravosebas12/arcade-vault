@@ -65,6 +65,8 @@ npm run db:types  # regenerate shared/lib/supabase/database.types.ts from the li
 
 **Contact email (Resend)**: copy `.env.example` to `.env.local` (git-ignored) and fill `RESEND_API_KEY` and `CONTACT_TO_EMAIL`; `CONTACT_FROM_EMAIL` is optional. They are server-only variables (never `NEXT_PUBLIC_`), read inside the Server Action at request time. Without a verified domain the sender is `onboarding@resend.dev` (the default) and Resend only delivers to the Resend account owner's email, so `CONTACT_TO_EMAIL` must be that address. A missing variable or a Resend error shows the error terminal and logs only the reason to the server console.
 
+**Testing on a phone (dev only)**: `next.config.ts` reads `allowedDevOrigins` from `DEV_ALLOWED_ORIGINS` (comma-separated hostnames or IPs, no scheme or port; empty when unset). Each developer puts their own PC's LAN IP in `.env.local` (never committed), runs `npm run dev -- -H 0.0.0.0` and opens `http://<IP>:3000` on a phone on the same Wi-Fi; restart `next dev` after changing it.
+
 Tests cover pure logic only and sit next to the code they test (`*.test.ts` under `features/` and `shared/`, the only folders `vitest.config.ts` includes); the contact Server Action test mocks `resend` with `vi.mock` and never reads `.env.local`; the Supabase tests stub variables with `vi.stubEnv` and the network with `vi.stubGlobal("fetch", ...)`. There are no component or end-to-end tests yet.
 
 ## Stack and versions
