@@ -1,0 +1,517 @@
+{
+ "initial": {
+  "nav": false,
+  "scrollWidth": 390,
+  "scrollHeight": 844,
+  "innerWidth": 390,
+  "innerHeight": 844,
+  "canvas": {
+   "x": 14,
+   "y": 136,
+   "width": 362,
+   "height": 280.109375,
+   "bottom": 416.109375,
+   "right": 376
+  },
+  "cellCssPx": 12.928571428571427,
+  "canvasStyle": {
+   "touchAction": "none",
+   "userSelect": "none",
+   "webkitUserSelect": "none",
+   "tapHighlight": "rgba(0, 0, 0, 0)"
+  },
+  "hud": {
+   "x": 8,
+   "y": 8,
+   "width": 374,
+   "height": 114,
+   "bottom": 122,
+   "right": 382
+  },
+  "crt": {
+   "x": 8,
+   "y": 130,
+   "width": 374,
+   "height": 292.109375,
+   "bottom": 422.109375,
+   "right": 382
+  },
+  "gamepad": {
+   "x": 8,
+   "y": 438.109375,
+   "width": 374,
+   "height": 178,
+   "bottom": 616.109375,
+   "right": 382
+  },
+  "gapCrtPad": 16,
+  "hudButtons": [
+   {
+    "text": "PAUSA",
+    "aria": null,
+    "hasSvg": false,
+    "x": 17,
+    "y": 17,
+    "width": 174,
+    "height": 44,
+    "bottom": 61,
+    "right": 191
+   },
+   {
+    "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+    "aria": "REGRESAR AL ARCADE VAULT",
+    "hasSvg": true,
+    "x": 199,
+    "y": 17,
+    "width": 174,
+    "height": 44,
+    "bottom": 61,
+    "right": 373
+   },
+   {
+    "text": "FIN",
+    "aria": null,
+    "hasSvg": false,
+    "x": 17,
+    "y": 69,
+    "width": 174,
+    "height": 44,
+    "bottom": 113,
+    "right": 191
+   },
+   {
+    "text": "SALIR",
+    "aria": null,
+    "hasSvg": false,
+    "x": 199,
+    "y": 69,
+    "width": 174,
+    "height": 44,
+    "bottom": 113,
+    "right": 373
+   }
+  ],
+  "brand": "ARCADE VAULT◆NEON SNAKE",
+  "legend": "FLECHAS / WASD GIRAR · P PAUSA",
+  "legendVisible": false,
+  "startVisible": null,
+  "disabled": [
+   "Cambiar colores",
+   "Botón B",
+   "Botón A"
+  ],
+  "labels": [
+   "Girar arriba",
+   "Girar a la izquierda",
+   "Girar a la derecha",
+   "Girar abajo",
+   "Cambiar colores",
+   "Pausa",
+   "Botón B",
+   "Botón A"
+  ],
+  "dpad": {
+   "x": 23,
+   "y": 455.109375,
+   "width": 144,
+   "height": 144,
+   "bottom": 599.109375,
+   "right": 167
+  },
+  "dpButton": {
+   "x": 72,
+   "y": 455.109375,
+   "width": 46,
+   "height": 46,
+   "bottom": 501.109375,
+   "right": 118
+  },
+  "abButton": {
+   "x": 303,
+   "y": 495.109375,
+   "width": 64,
+   "height": 64,
+   "bottom": 559.109375,
+   "right": 367
+  },
+  "rotateNotice": null,
+  "pausedText": "PAUSA",
+  "orientation": "portrait-primary",
+  "coarse": true
+ },
+ "turnUp": {
+  "before": {
+   "x": 11,
+   "y": 10
+  },
+  "path": [
+   {
+    "x": 12,
+    "y": 10
+   },
+   {
+    "x": 12,
+    "y": 9
+   },
+   {
+    "x": 12,
+    "y": 8
+   },
+   {
+    "x": 12,
+    "y": 7
+   }
+  ],
+  "wentUp": true
+ },
+ "upLeftSameFrame": {
+  "before": {
+   "x": 14,
+   "y": 6
+  },
+  "path": [
+   {
+    "x": 14,
+    "y": 6
+   },
+   {
+    "x": 14,
+    "y": 5
+   },
+   {
+    "x": 13,
+    "y": 5
+   },
+   {
+    "x": 12,
+    "y": 5
+   }
+  ],
+  "wentUpThenLeft": true
+ },
+ "downRightTaps": {
+  "head": {
+   "x": 15,
+   "y": 6
+  }
+ },
+ "ab": {
+  "ariaDisabled": [
+   [
+    "Botón B",
+    "true",
+    "0.35"
+   ],
+   [
+    "Botón A",
+    "true",
+    "0.35"
+   ]
+  ],
+  "straight": true,
+  "before": {
+   "x": 15,
+   "y": 6
+  },
+  "path": [
+   {
+    "x": 15,
+    "y": 6
+   },
+   {
+    "x": 16,
+    "y": 6
+   },
+   {
+    "x": 17,
+    "y": 6
+   }
+  ]
+ },
+ "pause": {
+  "label": "REANUDAR",
+  "frozen": true,
+  "buttonsDontMove": true,
+  "resumeAfterPressesPath": [
+   {
+    "x": 17,
+    "y": 6
+   },
+   {
+    "x": 18,
+    "y": 6
+   },
+   {
+    "x": 19,
+    "y": 6
+   },
+   {
+    "x": 20,
+    "y": 6
+   }
+  ],
+  "padPressesWhilePausedIgnored": true
+ },
+ "swipeUp": {
+  "before": {
+   "x": 22,
+   "y": 6
+  },
+  "path": [
+   {
+    "x": 22,
+    "y": 6
+   },
+   {
+    "x": 22,
+    "y": 5
+   },
+   {
+    "x": 22,
+    "y": 4
+   }
+  ],
+  "wentUp": true
+ },
+ "swipeL": {
+  "before": {
+   "x": 25,
+   "y": 3
+  },
+  "path": [
+   {
+    "x": 25,
+    "y": 3
+   },
+   {
+    "x": 25,
+    "y": 2
+   },
+   {
+    "x": 24,
+    "y": 2
+   },
+   {
+    "x": 23,
+    "y": 2
+   }
+  ],
+  "upThenLeft": true
+ },
+ "canvasTap": {
+  "before": {
+   "x": 21,
+   "y": 2
+  },
+  "path": [
+   {
+    "x": 21,
+    "y": 2
+   },
+   {
+    "x": 20,
+    "y": 2
+   },
+   {
+    "x": 19,
+    "y": 2
+   }
+  ],
+  "noTurn": true
+ },
+ "noGestures": {
+  "scrollY": 0,
+  "scrollX": 0,
+  "scale": 1,
+  "selection": ""
+ },
+ "autopilot": {
+  "reachedLevel": 3,
+  "padTaps": 57,
+  "seconds": 41.542,
+  "score": "400"
+ },
+ "gameOver": {
+  "modal": true,
+  "measure": {
+   "nav": false,
+   "scrollWidth": 390,
+   "scrollHeight": 844,
+   "innerWidth": 390,
+   "innerHeight": 844,
+   "canvas": {
+    "x": 14,
+    "y": 136,
+    "width": 362,
+    "height": 280.109375,
+    "bottom": 416.109375,
+    "right": 376
+   },
+   "cellCssPx": 12.928571428571427,
+   "canvasStyle": {
+    "touchAction": "none",
+    "userSelect": "none",
+    "webkitUserSelect": "none",
+    "tapHighlight": "rgba(0, 0, 0, 0)"
+   },
+   "hud": {
+    "x": 8,
+    "y": 8,
+    "width": 374,
+    "height": 114,
+    "bottom": 122,
+    "right": 382
+   },
+   "crt": {
+    "x": 8,
+    "y": 130,
+    "width": 374,
+    "height": 292.109375,
+    "bottom": 422.109375,
+    "right": 382
+   },
+   "gamepad": {
+    "x": 8,
+    "y": 438.109375,
+    "width": 374,
+    "height": 178,
+    "bottom": 616.109375,
+    "right": 382
+   },
+   "gapCrtPad": 16,
+   "hudButtons": [
+    {
+     "text": "PAUSA",
+     "aria": null,
+     "hasSvg": false,
+     "x": 17,
+     "y": 17,
+     "width": 174,
+     "height": 44,
+     "bottom": 61,
+     "right": 191
+    },
+    {
+     "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+     "aria": "REGRESAR AL ARCADE VAULT",
+     "hasSvg": true,
+     "x": 199,
+     "y": 17,
+     "width": 174,
+     "height": 44,
+     "bottom": 61,
+     "right": 373
+    },
+    {
+     "text": "FIN",
+     "aria": null,
+     "hasSvg": false,
+     "x": 17,
+     "y": 69,
+     "width": 174,
+     "height": 44,
+     "bottom": 113,
+     "right": 191
+    },
+    {
+     "text": "SALIR",
+     "aria": null,
+     "hasSvg": false,
+     "x": 199,
+     "y": 69,
+     "width": 174,
+     "height": 44,
+     "bottom": 113,
+     "right": 373
+    }
+   ],
+   "brand": "ARCADE VAULT◆NEON SNAKE",
+   "legend": "FLECHAS / WASD GIRAR · P PAUSA",
+   "legendVisible": false,
+   "startVisible": null,
+   "disabled": [
+    "Cambiar colores",
+    "Botón B",
+    "Botón A"
+   ],
+   "labels": [
+    "Girar arriba",
+    "Girar a la izquierda",
+    "Girar a la derecha",
+    "Girar abajo",
+    "Cambiar colores",
+    "Pausa",
+    "Botón B",
+    "Botón A"
+   ],
+   "dpad": {
+    "x": 23,
+    "y": 455.109375,
+    "width": 144,
+    "height": 144,
+    "bottom": 599.109375,
+    "right": 167
+   },
+   "dpButton": {
+    "x": 72,
+    "y": 455.109375,
+    "width": 46,
+    "height": 46,
+    "bottom": 501.109375,
+    "right": 118
+   },
+   "abButton": {
+    "x": 303,
+    "y": 495.109375,
+    "width": 64,
+    "height": 64,
+    "bottom": 559.109375,
+    "right": 367
+   },
+   "rotateNotice": null,
+   "pausedText": "PAUSA",
+   "orientation": "portrait-primary",
+   "coarse": true
+  }
+ },
+ "sounds": {
+  "contexts": 1,
+  "state": "running",
+  "eat660": true,
+  "bonus784_1046": true,
+  "die300": true,
+  "level523_659_784_1046": true,
+  "total": 33,
+  "sinceAutopilot": 33
+ },
+ "modalLandscape": {
+  "notice": false,
+  "orientation": "landscape-primary"
+ },
+ "saved": {
+  "text": true,
+  "av_scores": "[{\"game\":\"snake\",\"score\":400,\"name\":\"INVITADO\",\"at\":1797887581231}]"
+ },
+ "restart": {
+  "modalGone": true,
+  "hud": {
+   "score": "0",
+   "level": "01",
+   "lives": "♥ ♥ ♥"
+  }
+ },
+ "home": {
+  "url": "http://localhost:3014/",
+  "nav": 1
+ },
+ "backToGame": {
+  "url": "http://localhost:3014/juegos/snake/jugar",
+  "hud": {
+   "score": "0",
+   "level": "01",
+   "lives": "♥ ♥ ♥"
+  },
+  "modal": 1
+ },
+ "errors": []
+}
