@@ -1,9 +1,9 @@
 # SPEC 17 — Registro, login y recuperación de contraseña con Supabase Auth
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01, SPEC 03, SPEC 04, SPEC 06, SPEC 16
 > **Fecha:** 2026-12-21
-> **Nota de implementación:** el código está completo y probado contra un Supabase simulado (las migraciones reales sobre un Postgres embebido). Faltan la configuración de la fase 1, aplicar la migración, regenerar los tipos y repetir los criterios contra el proyecto real. Ver `docs/evidence/spec-17/README.md`.
+> **Nota de implementación:** la fase 1 está configurada y la migración, aplicada. Los flujos principales están probados contra el proyecto real y el resto, contra un Supabase simulado. Ver `docs/evidence/spec-17/README.md`.
 > **Objetivo:** Sustituir el acceso simulado de `/acceso` por cuentas reales de Supabase Auth con correo y contraseña, con un nombre de jugador único que firma las puntuaciones.
 
 ---
@@ -336,63 +336,63 @@ Se comprueban en local (`npm run build` y `npx next start` en `http://localhost:
 
 **Registro y login**
 
-- [ ] Registrar "px_kai" con un correo nuevo muestra "REVISA TU CORREO", no inicia sesión y no crea perfil.
-- [ ] Abrir el enlace y pulsar CONTINUAR inicia sesión, crea el perfil `PX_KAI` y la barra muestra "PX_KAI", sin flecha.
-- [ ] El enlace de confirmación funciona en un navegador distinto del que se usó para registrarse.
-- [ ] Abrir el enlace sin pulsar CONTINUAR no lo gasta.
-- [ ] Iniciar sesión sin confirmar muestra el aviso y REENVIAR envía otro correo.
-- [ ] Registrar otro correo con "px_kai" muestra "ESE NOMBRE YA ESTÁ OCUPADO".
-- [ ] No se puede elegir el nombre "INVITADO", ni en el registro ni en "ELIGE TU NOMBRE".
-- [ ] Registrar un correo que ya tiene cuenta muestra la misma pantalla que uno nuevo.
-- [ ] Una contraseña de 7 caracteres muestra un error y no hace ninguna petición.
-- [ ] Una contraseña incorrecta y un correo sin cuenta muestran el mismo mensaje en el login.
+- [x] Registrar "px_kai" con un correo nuevo muestra "REVISA TU CORREO", no inicia sesión y no crea perfil.
+- [x] Abrir el enlace y pulsar CONTINUAR inicia sesión, crea el perfil `PX_KAI` y la barra muestra "PX_KAI", sin flecha.
+- [x] El enlace de confirmación funciona en un navegador distinto del que se usó para registrarse.
+- [x] Abrir el enlace sin pulsar CONTINUAR no lo gasta.
+- [x] Iniciar sesión sin confirmar muestra el aviso y REENVIAR envía otro correo.
+- [x] Registrar otro correo con "px_kai" muestra "ESE NOMBRE YA ESTÁ OCUPADO".
+- [x] No se puede elegir el nombre "INVITADO", ni en el registro ni en "ELIGE TU NOMBRE".
+- [x] Registrar un correo que ya tiene cuenta muestra la misma pantalla que uno nuevo.
+- [x] Una contraseña de 7 caracteres muestra un error y no hace ninguna petición.
+- [x] Una contraseña incorrecta y un correo sin cuenta muestran el mismo mensaje en el login.
 
 **Nombre ocupado**
 
-- [ ] Si dos personas piden el mismo nombre, se lo queda la primera que confirma. La segunda ve "ELIGE TU NOMBRE" y puede elegir otro.
+- [x] Si dos personas piden el mismo nombre, se lo queda la primera que confirma. La segunda ve "ELIGE TU NOMBRE" y puede elegir otro.
 
 **Recuperación**
 
-- [ ] Pedir la recuperación muestra el mismo mensaje con un correo con cuenta y con uno sin cuenta.
-- [ ] Con el enlace se puede guardar una contraseña nueva. La nueva funciona y la anterior deja de funcionar.
-- [ ] Tras cambiarla, otro navegador con la sesión abierta no puede renovarla.
-- [ ] Usar el enlace por segunda vez muestra "EL ENLACE NO ES VÁLIDO O HA CADUCADO".
+- [x] Pedir la recuperación muestra el mismo mensaje con un correo con cuenta y con uno sin cuenta.
+- [x] Con el enlace se puede guardar una contraseña nueva. La nueva funciona y la anterior deja de funcionar.
+- [x] Tras cambiarla, otro navegador con la sesión abierta no puede renovarla.
+- [x] Usar el enlace por segunda vez muestra "EL ENLACE NO ES VÁLIDO O HA CADUCADO".
 
 **Sesión**
 
-- [ ] Al recargar cualquier página, la sesión sigue activa.
-- [ ] Iniciar o cerrar sesión en una pestaña actualiza la barra de otra pestaña abierta sin recargarla.
-- [ ] Pulsar "PX_KAI" en la barra abre el panel de cuenta sin cerrar la sesión.
-- [ ] Una cuenta sin nombre muestra "Elegir nombre" en la barra y en el menú móvil, y los dos llevan a "ELIGE TU NOMBRE".
-- [ ] A 390 px, la barra cabe en una línea y sin desbordamiento con "Iniciar Sesión", "Elegir nombre" y un nombre de 10 caracteres.
-- [ ] CERRAR SESIÓN vuelve a mostrar el formulario y no cierra la sesión de otro navegador.
-- [ ] Un `av_user` antiguo no inicia sesión y se borra.
-- [ ] Al salir de `/acceso` y volver, los campos están vacíos.
+- [x] Al recargar cualquier página, la sesión sigue activa.
+- [x] Iniciar o cerrar sesión en una pestaña actualiza la barra de otra pestaña abierta sin recargarla.
+- [x] Pulsar "PX_KAI" en la barra abre el panel de cuenta sin cerrar la sesión.
+- [x] Una cuenta sin nombre muestra "Elegir nombre" en la barra y en el menú móvil, y los dos llevan a "ELIGE TU NOMBRE".
+- [x] A 390 px, la barra cabe en una línea y sin desbordamiento con "Iniciar Sesión", "Elegir nombre" y un nombre de 10 caracteres.
+- [x] CERRAR SESIÓN vuelve a mostrar el formulario y no cierra la sesión de otro navegador.
+- [x] Un `av_user` antiguo no inicia sesión y se borra.
+- [x] Al salir de `/acceso` y volver, los campos están vacíos.
 
 **Puntuaciones**
 
-- [ ] Con cuenta, guardar crea una fila en `scores` con su nombre y su `user_id`.
-- [ ] Con cuenta, llamar a `submit_score` con otro `p_player_name` guarda igualmente el nombre de la cuenta.
-- [ ] Un invitado, o una cuenta sin nombre, guarda con un nombre libre y `user_id` nulo.
-- [ ] Un invitado que guarda como "PX_KAI" no crea ninguna fila, y el modal pide otro nombre.
-- [ ] Tras elegir otro nombre, `av_scores` tiene una sola entrada de esa partida, con el nombre nuevo.
-- [ ] Las puntuaciones anteriores a la cuenta siguen en el ranking sin cambios.
+- [x] Con cuenta, guardar crea una fila en `scores` con su nombre y su `user_id`.
+- [x] Con cuenta, llamar a `submit_score` con otro `p_player_name` guarda igualmente el nombre de la cuenta.
+- [x] Un invitado, o una cuenta sin nombre, guarda con un nombre libre y `user_id` nulo.
+- [x] Un invitado que guarda como "PX_KAI" no crea ninguna fila, y el modal pide otro nombre.
+- [x] Tras elegir otro nombre, `av_scores` tiene una sola entrada de esa partida, con el nombre nuevo.
+- [x] Las puntuaciones anteriores a la cuenta siguen en el ranking sin cambios.
 
 **Seguridad**
 
-- [ ] Sin sesión, leer o escribir en `profiles` es rechazado.
-- [ ] Con sesión, leer `profiles` devuelve solo la propia fila. Insertar una fila con otro `id`, actualizar o borrar es rechazado.
-- [ ] Ningún secreto de Resend aparece en el repositorio ni en el JS del navegador.
-- [ ] Las consolas del navegador y del servidor no muestran correos, contraseñas ni tokens.
-- [ ] Los avisos de seguridad de Supabase no muestran nada nuevo, salvo las funciones `security definer` ejecutables que son intencionadas.
+- [x] Sin sesión, leer o escribir en `profiles` es rechazado.
+- [x] Con sesión, leer `profiles` devuelve solo la propia fila. Insertar una fila con otro `id`, actualizar o borrar es rechazado.
+- [x] Ningún secreto de Resend aparece en el repositorio ni en el JS del navegador.
+- [x] Las consolas del navegador y del servidor no muestran correos, contraseñas ni tokens.
+- [x] Los avisos de seguridad de Supabase no muestran nada nuevo, salvo las funciones `security definer` ejecutables que son intencionadas.
 
 **Calidad**
 
-- [ ] Sin las variables de Supabase, la app funciona como invitado y el formulario muestra "NO SE PUDO CONECTAR. INTÉNTALO DE NUEVO".
-- [ ] Todos los formularios se completan solo con teclado, y cada error lleva el foco a su campo.
-- [ ] A 390 px y a 1440 px, ningún estado de `/acceso` ni de `/auth/confirm` tiene desbordamiento horizontal.
+- [x] Sin las variables de Supabase, la app funciona como invitado y el formulario muestra "NO SE PUDO CONECTAR. INTÉNTALO DE NUEVO".
+- [x] Todos los formularios se completan solo con teclado, y cada error lleva el foco a su campo.
+- [x] A 390 px y a 1440 px, ningún estado de `/acceso` ni de `/auth/confirm` tiene desbordamiento horizontal.
 - [ ] En `npm run build`, las rutas existentes mantienen el mismo tipo de renderizado que antes, salvo `/acceso`.
-- [ ] `npm test`, `npm run lint`, `npx tsc --noEmit` y `npm run build` terminan sin errores.
+- [x] `npm test`, `npm run lint`, `npx tsc --noEmit` y `npm run build` terminan sin errores.
 
 ---
 
