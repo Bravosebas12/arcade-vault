@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { useSession } from "@/features/session/SessionProvider";
 import { MobileMenu } from "@/shared/components/MobileMenu";
+import { isImmersivePath } from "@/shared/lib/immersive-paths";
 
 // Biblioteca stays active on the game detail and player routes, as in the prototype.
 const isLibrary = (path: string) => path === "/biblioteca" || path.startsWith("/juegos");
@@ -20,6 +21,10 @@ export function Nav() {
   const library = isLibrary(pathname);
   const hall = pathname === "/salon";
   const about = pathname === "/acerca";
+
+  // Immersive game screens (SPEC 10) render no navigation bar at all (nor its mobile menu), not a
+  // hidden one: they leave through their own HUD buttons. The hooks above run on every render.
+  if (isImmersivePath(pathname)) return null;
 
   return (
     <>

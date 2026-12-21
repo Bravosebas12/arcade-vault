@@ -1,0 +1,75 @@
+{
+  "hud": {
+    "x": 8,
+    "y": 8,
+    "w": 374,
+    "h": 114,
+    "bottom": 122,
+    "right": 382
+  },
+  "buttons": [
+    {
+      "label": "PAUSA",
+      "x": 17,
+      "y": 17,
+      "w": 79,
+      "h": 44,
+      "bottom": 61,
+      "right": 96,
+      "fontSize": "9px",
+      "fontFamily": "\"Press Start 2P\""
+    },
+    {
+      "label": "COLORES",
+      "x": 104,
+      "y": 17,
+      "w": 98.5,
+      "h": 44,
+      "bottom": 61,
+      "right": 202.5,
+      "fontSize": "9px",
+      "fontFamily": "\"Press Start 2P\""
+    },
+    {
+      "label": "◂ ARCADE VAULT",
+      "x": 211,
+      "y": 17,
+      "w": 162.5,
+      "h": 44,
+      "bottom": 61,
+      "right": 373,
+      "fontSize": "9px",
+      "fontFamily": "\"Press Start 2P\""
+    },
+    {
+      "label": "FIN",
+      "x": 17,
+      "y": 69,
+      "w": 164.3,
+      "h": 44,
+      "bottom": 113,
+      "right": 181.3,
+      "fontSize": "9px",
+      "fontFamily": "\"Press Start 2P\""
+    },
+    {
+      "label": "SALIR",
+      "x": 189,
+      "y": 69,
+      "w": 183.7,
+      "h": 44,
+      "bottom": 113,
+      "right": 373,
+      "fontSize": "9px",
+      "fontFamily": "\"Press Start 2P\""
+    }
+  ],
+  "gaps": [
+    8,
+    8.5,
+    "row-break:8.0",
+    7.7
+  ],
+  "scrollWidth": 390,
+  "statsVisible": false
+}

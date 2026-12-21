@@ -5,8 +5,8 @@ import { filterGames } from "@/features/games/lib/filter-games";
 const ids = (games: readonly { id: string }[]) => games.map((g) => g.id);
 
 describe("filterGames", () => {
-  it("lists the four real games in catalog order", () => {
-    expect(ids(GAMES)).toEqual(["brick-breaker", "falling-blocks", "asteroids", "snake"]);
+  it("lists the five real games in catalog order", () => {
+    expect(ids(GAMES)).toEqual(["brick-breaker", "falling-blocks", "asteroids", "snake", "neon-ascent"]);
   });
 
   it("returns every game for TODOS and an empty query", () => {
@@ -17,6 +17,7 @@ describe("filterGames", () => {
     expect(ids(filterGames(GAMES, "", "SHOOTER"))).toEqual(["asteroids"]);
     expect(ids(filterGames(GAMES, "", "PUZZLE"))).toEqual(["falling-blocks"]);
     expect(ids(filterGames(GAMES, "", "ARCADE"))).toEqual(["brick-breaker", "snake"]);
+    expect(ids(filterGames(GAMES, "", "PLATFORM"))).toEqual(["neon-ascent"]);
   });
 
   it("filters by title ignoring case", () => {
@@ -24,6 +25,7 @@ describe("filterGames", () => {
     expect(ids(filterGames(GAMES, "METEOR", "TODOS"))).toEqual(["asteroids"]);
     expect(ids(filterGames(GAMES, "brick", "TODOS"))).toEqual(["brick-breaker"]);
     expect(ids(filterGames(GAMES, "neon s", "TODOS"))).toEqual(["snake"]);
+    expect(ids(filterGames(GAMES, "ascent", "TODOS"))).toEqual(["neon-ascent"]);
   });
 
   it("combines query and category", () => {

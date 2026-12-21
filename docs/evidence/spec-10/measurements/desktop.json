@@ -1,0 +1,722 @@
+{
+  "desktop-1440_layout": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "vvScale": 1,
+    "scrollY": 0,
+    "scrollWidth": 1440,
+    "scrollHeight": 1502,
+    "coarse": false,
+    "orientation": "landscape-primary",
+    "nav": false,
+    "compactClass": true,
+    "hud": {
+      "x": 194,
+      "y": 32,
+      "w": 1052,
+      "h": 130,
+      "bottom": 162,
+      "right": 1246
+    },
+    "hudStatsVisible": true,
+    "hudButtons": [
+      {
+        "label": "PAUSA",
+        "x": 213,
+        "y": 106,
+        "w": 100,
+        "h": 41,
+        "bottom": 147,
+        "right": 313,
+        "fontSize": "10px",
+        "fontFamily": "\"Press Start 2P\""
+      },
+      {
+        "label": "COLORES: CLASSIC",
+        "x": 323,
+        "y": 106,
+        "w": 227.6,
+        "h": 41,
+        "bottom": 147,
+        "right": 550.6,
+        "fontSize": "10px",
+        "fontFamily": "\"Press Start 2P\""
+      },
+      {
+        "label": "◂ REGRESAR AL ARCADE VAULT",
+        "x": 561,
+        "y": 106,
+        "w": 339.1,
+        "h": 41,
+        "bottom": 147,
+        "right": 899.7,
+        "fontSize": "10px",
+        "fontFamily": "\"Press Start 2P\""
+      },
+      {
+        "label": "FIN",
+        "x": 910,
+        "y": 106,
+        "w": 76.8,
+        "h": 41,
+        "bottom": 147,
+        "right": 986.5,
+        "fontSize": "10px",
+        "fontFamily": "\"Press Start 2P\""
+      },
+      {
+        "label": "SALIR",
+        "x": 997,
+        "y": 106,
+        "w": 100,
+        "h": 41,
+        "bottom": 147,
+        "right": 1096.5,
+        "fontSize": "10px",
+        "fontFamily": "\"Press Start 2P\""
+      }
+    ],
+    "hudGaps": [
+      10,
+      10.4,
+      9.9,
+      10.2
+    ],
+    "crt": {
+      "x": 499,
+      "y": 180,
+      "w": 441.8,
+      "h": 693.6,
+      "bottom": 873.6,
+      "right": 940.9
+    },
+    "crtInlineStyle": "--arena-w:420;--arena-h:640",
+    "crtPadding": "24px",
+    "crtBottomVisible": true,
+    "canvas": {
+      "x": 523,
+      "y": 204,
+      "w": 393.8,
+      "h": 600,
+      "bottom": 804,
+      "right": 916.9
+    },
+    "canvasStyle": {
+      "touchAction": "none",
+      "userSelect": "none"
+    },
+    "gamepad": {
+      "x": 194,
+      "y": 890,
+      "w": 1052,
+      "h": 458.8,
+      "bottom": 1348.4,
+      "right": 1246
+    },
+    "gpClass": "gp",
+    "gapCrtToPad": 16,
+    "gamepadButtons": [
+      {
+        "label": "Saltar",
+        "cls": "dp dp-up",
+        "x": 428,
+        "y": 975,
+        "w": 50,
+        "h": 50,
+        "bottom": 1024.8,
+        "right": 478,
+        "ariaDisabled": null,
+        "touchAction": "none"
+      },
+      {
+        "label": "Saltar a la izquierda",
+        "cls": "dp dp-left",
+        "x": 375,
+        "y": 1028,
+        "w": 50,
+        "h": 50,
+        "bottom": 1077.8,
+        "right": 425,
+        "ariaDisabled": null,
+        "touchAction": "none"
+      },
+      {
+        "label": "Saltar a la derecha",
+        "cls": "dp dp-right",
+        "x": 481,
+        "y": 1028,
+        "w": 50,
+        "h": 50,
+        "bottom": 1077.8,
+        "right": 531,
+        "ariaDisabled": null,
+        "touchAction": "none"
+      },
+      {
+        "label": "Abajo",
+        "cls": "dp dp-down is-disabled",
+        "x": 428,
+        "y": 1081,
+        "w": 50,
+        "h": 50,
+        "bottom": 1130.8,
+        "right": 478,
+        "ariaDisabled": "true",
+        "touchAction": "none"
+      },
+      {
+        "label": "Cambiar colores",
+        "cls": "gp-pill",
+        "x": 839,
+        "y": 1005,
+        "w": 116.8,
+        "h": 31.5,
+        "bottom": 1036.8,
+        "right": 955.4,
+        "ariaDisabled": null,
+        "touchAction": "none"
+      },
+      {
+        "label": "Pausa",
+        "cls": "gp-pill primary",
+        "x": 844,
+        "y": 1047,
+        "w": 106,
+        "h": 31.5,
+        "bottom": 1078.3,
+        "right": 950,
+        "ariaDisabled": null,
+        "touchAction": "none"
+      },
+      {
+        "label": "Saltar",
+        "cls": "ab b",
+        "x": 541,
+        "y": 1171,
+        "w": 74,
+        "h": 74,
+        "bottom": 1244.8,
+        "right": 615,
+        "ariaDisabled": null,
+        "touchAction": "none"
+      },
+      {
+        "label": "Saltar",
+        "cls": "ab a",
+        "x": 637,
+        "y": 1171,
+        "w": 74,
+        "h": 74,
+        "bottom": 1244.8,
+        "right": 711,
+        "ariaDisabled": null,
+        "touchAction": "none"
+      }
+    ],
+    "playerTouchAction": "manipulation",
+    "htmlOverscroll": "contain",
+    "rotateNotice": false,
+    "paused": false,
+    "modal": false,
+    "modalInput": null,
+    "modalButtons": [],
+    "url": "/juegos/neon-ascent/jugar",
+    "selection": ""
+  },
+  "d1440_afterStart": true,
+  "d1440_gameover": {
+    "natural": true,
+    "ms": 5816
+  },
+  "d1440_modal": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "vvScale": 1,
+    "scrollY": 0,
+    "scrollWidth": 1440,
+    "scrollHeight": 1502,
+    "coarse": false,
+    "orientation": "landscape-primary",
+    "nav": false,
+    "compactClass": true,
+    "hud": {
+      "x": 194,
+      "y": 32,
+      "w": 1052,
+      "h": 130,
+      "bottom": 162,
+      "right": 1246
+    },
+    "hudStatsVisible": true,
+    "hudButtons": [
+      {
+        "label": "PAUSA",
+        "x": 213,
+        "y": 106,
+        "w": 100,
+        "h": 41,
+        "bottom": 147,
+        "right": 313,
+        "fontSize": "10px",
+        "fontFamily": "\"Press Start 2P\""
+      },
+      {
+        "label": "COLORES: CLASSIC",
+        "x": 323,
+        "y": 106,
+        "w": 227.6,
+        "h": 41,
+        "bottom": 147,
+        "right": 550.6,
+        "fontSize": "10px",
+        "fontFamily": "\"Press Start 2P\""
+      },
+      {
+        "label": "◂ REGRESAR AL ARCADE VAULT",
+        "x": 561,
+        "y": 106,
+        "w": 339.1,
+        "h": 41,
+        "bottom": 147,
+        "right": 899.7,
+        "fontSize": "10px",
+        "fontFamily": "\"Press Start 2P\""
+      },
+      {
+        "label": "FIN",
+        "x": 910,
+        "y": 106,
+        "w": 76.8,
+        "h": 41,
+        "bottom": 147,
+        "right": 986.5,
+        "fontSize": "10px",
+        "fontFamily": "\"Press Start 2P\""
+      },
+      {
+        "label": "SALIR",
+        "x": 997,
+        "y": 106,
+        "w": 100,
+        "h": 41,
+        "bottom": 147,
+        "right": 1096.5,
+        "fontSize": "10px",
+        "fontFamily": "\"Press Start 2P\""
+      }
+    ],
+    "hudGaps": [
+      10,
+      10.4,
+      9.9,
+      10.2
+    ],
+    "crt": {
+      "x": 499,
+      "y": 180,
+      "w": 441.8,
+      "h": 693.6,
+      "bottom": 873.6,
+      "right": 940.9
+    },
+    "crtInlineStyle": "--arena-w:420;--arena-h:640",
+    "crtPadding": "24px",
+    "crtBottomVisible": true,
+    "canvas": {
+      "x": 523,
+      "y": 204,
+      "w": 393.8,
+      "h": 600,
+      "bottom": 804,
+      "right": 916.9
+    },
+    "canvasStyle": {
+      "touchAction": "none",
+      "userSelect": "none"
+    },
+    "gamepad": {
+      "x": 194,
+      "y": 890,
+      "w": 1052,
+      "h": 458.8,
+      "bottom": 1348.4,
+      "right": 1246
+    },
+    "gpClass": "gp",
+    "gapCrtToPad": 16,
+    "gamepadButtons": [
+      {
+        "label": "Saltar",
+        "cls": "dp dp-up",
+        "x": 428,
+        "y": 975,
+        "w": 50,
+        "h": 50,
+        "bottom": 1024.8,
+        "right": 478,
+        "ariaDisabled": null,
+        "touchAction": "none"
+      },
+      {
+        "label": "Saltar a la izquierda",
+        "cls": "dp dp-left",
+        "x": 375,
+        "y": 1028,
+        "w": 50,
+        "h": 50,
+        "bottom": 1077.8,
+        "right": 425,
+        "ariaDisabled": null,
+        "touchAction": "none"
+      },
+      {
+        "label": "Saltar a la derecha",
+        "cls": "dp dp-right",
+        "x": 481,
+        "y": 1028,
+        "w": 50,
+        "h": 50,
+        "bottom": 1077.8,
+        "right": 531,
+        "ariaDisabled": null,
+        "touchAction": "none"
+      },
+      {
+        "label": "Abajo",
+        "cls": "dp dp-down is-disabled",
+        "x": 428,
+        "y": 1081,
+        "w": 50,
+        "h": 50,
+        "bottom": 1130.8,
+        "right": 478,
+        "ariaDisabled": "true",
+        "touchAction": "none"
+      },
+      {
+        "label": "Cambiar colores",
+        "cls": "gp-pill",
+        "x": 839,
+        "y": 1005,
+        "w": 116.8,
+        "h": 31.5,
+        "bottom": 1036.8,
+        "right": 955.4,
+        "ariaDisabled": null,
+        "touchAction": "none"
+      },
+      {
+        "label": "Pausa",
+        "cls": "gp-pill primary",
+        "x": 844,
+        "y": 1047,
+        "w": 106,
+        "h": 31.5,
+        "bottom": 1078.3,
+        "right": 950,
+        "ariaDisabled": null,
+        "touchAction": "none"
+      },
+      {
+        "label": "Saltar",
+        "cls": "ab b",
+        "x": 541,
+        "y": 1171,
+        "w": 74,
+        "h": 74,
+        "bottom": 1244.8,
+        "right": 615,
+        "ariaDisabled": null,
+        "touchAction": "none"
+      },
+      {
+        "label": "Saltar",
+        "cls": "ab a",
+        "x": 637,
+        "y": 1171,
+        "w": 74,
+        "h": 74,
+        "bottom": 1244.8,
+        "right": 711,
+        "ariaDisabled": null,
+        "touchAction": "none"
+      }
+    ],
+    "playerTouchAction": "manipulation",
+    "htmlOverscroll": "contain",
+    "rotateNotice": false,
+    "paused": false,
+    "modal": true,
+    "modalInput": {
+      "fontSize": "14px",
+      "x": 513,
+      "y": 447,
+      "w": 219,
+      "h": 44,
+      "bottom": 490.8,
+      "right": 732
+    },
+    "modalButtons": [
+      {
+        "label": "GUARDAR PUNTUACIÓN",
+        "x": 740,
+        "y": 447,
+        "w": 187,
+        "h": 56,
+        "bottom": 502.8,
+        "right": 927
+      },
+      {
+        "label": "JUGAR DE NUEVO",
+        "x": 618,
+        "y": 521,
+        "w": 204.4,
+        "h": 41,
+        "bottom": 561.8,
+        "right": 822.2
+      },
+      {
+        "label": "VOLVER AL VAULT",
+        "x": 612,
+        "y": 572,
+        "w": 216,
+        "h": 41,
+        "bottom": 612.8,
+        "right": 828
+      }
+    ],
+    "url": "/juegos/neon-ascent/jugar",
+    "selection": ""
+  },
+  "d1440_biblioteca_nav": true,
+  "desktop-1280_layout": {
+    "viewport": {
+      "w": 1280,
+      "h": 720
+    },
+    "vvScale": 1,
+    "scrollY": 0,
+    "scrollWidth": 1280,
+    "scrollHeight": 1341,
+    "coarse": false,
+    "orientation": "landscape-primary",
+    "nav": false,
+    "compactClass": true,
+    "hud": {
+      "x": 114,
+      "y": 32,
+      "w": 1052,
+      "h": 130,
+      "bottom": 162,
+      "right": 1166
+    },
+    "hudStatsVisible": true,
+    "hudButtons": [
+      {
+        "label": "PAUSA",
+        "x": 133,
+        "y": 106,
+        "w": 100,
+        "h": 41,
+        "bottom": 147,
+        "right": 233,
+        "fontSize": "10px",
+        "fontFamily": "\"Press Start 2P\""
+      },
+      {
+        "label": "COLORES: CLASSIC",
+        "x": 243,
+        "y": 106,
+        "w": 227.6,
+        "h": 41,
+        "bottom": 147,
+        "right": 470.6,
+        "fontSize": "10px",
+        "fontFamily": "\"Press Start 2P\""
+      },
+      {
+        "label": "◂ REGRESAR AL ARCADE VAULT",
+        "x": 481,
+        "y": 106,
+        "w": 339.1,
+        "h": 41,
+        "bottom": 147,
+        "right": 819.7,
+        "fontSize": "10px",
+        "fontFamily": "\"Press Start 2P\""
+      },
+      {
+        "label": "FIN",
+        "x": 830,
+        "y": 106,
+        "w": 76.8,
+        "h": 41,
+        "bottom": 147,
+        "right": 906.5,
+        "fontSize": "10px",
+        "fontFamily": "\"Press Start 2P\""
+      },
+      {
+        "label": "SALIR",
+        "x": 917,
+        "y": 106,
+        "w": 100,
+        "h": 41,
+        "bottom": 147,
+        "right": 1016.5,
+        "fontSize": "10px",
+        "fontFamily": "\"Press Start 2P\""
+      }
+    ],
+    "hudGaps": [
+      10,
+      10.4,
+      9.9,
+      10.2
+    ],
+    "crt": {
+      "x": 478,
+      "y": 180,
+      "w": 323.6,
+      "h": 532.4,
+      "bottom": 712.4,
+      "right": 801.8
+    },
+    "crtInlineStyle": "--arena-w:420;--arena-h:640",
+    "crtPadding": "24px",
+    "crtBottomVisible": true,
+    "canvas": {
+      "x": 502,
+      "y": 204,
+      "w": 275.6,
+      "h": 420,
+      "bottom": 624,
+      "right": 777.8
+    },
+    "canvasStyle": {
+      "touchAction": "none",
+      "userSelect": "none"
+    },
+    "gamepad": {
+      "x": 114,
+      "y": 728,
+      "w": 1052,
+      "h": 458.8,
+      "bottom": 1187.2,
+      "right": 1166
+    },
+    "gpClass": "gp",
+    "gapCrtToPad": 16,
+    "gamepadButtons": [
+      {
+        "label": "Saltar",
+        "cls": "dp dp-up",
+        "x": 348,
+        "y": 814,
+        "w": 50,
+        "h": 50,
+        "bottom": 863.6,
+        "right": 398,
+        "ariaDisabled": null,
+        "touchAction": "none"
+      },
+      {
+        "label": "Saltar a la izquierda",
+        "cls": "dp dp-left",
+        "x": 295,
+        "y": 867,
+        "w": 50,
+        "h": 50,
+        "bottom": 916.6,
+        "right": 345,
+        "ariaDisabled": null,
+        "touchAction": "none"
+      },
+      {
+        "label": "Saltar a la derecha",
+        "cls": "dp dp-right",
+        "x": 401,
+        "y": 867,
+        "w": 50,
+        "h": 50,
+        "bottom": 916.6,
+        "right": 451,
+        "ariaDisabled": null,
+        "touchAction": "none"
+      },
+      {
+        "label": "Abajo",
+        "cls": "dp dp-down is-disabled",
+        "x": 348,
+        "y": 920,
+        "w": 50,
+        "h": 50,
+        "bottom": 969.6,
+        "right": 398,
+        "ariaDisabled": "true",
+        "touchAction": "none"
+      },
+      {
+        "label": "Cambiar colores",
+        "cls": "gp-pill",
+        "x": 759,
+        "y": 844,
+        "w": 116.8,
+        "h": 31.5,
+        "bottom": 875.6,
+        "right": 875.4,
+        "ariaDisabled": null,
+        "touchAction": "none"
+      },
+      {
+        "label": "Pausa",
+        "cls": "gp-pill primary",
+        "x": 764,
+        "y": 886,
+        "w": 106,
+        "h": 31.5,
+        "bottom": 917.1,
+        "right": 870,
+        "ariaDisabled": null,
+        "touchAction": "none"
+      },
+      {
+        "label": "Saltar",
+        "cls": "ab b",
+        "x": 461,
+        "y": 1010,
+        "w": 74,
+        "h": 74,
+        "bottom": 1083.6,
+        "right": 535,
+        "ariaDisabled": null,
+        "touchAction": "none"
+      },
+      {
+        "label": "Saltar",
+        "cls": "ab a",
+        "x": 557,
+        "y": 1010,
+        "w": 74,
+        "h": 74,
+        "bottom": 1083.6,
+        "right": 631,
+        "ariaDisabled": null,
+        "touchAction": "none"
+      }
+    ],
+    "playerTouchAction": "manipulation",
+    "htmlOverscroll": "contain",
+    "rotateNotice": false,
+    "paused": false,
+    "modal": false,
+    "modalInput": null,
+    "modalButtons": [],
+    "url": "/juegos/neon-ascent/jugar",
+    "selection": ""
+  }
+}

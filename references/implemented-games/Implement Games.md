@@ -12,6 +12,7 @@ Listado de los juegos reales (jugables) que hay hasta hoy, con los datos para co
 | 2 | `falling-blocks` | FALLING BLOCKS | PUZZLE | `cover-tetro` | magenta | 10 000 000 | `/juegos/falling-blocks/jugar` | `specs/07-falling-blocks-game.md` | `references/started-games/03-tetris/` |
 | 3 | `brick-breaker` | BRICK BREAKER | ARCADE | `cover-bricks` | cyan | 2 080 | `/juegos/brick-breaker/jugar` | `specs/08-brick-breaker-game.md` | `references/started-games/04-arkanoid/` |
 | 4 | `snake` | NEON SNAKE | ARCADE | `cover-snake` | green | 1 000 000 | `/juegos/snake/jugar` | `specs/09-snake-game.md` | `references/started-games/05-snake/` |
+| 5 | `neon-ascent` | NEON ASCENT | PLATFORM | `cover-ascent` | magenta | 1 000 000 | `/juegos/neon-ascent/jugar` | `specs/10-neon-ascent-game.md` | diseñado desde cero (game jam, variante C) |
 
 Detalle de cada juego: `/juegos/<id>`. Código: `features/arcade/<id>/`.
 
@@ -49,6 +50,14 @@ Detalle de cada juego: `/juegos/<id>`. Código: `features/arcade/<id>/`.
 - **Historial de título:** SERPENTINA → NEON SNAKE (migración `20261122190000_rename_game_titles_english.sql`).
 - **Migración de alta:** `20261122150508_add_snake_game.sql` (SPEC 09).
 
+### 5. NEON ASCENT — `neon-ascent`
+
+- **Descripción corta:** Salta de pared en pared antes de que suba el láser.
+- **Tamaño lógico del canvas:** 420×640 (vertical).
+- **`max_score`:** 1 000 000 (el pozo no tiene fin; unos 460 puntos cada 100 m como mucho, así que el tope exige casi 3 horas sin fallar).
+- **Skins:** `classic` (por defecto), `neon` y `retro`, con `?skin=` en la ruta de juego o el botón COLORES; diseño en `references/templates/games with themes/neon-ascent/`.
+- **Migración de alta:** `20261221120000_add_platform_category_and_neon_ascent_game.sql` (SPEC 10; también abre la categoría `PLATFORM` en el `check` de `games.category`).
+
 ## Consultar la base de datos por juego
 
 Tablas: `public.games` (un registro por juego, solo lectura para la app) y `public.scores` (puntajes; se insertan únicamente con la RPC `public.submit_score`). Las consultas se pueden ejecutar en el SQL Editor del dashboard de Supabase.
@@ -63,7 +72,7 @@ order by sort_order;
 
 ### Top 10 de un juego
 
-Cambia `'snake'` por el `id` del juego (`asteroids`, `falling-blocks`, `brick-breaker`, `snake`).
+Cambia `'snake'` por el `id` del juego (`asteroids`, `falling-blocks`, `brick-breaker`, `snake`, `neon-ascent`).
 
 ```sql
 select player_name, score, created_at

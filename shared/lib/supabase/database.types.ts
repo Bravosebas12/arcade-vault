@@ -27,6 +27,7 @@ export type Database = {
           sort_order: number
           title: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           color: string
@@ -62,6 +63,7 @@ export type Database = {
           score: number
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           game_id: string

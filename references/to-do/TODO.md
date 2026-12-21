@@ -22,11 +22,11 @@ Pendientes del proyecto y decisiones que guían a los agentes (`.claude/agents/`
 
 ## Catálogo (prioridad 1)
 - [x] Pedir a `@game-planner` candidatos que abran categorías nuevas (los tres, desde cero, porque no quedan prototipos en `references/started-games/`).
-- [ ] **Principal — NEON ASCENT** (`neon-ascent`, categoría nueva `PLATFORM`, 94/100, esfuerzo M): plataformas en las que se sube sin fin. La figura salta sola, la cámara solo sube y caer por el borde inferior acaba la partida; los bordes laterales conectan entre sí. Con la altura aparecen plataformas más estrechas, móviles o que se rompen, muelles y, desde el nivel 5, drones.
+- [x] **Principal — NEON ASCENT** (`neon-ascent`, categoría nueva `PLATFORM`, 94/100, esfuerzo M): plataformas en las que se sube sin fin. La figura salta sola, la cámara solo sube y caer por el borde inferior acaba la partida; los bordes laterales conectan entre sí. Con la altura aparecen plataformas más estrechas, móviles o que se rompen, muelles y, desde el nivel 5, drones.
   - Controles: ←/→ o A/D; en táctil, arrastrar el pulgar en horizontal por cualquier parte del canvas.
   - Puntuación: 1 punto por cada 10 px de altura máxima, más un bonus por orbes; una vida; `max_score` 1000000; canvas 420×640 en vertical.
   - Riesgo: el generador de plataformas tiene que dejar siempre la siguiente alcanzable (con tests del engine).
-  - Spec `specs/10-neon-ascent-game.md` (Borrador, 2026-12-21): elegida la variante C de la game jam, con salto de pared y una marea láser que sube; las variantes A y B están en `specs/game-jam/`. Siguiente paso: aprobarla y ejecutar `/spec-impl 10-neon-ascent-game`.
+  - Spec `specs/10-neon-ascent-game.md` (Borrador, 2026-12-21): elegida la variante C de la game jam, con salto de pared y una marea láser que sube; las variantes A y B están en `specs/game-jam/`. Aprobada el 2026-12-21 e implementada en la rama `spec-10-neon-ascent-game` (juego `/juegos/neon-ascent/jugar`, categoría `PLATFORM`, migración `20261221120000_add_platform_category_and_neon_ascent_game.sql`).
 - [ ] **Alternativa 1 — SKY SHIELD** (`sky-shield`, categoría nueva `DEFENSE`, 88/100, esfuerzo M): oleadas de misiles caen sobre 6 ciudades. Al tocar un punto, el lanzador con munición más cercano dispara un interceptor que explota allí.
   - Controles: en táctil, tocar el objetivo; en teclado, mover una mira con las flechas y disparar con Espacio.
   - Puntuación: las cadenas de explosiones dan más puntos y al final de cada oleada hay un bonus por las ciudades y la munición que queden; `max_score` 1000000; canvas 480×640.

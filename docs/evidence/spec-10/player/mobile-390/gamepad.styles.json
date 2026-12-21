@@ -1,0 +1,85 @@
+{
+  "gamepad": {
+    "x": 8,
+    "y": 648,
+    "w": 374,
+    "h": 178,
+    "bottom": 826,
+    "right": 382
+  },
+  "gapCrtToPad": 16,
+  "buttons": [
+    {
+      "label": "Saltar",
+      "cls": "dp dp-up",
+      "x": 72,
+      "y": 665,
+      "w": 46,
+      "h": 46,
+      "bottom": 711,
+      "right": 118,
+      "ariaDisabled": null,
+      "touchAction": "none"
+    },
+    {
+      "label": "Saltar a la izquierda",
+      "cls": "dp dp-left",
+      "x": 23,
+      "y": 714,
+      "w": 46,
+      "h": 46,
+      "bottom": 760,
+      "right": 69,
+      "ariaDisabled": null,
+      "touchAction": "none"
+    },
+    {
+      "label": "Saltar a la derecha",
+      "cls": "dp dp-right",
+      "x": 121,
+      "y": 714,
+      "w": 46,
+      "h": 46,
+      "bottom": 760,
+      "right": 167,
+      "ariaDisabled": null,
+      "touchAction": "none"
+    },
+    {
+      "label": "Abajo",
+      "cls": "dp dp-down is-disabled",
+      "x": 72,
+      "y": 763,
+      "w": 46,
+      "h": 46,
+      "bottom": 809,
+      "right": 118,
+      "ariaDisabled": "true",
+      "touchAction": "none"
+    },
+    {
+      "label": "Saltar",
+      "cls": "ab b",
+      "x": 223,
+      "y": 705,
+      "w": 64,
+      "h": 64,
+      "bottom": 769,
+      "right": 287,
+      "ariaDisabled": null,
+      "touchAction": "none"
+    },
+    {
+      "label": "Saltar",
+      "cls": "ab a",
+      "x": 303,
+      "y": 705,
+      "w": 64,
+      "h": 64,
+      "bottom": 769,
+      "right": 367,
+      "ariaDisabled": null,
+      "touchAction": "none"
+    }
+  ]
+}

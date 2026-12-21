@@ -45,9 +45,10 @@ export function useBlockGameKeys(enabled: boolean) {
 /**
  * Calls `onKeyDown(code)` on every keydown on window while enabled, including the OS auto-repeat
  * of a held key (games that move one step per event). Ignores events typed into inputs and
- * prevents the page from scrolling with the arrows and space.
+ * prevents the page from scrolling with the arrows and space. With `ignoreRepeat` the auto-repeat
+ * events are skipped (they still don't scroll): one call per physical press.
  */
-export function useKeyDown(enabled: boolean, onKeyDown: (code: string) => void) {
+export function useKeyDown(enabled: boolean, onKeyDown: (code: string) => void, { ignoreRepeat = false }: { ignoreRepeat?: boolean } = {}) {
   const handle = useEffectEvent(onKeyDown);
 
   useEffect(() => {
@@ -55,11 +56,12 @@ export function useKeyDown(enabled: boolean, onKeyDown: (code: string) => void) 
     const listener = (e: KeyboardEvent) => {
       if (isTextInput(e.target)) return;
       if (GAME_KEYS.has(e.code)) e.preventDefault();
+      if (ignoreRepeat && e.repeat) return;
       handle(e.code);
     };
     window.addEventListener("keydown", listener);
     return () => window.removeEventListener("keydown", listener);
-  }, [enabled]);
+  }, [enabled, ignoreRepeat]);
 }
 
 /**

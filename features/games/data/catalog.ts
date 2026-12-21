@@ -47,9 +47,21 @@ export const GAMES: readonly Game[] = [
     best: 7820,
     plays: "9.1K",
   },
+  {
+    // SPEC 10: designed from scratch (game-jam variant C, wall jump).
+    id: "neon-ascent",
+    title: "NEON ASCENT",
+    short: "Salta de pared en pared antes de que suba el láser.",
+    long: "Una chispa de luz trepa por un pozo sin fondo saltando de una pared de neón a la otra. Bajo sus pies sube una marea láser cada vez más rápida, y arriba esperan paredes heladas, tramos electrificados y drones. Un salto a destiempo y la luz te alcanza.",
+    cat: "PLATFORM",
+    cover: "cover-ascent",
+    color: "magenta",
+    best: 3600,
+    plays: "1.2K",
+  },
 ];
 
-export const CATS: readonly CategoryFilter[] = ["TODOS", "ARCADE", "PUZZLE", "SHOOTER", "VERSUS"];
+export const CATS: readonly CategoryFilter[] = ["TODOS", "ARCADE", "PUZZLE", "SHOOTER", "PLATFORM", "VERSUS"];
 
 export const PLAYERS: readonly string[] = [
   "PX_KAI", "NEONFOX", "Z3R0COOL", "M00NRYU", "VAULT_07", "GLITCHA",

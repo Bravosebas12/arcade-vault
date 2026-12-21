@@ -30,6 +30,24 @@ describe("arcadePlayReducer", () => {
     expect(arcadePlayReducer(over, { type: "togglePause" })).toBe(over);
   });
 
+  describe("pause (direct, not a toggle)", () => {
+    it("pauses a running game", () => {
+      expect(arcadePlayReducer(playing, { type: "pause" }).paused).toBe(true);
+    });
+
+    it("never resumes a game that was already paused", () => {
+      const paused = arcadePlayReducer(playing, { type: "togglePause" });
+      expect(arcadePlayReducer(paused, { type: "pause" })).toBe(paused);
+    });
+
+    it("does nothing while the game over is pending or the modal is open", () => {
+      const lost = arcadePlayReducer(playing, { type: "gameOver", stats: { score: 450, lives: 0, level: 2 } });
+      expect(arcadePlayReducer(lost, { type: "pause" })).toBe(lost);
+      const over = arcadePlayReducer(playing, { type: "end" });
+      expect(arcadePlayReducer(over, { type: "pause" })).toBe(over);
+    });
+  });
+
   it("gameOver ends the game with the notified stats once revealed", () => {
     const lost = arcadePlayReducer(playing, { type: "gameOver", stats: { score: 450, lives: 0, level: 2 } });
     const over = arcadePlayReducer(lost, { type: "revealGameOver" });

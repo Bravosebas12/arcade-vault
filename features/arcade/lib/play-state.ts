@@ -18,6 +18,11 @@ export type ArcadePlayState = {
 export type ArcadePlayAction =
   | { type: "stats"; stats: GameStats }
   | { type: "togglePause" }
+  /**
+   * Pauses without toggling (e.g. the "GIRA EL MÓVIL" notice): never resumes a game that was
+   * already paused.
+   */
+  | { type: "pause" }
   /** Notified by the canvas: stops the game and delays the modal. */
   | { type: "gameOver"; stats: GameStats }
   /** End of the game over delay: opens the modal. */
@@ -48,6 +53,8 @@ export function arcadePlayReducer(state: ArcadePlayState, action: ArcadePlayActi
       return isStopped(state) ? state : { ...state, stats: action.stats };
     case "togglePause":
       return isStopped(state) ? state : { ...state, paused: !state.paused };
+    case "pause":
+      return isStopped(state) || state.paused ? state : { ...state, paused: true };
     case "gameOver":
       return isStopped(state) ? state : { ...state, gameOverPending: true, stats: action.stats };
     case "revealGameOver":

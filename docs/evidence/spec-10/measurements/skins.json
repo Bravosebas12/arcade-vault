@@ -1,0 +1,34 @@
+{
+  "skin_mobile-390_classic": {
+    "gpClass": "gp",
+    "colores": "COLORES"
+  },
+  "skin_mobile-390_neon": {
+    "gpClass": "gp gp-vapor",
+    "colores": "COLORES"
+  },
+  "skin_mobile-390_retro": {
+    "gpClass": "gp gp-cabinet",
+    "colores": "COLORES"
+  },
+  "skin_mobile-390_otra": {
+    "gpClass": "gp",
+    "colores": "COLORES"
+  },
+  "skin_desktop-1440_classic": {
+    "gpClass": "gp",
+    "colores": "COLORES: CLASSIC"
+  },
+  "skin_desktop-1440_neon": {
+    "gpClass": "gp gp-vapor",
+    "colores": "COLORES: NEON"
+  },
+  "skin_desktop-1440_retro": {
+    "gpClass": "gp gp-cabinet",
+    "colores": "COLORES: RETRO"
+  },
+  "skin_desktop-1440_otra": {
+    "gpClass": "gp",
+    "colores": "COLORES: CLASSIC"
+  }
+}
