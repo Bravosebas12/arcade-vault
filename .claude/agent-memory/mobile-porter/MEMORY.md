@@ -4,10 +4,35 @@ Lee esto antes de proponer; añade una fila por sugerencia al terminar.
 Estados: `propuesta` · `aceptada` · `rechazada` (con motivo) · `implementada` (spec/PR).
 Si el registro supera ~150 líneas, mueve las filas antiguas a `archivo-<año>.md` y enlázalo aquí.
 
-## Estado de la plataforma (2026-12-20)
-Juegos implementados (no proponerlos de nuevo): `asteroids` METEOR STORM (SHOOTER), `falling-blocks` FALLING BLOCKS (PUZZLE), `brick-breaker` BRICK BREAKER (ARCADE), `snake` NEON SNAKE (ARCADE). Prioridades (2026-12-21): llenar el catálogo y abrir categorías nuevas; jugable en móvil obligatorio (hoy solo `brick-breaker` tiene táctil); VERSUS aparcada (solo juegos de un jugador); sin límites de tamaño ni de temática.
-No existe manifest/PWA todavía (sin `app/manifest.ts`).
+## Estado de la plataforma (2026-12-21)
+Juegos implementados (no proponerlos de nuevo): `asteroids` METEOR STORM (SHOOTER), `falling-blocks` FALLING BLOCKS (PUZZLE), `brick-breaker` BRICK BREAKER (ARCADE), `snake` NEON SNAKE (ARCADE), `neon-ascent` NEON ASCENT (PLATFORM, 420×640, SPEC 10; implementado sin commit en la rama `spec-10-neon-ascent-game` el 2026-12-21). Táctil: `brick-breaker` y `neon-ascent` (toque en el canvas + mando virtual `Gamepad`); los otros 3 siguen sin táctil. Prioridades (2026-12-21): llenar el catálogo y abrir categorías nuevas; jugable en móvil obligatorio; VERSUS aparcada (solo juegos de un jugador); sin límites de tamaño ni de temática.
+Sigue sin manifest/PWA (sin `app/manifest.ts`, sin `export const viewport` ni `themeColor` en `app/layout.tsx`).
+Herramienta: si no está el MCP de Playwright, `playwright-core` en el scratchpad + Chromium de `%LOCALAPPDATA%/ms-playwright/chromium-1243` (ver plan).
+
+## Planes
+- [Plan de auditoría post-implementación SPEC 10](plan-auditoria-spec-10.md) — ejecutado el 2026-12-21; informe en `docs/evidence/spec-10/README.md`.
 
 ## Registro de sugerencias
 | Fecha | Hallazgo | Pantalla/juego | Prioridad | Estado | Ref |
 |---|---|---|---|---|---|
+| 2026-12-21 | Plan de auditoría post-implementación de SPEC 10 | player / neon-ascent | — | implementada | plan-auditoria-spec-10.md |
+| 2026-12-21 | Presupuesto de altura del modo compacto irreal → ocultar stats, quitar `.crt-bottom`, márgenes 8 | spec 10 / neon-ascent | 4 | implementada (medido: mando acaba en 826 ≤ 844) | evidence spec-10 |
+| 2026-12-21 | `.hud-actions` sin `flex-wrap` → scroll horizontal | Hud / neon-ascent | 3 | implementada (solo en compacto) | globals.css l. 1844 |
+| 2026-12-21 | Botones `.btn` ≈ 41 px de alto (< 44) | player (todos) | 6 | propuesta (en compacto ya miden 44; el modal y el HUD de escritorio siguen a 41) | globals.css l. 245 |
+| 2026-12-21 | `orientation: landscape` salta con el teclado de Android → usar `screen.orientation` y no mostrarlo con el modal | neon-ascent | 4 | implementada | ArcadePlayer.tsx l. 91 |
+| 2026-12-21 | Falta acción `pause` (solo `togglePause`) | play-state | 3 | implementada (con test) | play-state.ts |
+| 2026-12-21 | Spec 10: "200 px reservados" vs "336 px" | spec 10 | 1 | implementada (ahora 354 en los dos sitios) | — |
+| 2026-12-21 | Input del modal de 14 px → zoom en iOS | modal (todos) | 9 | propuesta (confirmado de nuevo) | globals.css l. 820 |
+| 2026-12-21 | Sin `export const viewport` / themeColor / manifest; safe areas | layout / PWA | 3 | propuesta | app/layout.tsx |
+| 2026-12-21 | Etiquetas `--ink-faint` ≈ 2.3:1 | player (todos) | 6 | propuesta | globals.css l. 667 |
+| 2026-12-21 | GUARDAR PUNTUACIÓN se sale del modal a 390 (borde derecho en 425,8): `.input-row` sin wrap e input sin `min-width: 0` | modal (todos) | Alta×3 = 9 | propuesta | globals.css l. 817; H-A |
+| 2026-12-21 | `scrollWidth` 396 a 390 en todas las rutas con `.av-nav` (la causa es la barra de navegación) | shared/nav (todas) | Alta×3 = 9 | propuesta | H-D |
+| 2026-12-21 | "GIRA EL MÓVIL" también en tablets en horizontal (1024×768): limitar a `min(screen.w,h) ≤ 620` | neon-ascent | Alta×1 = 3 | propuesta | ArcadePlayer.tsx l. 91; H-2 |
+| 2026-12-21 | Mando en escritorio: A/B bajan a una 2.ª fila (`.gp-body` 1fr 1fr con 3 columnas) → `1fr auto 1fr` en > 620 px | neon-ascent (Gamepad) | Media×1 = 2 | propuesta | H-1 |
+| 2026-12-21 | Glifo ◂ casi invisible con Press Start 2P → "<" o SVG | Hud / neon-ascent | 2 | propuesta | Hud.tsx l. 45; H-3 |
+| 2026-12-21 | Botones del HUD compacto a 9 px → 10 px | Hud / neon-ascent | 2 | propuesta | globals.css l. 1845; H-4 |
+| 2026-12-21 | La rejilla del HUD compacto se recoloca al pausar (FIN salta) → rejilla fija de 6 columnas | Hud / neon-ascent | 2 | propuesta | H-5 |
+| 2026-12-21 | Carteles del canvas más anchos que el pozo (`W-40`), sin fondo, y el intro bajo EN PAUSA | neon-ascent render | 1 | propuesta | render.ts l. 849, 968; H-6/7/8 |
+| 2026-12-21 | Retro verde frente al mando `gp-cabinet` ámbar → tema de mando "fósforo" en el spec de skins | neon-ascent / skins | 1 | propuesta (pasárselo a skin-designer) | H-9 |
+| 2026-12-21 | Audio desbloqueado fuera del gesto con solo el mando (iOS) | neon-ascent | 1 | propuesta | NeonAscentCanvas.tsx l. 162; H-10 |
+| 2026-12-21 | Spec 10: ancho mínimo 310 (l. 365) vs 330 (l. 478); medido 321,6 | spec 10 | 1 | propuesta | H-11 |

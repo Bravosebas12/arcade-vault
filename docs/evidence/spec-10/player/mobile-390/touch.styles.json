@@ -1,0 +1,18 @@
+{
+  "afterCanvasTaps": {
+    "scrollY": 0,
+    "vvScale": 1,
+    "selection": "",
+    "canvasStyle": {
+      "touchAction": "none",
+      "userSelect": "none"
+    },
+    "playerTouchAction": "manipulation",
+    "htmlOverscroll": "contain"
+  },
+  "afterPadTaps": {
+    "scrollY": 0,
+    "vvScale": 1,
+    "selection": ""
+  }
+}

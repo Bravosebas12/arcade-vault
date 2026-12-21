@@ -1,4 +1,4 @@
-export type GameCategory = "ARCADE" | "PUZZLE" | "SHOOTER" | "VERSUS";
+export type GameCategory = "ARCADE" | "PUZZLE" | "SHOOTER" | "PLATFORM" | "VERSUS";
 export type CategoryFilter = "TODOS" | GameCategory;
 
 export type Game = {

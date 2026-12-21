@@ -1,0 +1,636 @@
+{
+  "tablet": {
+    "vw": 1024,
+    "vh": 768,
+    "scrollWidth": 1024,
+    "buttons": [
+      {
+        "label": "PAUSA",
+        "x": 43,
+        "y": 106,
+        "w": 100,
+        "h": 41,
+        "fontSize": "10px",
+        "arrow": false
+      },
+      {
+        "label": "COLORES: CLASSIC",
+        "x": 153,
+        "y": 106,
+        "w": 227.6,
+        "h": 41,
+        "fontSize": "10px",
+        "arrow": false
+      },
+      {
+        "label": "REGRESAR AL ARCADE VAULT",
+        "x": 391,
+        "y": 106,
+        "w": 337.9,
+        "h": 41,
+        "fontSize": "10px",
+        "arrow": 7.5
+      },
+      {
+        "label": "FIN",
+        "x": 739,
+        "y": 106,
+        "w": 76.8,
+        "h": 41,
+        "fontSize": "10px",
+        "arrow": false
+      },
+      {
+        "label": "SALIR",
+        "x": 825,
+        "y": 106,
+        "w": 100,
+        "h": 41,
+        "fontSize": "10px",
+        "arrow": false
+      }
+    ],
+    "canvas": {
+      "w": 307.1,
+      "h": 468
+    },
+    "gamepadBottom": 1121.2,
+    "livesStat": false,
+    "notice": false,
+    "paused": false,
+    "orientation": "landscape-primary",
+    "screen": [
+      1024,
+      768
+    ],
+    "coarse": true
+  },
+  "phoneLandscape": {
+    "vw": 844,
+    "vh": 390,
+    "scrollWidth": 844,
+    "buttons": [
+      {
+        "label": "REANUDAR",
+        "x": 43,
+        "y": 106,
+        "w": 134.8,
+        "h": 56,
+        "fontSize": "10px",
+        "arrow": false
+      },
+      {
+        "label": "COLORES: CLASSIC",
+        "x": 188,
+        "y": 106,
+        "w": 166.3,
+        "h": 56,
+        "fontSize": "10px",
+        "arrow": false
+      },
+      {
+        "label": "REGRESAR AL ARCADE VAULT",
+        "x": 364,
+        "y": 106,
+        "w": 240.1,
+        "h": 56,
+        "fontSize": "10px",
+        "arrow": 7.5
+      },
+      {
+        "label": "FIN",
+        "x": 614,
+        "y": 106,
+        "w": 76.8,
+        "h": 56,
+        "fontSize": "10px",
+        "arrow": false
+      },
+      {
+        "label": "SALIR",
+        "x": 701,
+        "y": 106,
+        "w": 100,
+        "h": 56,
+        "fontSize": "10px",
+        "arrow": false
+      }
+    ],
+    "canvas": {
+      "w": 157.5,
+      "h": 240
+    },
+    "gamepadBottom": 908.2,
+    "livesStat": false,
+    "notice": true,
+    "paused": true,
+    "orientation": "landscape-primary",
+    "screen": [
+      844,
+      390
+    ]
+  },
+  "gp_classic": {
+    "gamepad": {
+      "x": 194,
+      "y": 556,
+      "w": 1052,
+      "h": 345
+    },
+    "dpad": {
+      "x": 375,
+      "y": 641,
+      "w": 156,
+      "h": 156
+    },
+    "mid": {
+      "x": 645,
+      "y": 658,
+      "w": 151,
+      "h": 99
+    },
+    "actions": {
+      "x": 895,
+      "y": 682,
+      "w": 170,
+      "h": 74
+    }
+  },
+  "gp_neon": {
+    "gamepad": {
+      "x": 194,
+      "y": 556,
+      "w": 1052,
+      "h": 345
+    },
+    "dpad": {
+      "x": 375,
+      "y": 641,
+      "w": 156,
+      "h": 156
+    },
+    "mid": {
+      "x": 645,
+      "y": 658,
+      "w": 151,
+      "h": 99
+    },
+    "actions": {
+      "x": 895,
+      "y": 682,
+      "w": 170,
+      "h": 74
+    }
+  },
+  "gp_retro": {
+    "gamepad": {
+      "x": 194,
+      "y": 556,
+      "w": 1052,
+      "h": 345
+    },
+    "dpad": {
+      "x": 375,
+      "y": 641,
+      "w": 156,
+      "h": 156
+    },
+    "mid": {
+      "x": 645,
+      "y": 658,
+      "w": 151,
+      "h": 99
+    },
+    "actions": {
+      "x": 895,
+      "y": 682,
+      "w": 170,
+      "h": 74
+    }
+  },
+  "d1440": {
+    "vw": 1440,
+    "vh": 900,
+    "scrollWidth": 1440,
+    "buttons": [
+      {
+        "label": "PAUSA",
+        "x": 213,
+        "y": 106,
+        "w": 100,
+        "h": 41,
+        "fontSize": "10px",
+        "arrow": false
+      },
+      {
+        "label": "COLORES: CLASSIC",
+        "x": 323,
+        "y": 106,
+        "w": 227.6,
+        "h": 41,
+        "fontSize": "10px",
+        "arrow": false
+      },
+      {
+        "label": "REGRESAR AL ARCADE VAULT",
+        "x": 561,
+        "y": 106,
+        "w": 337.9,
+        "h": 41,
+        "fontSize": "10px",
+        "arrow": 7.5
+      },
+      {
+        "label": "FIN",
+        "x": 909,
+        "y": 106,
+        "w": 76.8,
+        "h": 41,
+        "fontSize": "10px",
+        "arrow": false
+      },
+      {
+        "label": "SALIR",
+        "x": 995,
+        "y": 106,
+        "w": 100,
+        "h": 41,
+        "fontSize": "10px",
+        "arrow": false
+      }
+    ],
+    "canvas": {
+      "w": 393.8,
+      "h": 600
+    },
+    "gamepadBottom": 1234.4,
+    "livesStat": false,
+    "notice": false,
+    "paused": false
+  },
+  "mobile-360_playing": {
+    "vw": 360,
+    "vh": 640,
+    "scrollWidth": 360,
+    "buttons": [
+      {
+        "label": "PAUSA",
+        "x": 17,
+        "y": 17,
+        "w": 103.3,
+        "h": 44,
+        "fontSize": "10px",
+        "arrow": false
+      },
+      {
+        "label": "COLORES",
+        "x": 128,
+        "y": 17,
+        "w": 103.3,
+        "h": 44,
+        "fontSize": "10px",
+        "arrow": false
+      },
+      {
+        "label": "ARCADE VAULT",
+        "x": 240,
+        "y": 17,
+        "w": 103.3,
+        "h": 44,
+        "fontSize": "10px",
+        "arrow": 7.5
+      },
+      {
+        "label": "FIN",
+        "x": 17,
+        "y": 69,
+        "w": 159,
+        "h": 44,
+        "fontSize": "10px",
+        "arrow": false
+      },
+      {
+        "label": "SALIR",
+        "x": 184,
+        "y": 69,
+        "w": 159,
+        "h": 44,
+        "fontSize": "10px",
+        "arrow": false
+      }
+    ],
+    "canvas": {
+      "w": 187.7,
+      "h": 286
+    },
+    "gamepadBottom": 622,
+    "livesStat": false,
+    "notice": false,
+    "paused": false
+  },
+  "mobile-360_paused": {
+    "vw": 360,
+    "vh": 640,
+    "scrollWidth": 360,
+    "buttons": [
+      {
+        "label": "REANUDAR",
+        "x": 17,
+        "y": 17,
+        "w": 103.3,
+        "h": 44,
+        "fontSize": "10px",
+        "arrow": false
+      },
+      {
+        "label": "COLORES",
+        "x": 128,
+        "y": 17,
+        "w": 103.3,
+        "h": 44,
+        "fontSize": "10px",
+        "arrow": false
+      },
+      {
+        "label": "ARCADE VAULT",
+        "x": 240,
+        "y": 17,
+        "w": 103.3,
+        "h": 44,
+        "fontSize": "10px",
+        "arrow": 7.5
+      },
+      {
+        "label": "FIN",
+        "x": 17,
+        "y": 69,
+        "w": 159,
+        "h": 44,
+        "fontSize": "10px",
+        "arrow": false
+      },
+      {
+        "label": "SALIR",
+        "x": 184,
+        "y": 69,
+        "w": 159,
+        "h": 44,
+        "fontSize": "10px",
+        "arrow": false
+      }
+    ],
+    "canvas": {
+      "w": 187.7,
+      "h": 286
+    },
+    "gamepadBottom": 622,
+    "livesStat": false,
+    "notice": false,
+    "paused": true
+  },
+  "mobile-390_playing": {
+    "vw": 390,
+    "vh": 844,
+    "scrollWidth": 390,
+    "buttons": [
+      {
+        "label": "PAUSA",
+        "x": 17,
+        "y": 17,
+        "w": 113.3,
+        "h": 44,
+        "fontSize": "10px",
+        "arrow": false
+      },
+      {
+        "label": "COLORES",
+        "x": 138,
+        "y": 17,
+        "w": 113.3,
+        "h": 44,
+        "fontSize": "10px",
+        "arrow": false
+      },
+      {
+        "label": "ARCADE VAULT",
+        "x": 260,
+        "y": 17,
+        "w": 113.3,
+        "h": 44,
+        "fontSize": "10px",
+        "arrow": 7.5
+      },
+      {
+        "label": "FIN",
+        "x": 17,
+        "y": 69,
+        "w": 174,
+        "h": 44,
+        "fontSize": "10px",
+        "arrow": false
+      },
+      {
+        "label": "SALIR",
+        "x": 199,
+        "y": 69,
+        "w": 174,
+        "h": 44,
+        "fontSize": "10px",
+        "arrow": false
+      }
+    ],
+    "canvas": {
+      "w": 321.6,
+      "h": 490
+    },
+    "gamepadBottom": 826,
+    "livesStat": false,
+    "notice": false,
+    "paused": false
+  },
+  "mobile-390_paused": {
+    "vw": 390,
+    "vh": 844,
+    "scrollWidth": 390,
+    "buttons": [
+      {
+        "label": "REANUDAR",
+        "x": 17,
+        "y": 17,
+        "w": 113.3,
+        "h": 44,
+        "fontSize": "10px",
+        "arrow": false
+      },
+      {
+        "label": "COLORES",
+        "x": 138,
+        "y": 17,
+        "w": 113.3,
+        "h": 44,
+        "fontSize": "10px",
+        "arrow": false
+      },
+      {
+        "label": "ARCADE VAULT",
+        "x": 260,
+        "y": 17,
+        "w": 113.3,
+        "h": 44,
+        "fontSize": "10px",
+        "arrow": 7.5
+      },
+      {
+        "label": "FIN",
+        "x": 17,
+        "y": 69,
+        "w": 174,
+        "h": 44,
+        "fontSize": "10px",
+        "arrow": false
+      },
+      {
+        "label": "SALIR",
+        "x": 199,
+        "y": 69,
+        "w": 174,
+        "h": 44,
+        "fontSize": "10px",
+        "arrow": false
+      }
+    ],
+    "canvas": {
+      "w": 321.6,
+      "h": 490
+    },
+    "gamepadBottom": 826,
+    "livesStat": false,
+    "notice": false,
+    "paused": true
+  },
+  "mobile-430_playing": {
+    "vw": 430,
+    "vh": 932,
+    "scrollWidth": 430,
+    "buttons": [
+      {
+        "label": "PAUSA",
+        "x": 17,
+        "y": 17,
+        "w": 126.7,
+        "h": 44,
+        "fontSize": "10px",
+        "arrow": false
+      },
+      {
+        "label": "COLORES",
+        "x": 152,
+        "y": 17,
+        "w": 126.7,
+        "h": 44,
+        "fontSize": "10px",
+        "arrow": false
+      },
+      {
+        "label": "ARCADE VAULT",
+        "x": 286,
+        "y": 17,
+        "w": 126.7,
+        "h": 44,
+        "fontSize": "10px",
+        "arrow": 7.5
+      },
+      {
+        "label": "FIN",
+        "x": 17,
+        "y": 69,
+        "w": 194,
+        "h": 44,
+        "fontSize": "10px",
+        "arrow": false
+      },
+      {
+        "label": "SALIR",
+        "x": 219,
+        "y": 69,
+        "w": 194,
+        "h": 44,
+        "fontSize": "10px",
+        "arrow": false
+      }
+    ],
+    "canvas": {
+      "w": 379.3,
+      "h": 578
+    },
+    "gamepadBottom": 914,
+    "livesStat": false,
+    "notice": false,
+    "paused": false
+  },
+  "mobile-430_paused": {
+    "vw": 430,
+    "vh": 932,
+    "scrollWidth": 430,
+    "buttons": [
+      {
+        "label": "REANUDAR",
+        "x": 17,
+        "y": 17,
+        "w": 126.7,
+        "h": 44,
+        "fontSize": "10px",
+        "arrow": false
+      },
+      {
+        "label": "COLORES",
+        "x": 152,
+        "y": 17,
+        "w": 126.7,
+        "h": 44,
+        "fontSize": "10px",
+        "arrow": false
+      },
+      {
+        "label": "ARCADE VAULT",
+        "x": 286,
+        "y": 17,
+        "w": 126.7,
+        "h": 44,
+        "fontSize": "10px",
+        "arrow": 7.5
+      },
+      {
+        "label": "FIN",
+        "x": 17,
+        "y": 69,
+        "w": 194,
+        "h": 44,
+        "fontSize": "10px",
+        "arrow": false
+      },
+      {
+        "label": "SALIR",
+        "x": 219,
+        "y": 69,
+        "w": 194,
+        "h": 44,
+        "fontSize": "10px",
+        "arrow": false
+      }
+    ],
+    "canvas": {
+      "w": 379.3,
+      "h": 578
+    },
+    "gamepadBottom": 914,
+    "livesStat": false,
+    "notice": false,
+    "paused": true
+  },
+  "banners": {
+    "gotLevel": true,
+    "level": 2,
+    "ms": 14765
+  }
+}

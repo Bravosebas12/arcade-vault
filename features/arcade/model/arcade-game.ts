@@ -7,6 +7,22 @@ export type GameStats = {
   level: number;
 };
 
+/** Buttons of the virtual gamepad (features/player/components/Gamepad.tsx). */
+export type PadButton = "up" | "down" | "left" | "right" | "a" | "b" | "start" | "select";
+
+export const PAD_BUTTONS: readonly PadButton[] = ["up", "down", "left", "right", "a", "b", "start", "select"];
+
+/**
+ * Presses of each gamepad button since the player mounted: monotonic counters that only grow (one
+ * per `pointerdown`). The canvas keeps the last counters it consumed (in a ref), and on each frame
+ * turns the difference into input with `padPressDelta` (features/arcade/lib/pad-presses.ts), so no
+ * press is lost when several arrive between two frames or React batches them. On mount, on a new
+ * `runId` and while paused it just syncs its copy without acting. ArcadePlayer only counts game
+ * buttons (d-pad, A, B) while the game runs; START and SELECT are handled by the player itself and
+ * stay at 0.
+ */
+export type PadPresses = Readonly<Record<PadButton, number>>;
+
 /** Props the container (ArcadePlayer) passes to each game's canvas. */
 export type ArcadeCanvasProps = {
   /** The container decides; the canvas freezes its loop and input. */
@@ -17,6 +33,11 @@ export type ArcadeCanvasProps = {
   onStats: (stats: GameStats) => void;
   /** Called once per game, when it ends. */
   onGameOver: (stats: GameStats) => void;
+  /**
+   * Optional (SPEC 10): virtual gamepad presses, only passed when the player shows a gamepad
+   * (`pad` prop of ArcadePlayer). Canvases that don't support it ignore it.
+   */
+  padPresses?: PadPresses;
 };
 
 export type ArcadeCanvas = ComponentType<ArcadeCanvasProps>;

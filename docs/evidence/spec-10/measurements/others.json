@@ -1,0 +1,242 @@
+{
+  "other_desktop-1440_asteroids": {
+    "nav": true,
+    "gamepad": false,
+    "compact": false,
+    "crtInlineStyle": "max-width:calc(min(800px, max(320px, calc((100dvh - 300px) * 800 / 600))) + 48px);margin-inline:auto",
+    "crt": {
+      "x": 296,
+      "y": 193,
+      "w": 848,
+      "h": 674,
+      "bottom": 867,
+      "right": 1144
+    },
+    "canvas": {
+      "x": 320,
+      "y": 217,
+      "w": 800,
+      "h": 600,
+      "bottom": 817,
+      "right": 1120
+    },
+    "scrollWidth": 1440,
+    "hudButtons": [
+      "REANUDAR",
+      "FIN",
+      "SALIR"
+    ],
+    "crtBottom": true,
+    "hudStats": true
+  },
+  "other_desktop-1440_falling-blocks": {
+    "nav": true,
+    "gamepad": false,
+    "compact": false,
+    "crtInlineStyle": "max-width:calc(min(420px, max(168px, calc((100dvh - 300px) * 420 / 600))) + 48px);margin-inline:auto",
+    "crt": {
+      "x": 486,
+      "y": 193,
+      "w": 468,
+      "h": 693.6,
+      "bottom": 886.6,
+      "right": 954
+    },
+    "canvas": {
+      "x": 510,
+      "y": 217,
+      "w": 420,
+      "h": 600,
+      "bottom": 817,
+      "right": 930
+    },
+    "scrollWidth": 1440,
+    "hudButtons": [
+      "REANUDAR",
+      "FIN",
+      "SALIR"
+    ],
+    "crtBottom": true,
+    "hudStats": true
+  },
+  "other_desktop-1440_brick-breaker": {
+    "nav": true,
+    "gamepad": false,
+    "compact": false,
+    "crtInlineStyle": "max-width:calc(min(800px, max(320px, calc((100dvh - 300px) * 800 / 600))) + 48px);margin-inline:auto",
+    "crt": {
+      "x": 296,
+      "y": 193,
+      "w": 848,
+      "h": 674,
+      "bottom": 867,
+      "right": 1144
+    },
+    "canvas": {
+      "x": 320,
+      "y": 217,
+      "w": 800,
+      "h": 600,
+      "bottom": 817,
+      "right": 1120
+    },
+    "scrollWidth": 1440,
+    "hudButtons": [
+      "REANUDAR",
+      "FIN",
+      "SALIR"
+    ],
+    "crtBottom": true,
+    "hudStats": true
+  },
+  "other_desktop-1440_snake": {
+    "nav": true,
+    "gamepad": false,
+    "compact": false,
+    "crtInlineStyle": "max-width:calc(min(672px, max(310.15384615384613px, calc((100dvh - 300px) * 672 / 520))) + 48px);margin-inline:auto",
+    "crt": {
+      "x": 360,
+      "y": 193,
+      "w": 720,
+      "h": 594,
+      "bottom": 787,
+      "right": 1080
+    },
+    "canvas": {
+      "x": 384,
+      "y": 217,
+      "w": 672,
+      "h": 520,
+      "bottom": 737,
+      "right": 1056
+    },
+    "scrollWidth": 1440,
+    "hudButtons": [
+      "REANUDAR",
+      "FIN",
+      "SALIR"
+    ],
+    "crtBottom": true,
+    "hudStats": true
+  },
+  "other_mobile-390_asteroids": {
+    "nav": true,
+    "gamepad": false,
+    "compact": false,
+    "crtInlineStyle": "max-width:calc(min(800px, max(320px, calc((100dvh - 300px) * 800 / 600))) + 48px);margin-inline:auto",
+    "crt": {
+      "x": 16,
+      "y": 328,
+      "w": 358,
+      "h": 344.9,
+      "bottom": 672.9,
+      "right": 374
+    },
+    "canvas": {
+      "x": 40,
+      "y": 352,
+      "w": 310,
+      "h": 232.5,
+      "bottom": 584.5,
+      "right": 350
+    },
+    "scrollWidth": 396,
+    "hudButtons": [
+      "REANUDAR",
+      "FIN",
+      "SALIR"
+    ],
+    "crtBottom": true,
+    "hudStats": true
+  },
+  "other_mobile-390_falling-blocks": {
+    "nav": true,
+    "gamepad": false,
+    "compact": false,
+    "crtInlineStyle": "max-width:calc(min(420px, max(168px, calc((100dvh - 300px) * 420 / 600))) + 48px);margin-inline:auto",
+    "crt": {
+      "x": 16,
+      "y": 328,
+      "w": 358,
+      "h": 555.2,
+      "bottom": 883.2,
+      "right": 374
+    },
+    "canvas": {
+      "x": 40,
+      "y": 352,
+      "w": 310,
+      "h": 442.8,
+      "bottom": 794.8,
+      "right": 350
+    },
+    "scrollWidth": 396,
+    "hudButtons": [
+      "REANUDAR",
+      "FIN",
+      "SALIR"
+    ],
+    "crtBottom": true,
+    "hudStats": true
+  },
+  "other_mobile-390_brick-breaker": {
+    "nav": true,
+    "gamepad": false,
+    "compact": false,
+    "crtInlineStyle": "max-width:calc(min(800px, max(320px, calc((100dvh - 300px) * 800 / 600))) + 48px);margin-inline:auto",
+    "crt": {
+      "x": 16,
+      "y": 328,
+      "w": 358,
+      "h": 344.9,
+      "bottom": 672.9,
+      "right": 374
+    },
+    "canvas": {
+      "x": 40,
+      "y": 352,
+      "w": 310,
+      "h": 232.5,
+      "bottom": 584.5,
+      "right": 350
+    },
+    "scrollWidth": 396,
+    "hudButtons": [
+      "REANUDAR",
+      "FIN",
+      "SALIR"
+    ],
+    "crtBottom": true,
+    "hudStats": true
+  },
+  "other_mobile-390_snake": {
+    "nav": true,
+    "gamepad": false,
+    "compact": false,
+    "crtInlineStyle": "max-width:calc(min(672px, max(310.15384615384613px, calc((100dvh - 300px) * 672 / 520))) + 48px);margin-inline:auto",
+    "crt": {
+      "x": 16,
+      "y": 328,
+      "w": 358,
+      "h": 352.3,
+      "bottom": 680.3,
+      "right": 374
+    },
+    "canvas": {
+      "x": 40,
+      "y": 352,
+      "w": 310,
+      "h": 239.9,
+      "bottom": 591.9,
+      "right": 350
+    },
+    "scrollWidth": 396,
+    "hudButtons": [
+      "REANUDAR",
+      "FIN",
+      "SALIR"
+    ],
+    "crtBottom": true,
+    "hudStats": true
+  }
+}
