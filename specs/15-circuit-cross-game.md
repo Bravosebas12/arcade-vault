@@ -1,6 +1,6 @@
 # SPEC 15 — Juego y leaderboard: CIRCUIT CROSS (cruce de carriles)
 
-> **Estado:** Aprobado
+> **Estado:** Implementado (PR #37, 2026-12-21)
 > **Depende de:** SPEC 05, SPEC 06, SPEC 10 (mando virtual, modo compacto, pantalla inmersiva)
 > **Fecha:** 2026-12-21
 > **Objetivo:** Crear desde cero el juego `circuit-cross` ("CIRCUIT CROSS"), un cruce de carriles por casillas en el que un robot mensajero atraviesa una autopista de aerodeslizadores y un flujo de datos con plataformas a la deriva para entregar su carga en cuatro puertos, aislado en `features/arcade/circuit-cross/` y servido por su ruta `/juegos/circuit-cross/jugar`, con su canvas vertical de 420×560, sus controles de teclado, mando virtual y táctiles (deslizar), sus tres skins (`classic`, `neon` y `retro`) y su HUD; y registrarlo en el leaderboard de Supabase (Salón, Detalle y MEJOR GLOBAL).
