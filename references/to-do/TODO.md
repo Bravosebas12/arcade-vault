@@ -26,7 +26,7 @@ Pendientes del proyecto y decisiones que guían a los agentes (`.claude/agents/`
   - Controles: ←/→ o A/D; en táctil, arrastrar el pulgar en horizontal por cualquier parte del canvas.
   - Puntuación: 1 punto por cada 10 px de altura máxima, más un bonus por orbes; una vida; `max_score` 1000000; canvas 420×640 en vertical.
   - Riesgo: el generador de plataformas tiene que dejar siempre la siguiente alcanzable (con tests del engine).
-  - Siguiente paso: spec `specs/10-neon-ascent-game.md` con `arcade-game-spec`.
+  - Spec `specs/10-neon-ascent-game.md` (Borrador, 2026-12-21): elegida la variante C de la game jam, con salto de pared y una marea láser que sube; las variantes A y B están en `specs/game-jam/`. Siguiente paso: aprobarla y ejecutar `/spec-impl 10-neon-ascent-game`.
 - [ ] **Alternativa 1 — SKY SHIELD** (`sky-shield`, categoría nueva `DEFENSE`, 88/100, esfuerzo M): oleadas de misiles caen sobre 6 ciudades. Al tocar un punto, el lanzador con munición más cercano dispara un interceptor que explota allí.
   - Controles: en táctil, tocar el objetivo; en teclado, mover una mira con las flechas y disparar con Espacio.
   - Puntuación: las cadenas de explosiones dan más puntos y al final de cada oleada hay un bonus por las ciudades y la munición que queden; `max_score` 1000000; canvas 480×640.

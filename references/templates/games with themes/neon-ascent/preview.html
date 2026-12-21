@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEON ASCENT · skins classic, neon y retro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f; --bg-2: #0f0f18; --bg-3: #15151f;
+    --ink: #e6e9ff; --ink-dim: #8a8fb5; --ink-faint: #4a4f70;
+    --cyan: #00f5ff; --magenta: #ff006e; --yellow: #f5ff00; --green: #00ff88;
+    --line: rgba(0, 245, 255, 0.18);
+    --pixel: "Press Start 2P", system-ui, monospace;
+    --mono: "JetBrains Mono", "Courier New", monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--mono); font-size: 15px; line-height: 1.5; }
+  main { max-width: 1440px; margin: 0 auto; padding: 32px 24px 48px; }
+  h1 { font-family: var(--pixel); font-size: 18px; color: var(--cyan); margin: 0 0 12px; line-height: 1.4; }
+  .intro { color: var(--ink-dim); max-width: 72ch; margin: 0 0 24px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; padding: 14px 16px; border: 1px solid var(--line); background: var(--bg-2); margin-bottom: 28px; }
+  .controls fieldset { border: 0; padding: 0; margin: 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .controls legend { float: left; margin-right: 8px; color: var(--ink-dim); }
+  .controls label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+  .controls select { background: var(--bg); color: var(--ink); border: 1px solid var(--line); font: inherit; padding: 4px 6px; }
+  input:focus-visible, select:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+  .stage { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; align-items: flex-start; }
+  figure { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+  figcaption { max-width: 420px; }
+  figcaption strong { font-family: var(--pixel); font-size: 11px; display: block; margin-bottom: 6px; }
+  figcaption span { color: var(--ink-dim); font-size: 13px; }
+  .screen { position: relative; width: 420px; height: 640px; background: #000; line-height: 0; }
+  .screen canvas { width: 100%; height: 100%; display: block; }
+  .mobile .screen { width: 330px; height: 503px; }
+  .crt .screen { border-radius: 10px / 20px; overflow: hidden; box-shadow: 0 0 0 6px #1b1b22, 0 0 0 7px #2a2a35, inset 0 0 20px rgba(0,245,255,0.15); }
+  .crt .screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.18) 0 2px, transparent 2px 4px); }
+  .crt .screen::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background: radial-gradient(120% 90% at 50% 50%, transparent 60%, rgba(0,0,0,0.65)); }
+  .v-protan canvas { filter: url(#protan); }
+  .v-deutan canvas { filter: url(#deutan); }
+  .v-tritan canvas { filter: url(#tritan); }
+  .v-gray canvas { filter: grayscale(1); }
+  .legend { margin-top: 36px; color: var(--ink-dim); font-size: 13px; max-width: 90ch; }
+  .legend b { color: var(--ink); font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) { #animate { accent-color: var(--ink-faint); } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="protan"><feColorMatrix type="matrix" values="0.567 0.433 0 0 0  0.558 0.442 0 0 0  0 0.242 0.758 0 0  0 0 0 1 0"/></filter>
+  <filter id="deutan"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0"/></filter>
+  <filter id="tritan"><feColorMatrix type="matrix" values="0.95 0.05 0 0 0  0 0.433 0.567 0 0  0 0.475 0.525 0 0  0 0 0 1 0"/></filter>
+</svg>
+<main>
+  <h1>NEON ASCENT · tres skins, una escena</h1>
+  <p class="intro">La misma partida congelada a 479 m (nivel 5) dibujada con cada skin. De abajo arriba, a la izquierda: normal, normal, tramo eléctrico encendido, normal, eléctrico apagado, normal con repisa, helada, normal. A la derecha: normal, helada, normal con repisa, hueco, normal, eléctrico avisando, normal, normal. La chispa vuela de izquierda a derecha con cadena ×3; hay un dron, dos orbes y la marea abajo.</p>
+
+  <form class="controls" id="controls" onsubmit="return false">
+    <fieldset>
+      <legend>Estado</legend>
+      <label><input type="radio" name="state" value="play" checked> En juego</label>
+      <label><input type="radio" name="state" value="level"> Cartel de nivel</label>
+      <label><input type="radio" name="state" value="over"> Game over</label>
+    </fieldset>
+    <fieldset>
+      <label for="vision">Visión</label>
+      <select id="vision">
+        <option value="">Normal</option>
+        <option value="v-protan">Protanopía</option>
+        <option value="v-deutan">Deuteranopía</option>
+        <option value="v-tritan">Tritanopía</option>
+        <option value="v-gray">Escala de grises</option>
+      </select>
+    </fieldset>
+    <fieldset>
+      <label><input type="checkbox" id="crt" checked> Marco CRT del portal</label>
+      <label><input type="checkbox" id="mobile"> Tamaño móvil (330 px)</label>
+      <label><input type="checkbox" id="animate"> Animar ciclo eléctrico y pulsos</label>
+    </fieldset>
+  </form>
+
+  <div class="stage" id="stage">
+    <figure>
+      <div class="screen"><canvas width="420" height="640" data-skin="classic" aria-label="Escena con la skin classic"></canvas></div>
+      <figcaption><strong style="color:#00f5ff">CLASSIC</strong><span>Tokens del portal sobre negro liso. Cian es lo que se agarra, magenta lo que mata, amarillo la electricidad y los puntos.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="screen"><canvas width="420" height="640" data-skin="neon" aria-label="Escena con la skin neon"></canvas></div>
+      <figcaption><strong style="color:#ff006e">NEON</strong><span>Tubos de luz sobre violeta casi negro, rejilla en túnel y estela verde. El brillo de las paredes se pinta una vez y se reutiliza.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="screen"><canvas width="420" height="640" data-skin="retro" aria-label="Escena con la skin retro"></canvas></div>
+      <figcaption><strong style="color:#b6f5a0">RETRO · FÓSFORO DE POZO</strong><span>Cuatro verdes, rejilla de 4 px, sin brillo ni degradados. Todo se distingue por forma y trama.</span></figcaption>
+    </figure>
+  </div>
+
+  <p class="legend"><b>Cómo leer cada pared sin color:</b> normal = superficie llena con borde continuo · helada = la más clara, con rayas diagonales · hueco = vacía, solo un contorno discontinuo · eléctrica = rayo en zigzag dentro de la pared (fino apagada, discontinuo avisando, grueso y con chispas hacia el pozo encendida) · repisa = barra horizontal con escuadra. Dron = círculo con aspas en X (retro: aro de bloques con puntas); orbe = círculo pequeño con brillo (retro: cruz de bloques).</p>
+</main>
+
+<script>
+"use strict";
+/* ---------- Escena (datos del engine, congelados) ---------- */
+const W = 420, H = 640, HUD_H = 36, WALL_W = 40, LEFT_X = 40, RIGHT_X = 380, SEG = 80;
+const SHOCK_PERIOD = 1.8, SHOCK_ON_AT = 1.2, SHOCK_WARN_AT = 0.8;
+const CAM_Y = 4400;                 // altitud del borde inferior de la pantalla
+const sy = (alt) => H - (alt - CAM_Y);
+// k: índice de tramo; left/right: tipo; ledge; shockOffset elegido para que a clock = 0 se vean los 3 estados
+const SEGMENTS = [
+  { k: 55, left: "normal", right: "normal" },
+  { k: 56, left: "normal", right: "slick" },
+  { k: 57, left: "shock",  right: "normal", ledge: "right", off: 1.5 },   // encendido
+  { k: 58, left: "normal", right: "void" },
+  { k: 59, left: "shock",  right: "normal", off: 0.2 },                   // apagado
+  { k: 60, left: "normal", right: "shock", ledge: "left", off: 1.0 },     // aviso
+  { k: 61, left: "slick",  right: "normal" },
+  { k: 62, left: "normal", right: "normal" },
+];
+// Vuelo: salto desde la pared izquierda en altitud 4660, t = 0.30 s después.
+const JUMP = { x0: LEFT_X, alt0: 4660, vx: 540, vy: 660, g: 1500, t: 0.30 };
+const playerAt = (t) => ({ x: JUMP.x0 + JUMP.vx * t, alt: JUMP.alt0 + JUMP.vy * t - 0.5 * JUMP.g * t * t });
+const DRONE = { x: 110, alt: 4840, vx: 110 };
+const ORBS = [{ x: 270, alt: 4680 }, { x: 180, alt: 4920 }];
+const TIDE_ALT = 4440;
+const HUD = { score: "000837", meters: "479 m", level: "NV 05" };
+
+/* ---------- Skins (misma forma que NEON_ASCENT_SKINS del README) ---------- */
+const P = { bg: "#0a0a0f", bg3: "#15151f", ink: "#e6e9ff", inkDim: "#8a8fb5", inkFaint: "#4a4f70",
+            cyan: "#00f5ff", magenta: "#ff006e", yellow: "#f5ff00", green: "#00ff88", line: "rgba(0, 245, 255, 0.18)" };
+const PH = { p0: "#031a09", p1: "#0b4a1d", p2: "#2fa84f", p3: "#b6f5a0" }; // Fósforo de pozo
+
+const SKINS = {
+  classic: {
+    fx: { glow: 0, trail: false, pixel: 0, scanlines: false, dither: false, grid: "altitude" },
+    shaft: { bg: P.bg, line: P.line, label: P.inkDim },
+    wall: { fill: P.bg3, edge: P.cyan, seam: "rgba(0,245,255,0.10)" },
+    slick: { fill: P.ink, stripe: P.bg3, edge: P.ink },
+    void: { fill: "#000000", edge: P.inkDim },
+    shock: { offFill: P.bg3, offBolt: P.inkDim, offEdge: P.inkDim, warnBolt: P.yellow, onFill: "#2a0016", onBolt: P.yellow, onEdge: P.magenta, spark: P.yellow },
+    ledge: { fill: P.cyan, bracket: P.bg3 },
+    player: { body: P.green, core: P.ink, outline: P.bg, trail: null },
+    chain: P.yellow,
+    tide: { fill: "rgba(255,0,110,0.55)", edge: P.magenta, crest: P.ink, stripes: "rgba(10,10,15,0.35)" },
+    orb: { fill: P.yellow, core: P.ink },
+    drone: { fill: P.magenta, blade: P.ink, hub: P.bg },
+    hud: { bg: "rgba(10,10,15,0.92)", rule: P.line, label: P.inkDim, value: P.ink, meters: P.yellow, level: P.cyan },
+    banner: { title: P.cyan, text: P.ink, overlay: "rgba(10,10,15,0.72)", over: P.magenta, cause: P.ink },
+  },
+  neon: {
+    fx: { glow: 14, trail: true, pixel: 0, scanlines: false, dither: false, grid: "tunnel" },
+    shaft: { bg: "#07020f", bgTop: "#14052c", line: "rgba(0,245,255,0.10)", label: "rgba(0,245,255,0.35)" },
+    wall: { fill: "#0b0418", edge: P.cyan, inner: "rgba(0,245,255,0.45)" },
+    slick: { fill: "#0b0418", stripe: "rgba(216,251,255,0.35)", edge: "#d8fbff", glint: "#ffffff" },
+    void: { fill: "#07020f", edge: P.magenta },
+    shock: { offFill: "#0b0418", offBolt: "#9d6bff", offEdge: "#9d6bff", warnBolt: P.yellow, onFill: "#1a0420", onBolt: P.yellow, onEdge: P.magenta, spark: "#ffffff" },
+    ledge: { fill: "#0b0418", edge: P.cyan },
+    player: { body: "#ffffff", core: "#ffffff", outline: "#07020f", trail: P.green, glow: P.green },
+    chain: P.yellow,
+    tide: { top: "rgba(255,0,110,0.85)", bottom: "rgba(60,0,30,0.95)", edge: P.magenta, crest: "#ffd1e4" },
+    orb: { fill: P.yellow, core: "#ffffff", halo: "rgba(245,255,0,0.25)" },
+    drone: { fill: P.magenta, blade: "#ffd1e4", hub: "#07020f" },
+    hud: { bg: "rgba(7,2,15,0.9)", rule: P.cyan, label: "#b9a8ff", value: "#ffffff", meters: P.yellow, level: P.cyan, glow: 8 },
+    banner: { title: P.cyan, text: "#ffffff", overlay: "rgba(7,2,15,0.72)", over: P.magenta, cause: P.cyan },
+  },
+  retro: {
+    fx: { glow: 0, trail: false, pixel: 4, scanlines: true, dither: true, grid: "ticks" },
+    shaft: { bg: PH.p0, tick: PH.p1 },
+    wall: { fill: PH.p1, mortar: PH.p0, edge: PH.p2 },
+    slick: { fill: PH.p3, stripe: PH.p1, edge: PH.p3 },
+    void: { fill: PH.p0, edge: PH.p2 },
+    shock: { offFill: PH.p0, offBolt: PH.p2, offEdge: PH.p2, warnBolt: PH.p3, onFill: PH.p0, onBolt: PH.p3, onEdge: PH.p3, spark: PH.p3 },
+    ledge: { fill: PH.p2, top: PH.p3 },
+    player: { body: PH.p3, core: PH.p2, outline: PH.p0, trail: null },
+    chain: PH.p3,
+    tide: { dither: PH.p2, edge: PH.p3, fill: PH.p0 },
+    orb: { fill: PH.p3, alt: PH.p2 },
+    drone: { fill: PH.p3, hub: PH.p0 },
+    hud: { bg: PH.p0, rule: PH.p2, label: PH.p2, value: PH.p3, meters: PH.p3, level: PH.p3 },
+    banner: { title: PH.p3, text: PH.p3, shadow: PH.p1, overlay: "rgba(3,26,9,0.82)", over: PH.p3, cause: PH.p2 },
+  },
+};
+
+/* ---------- Utilidades ---------- */
+const FONT = (px) => `${px}px "Press Start 2P", monospace`;
+function snapper(px) { return px ? (v) => Math.round(v / px) * px : (v) => v; }
+function shockState(seg, clock) {
+  const ph = (clock + (seg.off || 0)) % SHOCK_PERIOD;
+  return ph >= SHOCK_ON_AT ? "on" : ph >= SHOCK_WARN_AT ? "warn" : "off";
+}
+function glow(ctx, s, color, blur) { if (s.fx.glow) { ctx.shadowColor = color; ctx.shadowBlur = blur; } }
+function noGlow(ctx) { ctx.shadowBlur = 0; ctx.shadowColor = "transparent"; }
+function wallRect(side, y0) { return { x: side === "left" ? 0 : RIGHT_X, y: y0, w: WALL_W, h: SEG, face: side === "left" ? LEFT_X : RIGHT_X, dir: side === "left" ? 1 : -1 }; }
+function zigzag(ctx, r, amp, step) {
+  const cx = r.x + r.w / 2; ctx.beginPath();
+  for (let y = r.y, i = 0; y <= r.y + r.h + 0.1; y += step, i++) { const x = cx + (i % 2 ? amp : -amp); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+  ctx.stroke();
+}
+function blocks(ctx, rows, x, y, b, map) { // rows: strings; map: char -> color
+  rows.forEach((row, j) => [...row].forEach((ch, i) => { const c = map[ch]; if (c) { ctx.fillStyle = c; ctx.fillRect(x + i * b, y + j * b, b, b); } }));
+}
+
+/* ---------- Fondo ---------- */
+function drawShaft(ctx, s, clock) {
+  if (s.fx.grid === "tunnel") {
+    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, s.shaft.bgTop); g.addColorStop(1, s.shaft.bg);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = s.shaft.line; ctx.lineWidth = 1;
+    const vx = W / 2, vy = -220;               // punto de fuga sobre la pantalla: el pozo "sube"
+    for (let x = LEFT_X; x <= RIGHT_X; x += 34) { ctx.beginPath(); ctx.moveTo(vx + (x - vx) * 0.35, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    const off = (CAM_Y * 0.5 + clock * 0) % 40;
+    for (let y = H + off; y > 0; y -= 40) { ctx.globalAlpha = 0.35 + 0.65 * (y / H); ctx.beginPath(); ctx.moveTo(LEFT_X, y); ctx.lineTo(RIGHT_X, y); ctx.stroke(); }
+    ctx.globalAlpha = 1;
+    return;
+  }
+  ctx.fillStyle = s.shaft.bg; ctx.fillRect(0, 0, W, H);
+  for (let alt = Math.ceil(CAM_Y / 100) * 100; alt < CAM_Y + H; alt += 100) {
+    const y = sy(alt);
+    if (s.fx.grid === "altitude") {
+      ctx.strokeStyle = s.shaft.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(LEFT_X, y + 0.5); ctx.lineTo(RIGHT_X, y + 0.5); ctx.stroke();
+      if (alt % 500 === 0) { ctx.fillStyle = s.shaft.label; ctx.font = FONT(8); ctx.textAlign = "left"; ctx.fillText(`${alt / 10} m`, LEFT_X + 8, y - 6); }
+    } else { // retro: marcas de 8×4 en las dos caras
+      ctx.fillStyle = s.shaft.tick; ctx.fillRect(LEFT_X, y, 8, 4); ctx.fillRect(RIGHT_X - 8, y, 8, 4);
+    }
+  }
+}
+
+/* ---------- Paredes ---------- */
+function drawNormal(ctx, s, r) {
+  if (s.fx.pixel) { // ladrillos de 20×16 con llaga en p0 y cara p2 de 4 px
+    ctx.fillStyle = s.wall.fill; ctx.fillRect(r.x, r.y, r.w, r.h);
+    ctx.fillStyle = s.wall.mortar;
+    for (let j = 0; j < r.h; j += 16) {
+      ctx.fillRect(r.x, r.y + j, r.w, 4);
+      const o = (j / 16) % 2 ? 8 : 20; ctx.fillRect(r.x + o, r.y + j, 4, 16);
+    }
+    ctx.fillStyle = s.wall.edge; ctx.fillRect(r.dir > 0 ? r.face - 4 : r.face, r.y, 4, r.h);
+    return;
+  }
+  ctx.fillStyle = s.wall.fill; ctx.fillRect(r.x, r.y, r.w, r.h);
+  if (s.wall.inner) { // neon: tubo doble
+    ctx.strokeStyle = s.wall.inner; ctx.lineWidth = 1; const ix = r.face - r.dir * 9 + 0.5;
+    ctx.beginPath(); ctx.moveTo(ix, r.y); ctx.lineTo(ix, r.y + r.h); ctx.stroke();
+  } else if (s.wall.seam) { ctx.fillStyle = s.wall.seam; ctx.fillRect(r.x, r.y, r.w, 1); }
+  glow(ctx, s, s.wall.edge, s.fx.glow);
+  ctx.strokeStyle = s.wall.edge; ctx.lineWidth = s.wall.inner ? 2 : 3;
+  const ex = r.face - r.dir * (s.wall.inner ? 1 : 1.5);
+  ctx.beginPath(); ctx.moveTo(ex, r.y); ctx.lineTo(ex, r.y + r.h); ctx.stroke(); noGlow(ctx);
+}
+function drawSlick(ctx, s, r, clock) {
+  ctx.save(); ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip();
+  ctx.fillStyle = s.slick.fill; ctx.fillRect(r.x, r.y, r.w, r.h);
+  if (s.fx.pixel) { // rayas diagonales en escalera de 4 px
+    ctx.fillStyle = s.slick.stripe;
+    for (let j = 0; j < r.h; j += 4) for (let i = 0; i < r.w; i += 4) if (((i + j + r.y) / 4) % 4 === 0) ctx.fillRect(r.x + i, r.y + j, 4, 4);
+  } else {
+    ctx.strokeStyle = s.slick.stripe; ctx.lineWidth = 3;
+    for (let k = -r.h; k < r.w + r.h; k += 12) { ctx.beginPath(); ctx.moveTo(r.x + k, r.y + r.h); ctx.lineTo(r.x + k + r.h, r.y); ctx.stroke(); }
+  }
+  ctx.restore();
+  if (!s.fx.pixel) {
+    glow(ctx, s, s.slick.edge, s.fx.glow);
+    ctx.strokeStyle = s.slick.edge; ctx.lineWidth = 3; const ex = r.face - r.dir * 1.5;
+    ctx.beginPath(); ctx.moveTo(ex, r.y); ctx.lineTo(ex, r.y + r.h); ctx.stroke(); noGlow(ctx);
+  }
+  if (s.slick.glint) { // neon: destellos que bajan por la cara (resbala)
+    ctx.fillStyle = s.slick.glint; glow(ctx, s, "#ffffff", 8);
+    for (let i = 0; i < 3; i++) { const y = r.y + ((i * 27 + clock * 90) % r.h); ctx.fillRect(r.face - r.dir * 3 - 1, y, 2, 7); }
+    noGlow(ctx);
+  }
+}
+function drawVoid(ctx, s, r, clock) {
+  ctx.fillStyle = s.void.fill; ctx.fillRect(r.x, r.y, r.w, r.h);
+  if (s.fx.pixel) { // contorno de puntos 4×4 cada 12 px
+    ctx.fillStyle = s.void.edge;
+    for (let j = 0; j < r.h; j += 12) { ctx.fillRect(r.x + 4, r.y + j, 4, 4); ctx.fillRect(r.x + r.w - 8, r.y + j, 4, 4); }
+    for (let i = 4; i < r.w - 4; i += 12) { ctx.fillRect(r.x + i, r.y, 4, 4); ctx.fillRect(r.x + i, r.y + r.h - 4, 4, 4); }
+    return;
+  }
+  const pulse = s.fx.glow ? 0.65 + 0.35 * Math.sin(clock * 5) : 1;
+  ctx.globalAlpha = pulse; glow(ctx, s, s.void.edge, 8);
+  ctx.strokeStyle = s.void.edge; ctx.lineWidth = 2; ctx.setLineDash([6, 6]);
+  ctx.strokeRect(r.x + 4, r.y + 3, r.w - 8, r.h - 6); ctx.setLineDash([]); noGlow(ctx); ctx.globalAlpha = 1;
+}
+function drawShock(ctx, s, r, st) {
+  const sh = s.shock;
+  if (s.fx.pixel) { // sin ladrillos: el zigzag sobre fondo liso ya dice "eléctrica" en los tres estados
+    ctx.fillStyle = st === "on" ? sh.onFill : sh.offFill; ctx.fillRect(r.x, r.y, r.w, r.h);
+    const b = st === "on" ? 8 : 4, color = st === "on" ? sh.onBolt : st === "warn" ? sh.warnBolt : sh.offBolt;
+    ctx.fillStyle = color; // zigzag en escalera: columnas que alternan cada 8 px
+    for (let j = 0; j < r.h; j += 4) { const ph = Math.floor(j / 8) % 4; const dx = [0, 4, 8, 4][ph]; ctx.fillRect(r.x + 12 + dx - (b - 4) / 2, r.y + j, b, 4); }
+    if (st === "warn") { for (let j = 0; j < r.h; j += 8) ctx.fillRect(r.dir > 0 ? r.face - 4 : r.face, r.y + j, 4, 4); }
+    else { ctx.fillStyle = st === "on" ? sh.onEdge : sh.offEdge; ctx.fillRect(r.dir > 0 ? r.face - 4 : r.face, r.y, 4, r.h); }
+    if (st === "on") { ctx.fillStyle = sh.spark; [[10, 4], [34, 8], [58, 4]].forEach(([j, l]) => ctx.fillRect(r.dir > 0 ? r.face : r.face - l, r.y + j, l, 4)); }
+    return;
+  }
+  ctx.fillStyle = st === "on" ? sh.onFill : sh.offFill; ctx.fillRect(r.x, r.y, r.w, r.h);
+  // rayo
+  ctx.lineJoin = "miter";
+  if (st === "off") { ctx.strokeStyle = sh.offBolt; ctx.lineWidth = 2; zigzag(ctx, r, 8, 10); }
+  else if (st === "warn") { glow(ctx, s, sh.warnBolt, 6); ctx.strokeStyle = sh.warnBolt; ctx.lineWidth = 2; ctx.setLineDash([5, 4]); zigzag(ctx, r, 8, 10); ctx.setLineDash([]); noGlow(ctx); }
+  else {
+    glow(ctx, s, sh.onBolt, 20); ctx.strokeStyle = sh.onBolt; ctx.lineWidth = 4; zigzag(ctx, r, 10, 10);
+    if (s.fx.glow) { ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.5; zigzag(ctx, r, 10, 10); }
+    noGlow(ctx);
+  }
+  // cara
+  const ex = r.face - r.dir * 1.5;
+  ctx.strokeStyle = st === "on" ? sh.onEdge : st === "warn" ? sh.warnBolt : sh.offEdge; ctx.lineWidth = 3;
+  if (st === "warn") ctx.setLineDash([4, 4]);
+  glow(ctx, s, ctx.strokeStyle, st === "on" ? 16 : 0);
+  ctx.beginPath(); ctx.moveTo(ex, r.y); ctx.lineTo(ex, r.y + r.h); ctx.stroke(); ctx.setLineDash([]); noGlow(ctx);
+  if (st === "on") { // chispas hacia el pozo
+    glow(ctx, s, sh.spark, 10); ctx.strokeStyle = sh.spark; ctx.lineWidth = 2;
+    [[12, 10], [36, 14], [61, 9]].forEach(([j, l]) => { ctx.beginPath(); ctx.moveTo(r.face, r.y + j); ctx.lineTo(r.face + r.dir * l * 0.5, r.y + j - 4); ctx.lineTo(r.face + r.dir * l, r.y + j + 2); ctx.stroke(); });
+    noGlow(ctx);
+  }
+}
+function drawLedge(ctx, s, side, topY) {
+  const x = side === "left" ? LEFT_X : RIGHT_X - 36, dir = side === "left" ? 1 : -1, face = side === "left" ? LEFT_X : RIGHT_X;
+  if (s.fx.pixel) {
+    ctx.fillStyle = s.ledge.fill; ctx.fillRect(x, topY, 36, 8);
+    ctx.fillStyle = s.ledge.top; ctx.fillRect(x, topY, 36, 4);
+    ctx.fillStyle = s.ledge.fill; ctx.fillRect(dir > 0 ? face : face - 8, topY + 8, 8, 4); ctx.fillRect(dir > 0 ? face : face - 4, topY + 12, 4, 4);
+    return;
+  }
+  // escuadra
+  ctx.beginPath(); ctx.moveTo(face, topY + 8); ctx.lineTo(face + dir * 14, topY + 8); ctx.lineTo(face, topY + 20); ctx.closePath();
+  ctx.fillStyle = s.ledge.bracket || s.ledge.fill; ctx.fill();
+  ctx.strokeStyle = s.ledge.edge || s.ledge.fill; ctx.lineWidth = 1.5; ctx.stroke();
+  glow(ctx, s, s.ledge.edge || s.ledge.fill, 10);
+  if (s.ledge.edge) { ctx.fillStyle = s.ledge.fill; ctx.fillRect(x, topY, 36, 8); ctx.strokeStyle = s.ledge.edge; ctx.lineWidth = 2; ctx.strokeRect(x + 1, topY + 1, 34, 6); }
+  else { ctx.fillStyle = s.ledge.fill; ctx.fillRect(x, topY, 36, 8); }
+  noGlow(ctx);
+}
+
+/* ---------- Entidades ---------- */
+function drawOrb(ctx, s, x, y, clock) {
+  if (s.fx.pixel) {
+    const on = Math.floor(clock * 4) % 2 === 0; // 2 Hz
+    blocks(ctx, [".X.", "XXX", ".X."], x - 6, y - 6, 4, { X: on ? s.orb.fill : s.orb.alt });
+    return;
+  }
+  if (s.orb.halo) { const r = 14 + 3 * Math.sin(clock * 4); ctx.fillStyle = s.orb.halo; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
+  glow(ctx, s, s.orb.fill, 12); ctx.fillStyle = s.orb.fill; ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill(); noGlow(ctx);
+  ctx.fillStyle = s.orb.core; ctx.beginPath(); ctx.arc(x - 2, y - 2, 2.5, 0, Math.PI * 2); ctx.fill();
+}
+function drawDrone(ctx, s, x, y, vx, clock) {
+  if (s.fx.pixel) {
+    blocks(ctx, ["X...X", ".XXX.", ".XoX.", ".XXX.", "X...X"], x - 10, y - 10, 4, { X: s.drone.fill, o: s.drone.hub });
+    return;
+  }
+  if (s.fx.trail) { for (let i = 3; i >= 1; i--) { ctx.globalAlpha = 0.12 * (4 - i); ctx.fillStyle = s.drone.fill; ctx.beginPath(); ctx.arc(x - Math.sign(vx) * i * 9, y, 9 - i, 0, Math.PI * 2); ctx.fill(); } ctx.globalAlpha = 1; }
+  glow(ctx, s, s.drone.fill, 12); ctx.fillStyle = s.drone.fill; ctx.beginPath(); ctx.arc(x, y, 9, 0, Math.PI * 2); ctx.fill(); noGlow(ctx);
+  const a = clock * 9 + Math.PI / 4; ctx.strokeStyle = s.drone.blade; ctx.lineWidth = 2;
+  for (const d of [a, a + Math.PI / 2]) { ctx.beginPath(); ctx.moveTo(x - Math.cos(d) * 13, y - Math.sin(d) * 13); ctx.lineTo(x + Math.cos(d) * 13, y + Math.sin(d) * 13); ctx.stroke(); }
+  ctx.fillStyle = s.drone.hub; ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2); ctx.fill();
+}
+function diamond(ctx, cx, cy, w, h) { ctx.beginPath(); ctx.moveTo(cx, cy - h / 2); ctx.lineTo(cx + w / 2, cy); ctx.lineTo(cx, cy + h / 2); ctx.lineTo(cx - w / 2, cy); ctx.closePath(); }
+function drawPlayer(ctx, s, snap, clock) {
+  const now = playerAt(JUMP.t);
+  if (s.fx.trail) {
+    for (let i = 8; i >= 1; i--) {
+      const p = playerAt(Math.max(0, JUMP.t - i * 0.03)); ctx.globalAlpha = 0.5 * (1 - i / 9);
+      ctx.fillStyle = s.player.trail; diamond(ctx, p.x + 8, sy(p.alt) - 11, 12 - i, 16 - i); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  const px = snap(now.x), py = snap(sy(now.alt) - 22);
+  if (s.fx.pixel) {
+    // 4×6 bloques de 4 px (16×24) con contorno p0 de un bloque para separarla de la pared helada
+    blocks(ctx, [".oooo.", "ooXXoo", "oXXXXo", "oXccXo", "oXccXo", "oXXXXo", "ooXXoo", ".oooo."], px - 4, py - 4, 4,
+      { X: s.player.body, c: s.player.core, o: s.player.outline });
+    return drawChain(ctx, s, px + 20, py - 4);
+  }
+  const cx = now.x + 8, cy = sy(now.alt) - 11;
+  ctx.fillStyle = s.player.outline; diamond(ctx, cx, cy, 20, 26); ctx.fill();
+  glow(ctx, s, s.player.glow || s.player.body, 16);
+  ctx.fillStyle = s.player.body; diamond(ctx, cx, cy, 16, 22); ctx.fill(); noGlow(ctx);
+  ctx.fillStyle = s.fx.glow ? s.player.trail : s.player.core; diamond(ctx, cx, cy, 6, 9); ctx.fill();
+  drawChain(ctx, s, cx + 12, cy - 14);
+}
+function drawChain(ctx, s, x, y) {
+  ctx.font = FONT(10); ctx.textAlign = "left"; glow(ctx, s, s.chain, 8);
+  if (s.fx.pixel) { ctx.fillStyle = s.banner.shadow; ctx.fillText("×3", x + 2, y + 2); }
+  ctx.fillStyle = s.chain; ctx.fillText("×3", x, y); noGlow(ctx);
+}
+function drawTide(ctx, s, clock) {
+  const top = sy(TIDE_ALT);
+  if (s.fx.pixel) {
+    for (let y = top; y < H; y += 4) for (let x = 0; x < W; x += 4) {
+      const dense = y > top + 16; const on = dense ? ((x + y) / 4) % 2 === 0 || (y / 4) % 2 === 0 : ((x + y) / 4) % 2 === 0;
+      ctx.fillStyle = on ? s.tide.dither : s.tide.fill; ctx.fillRect(x, y, 4, 4);
+    }
+    ctx.fillStyle = s.tide.edge; // cresta escalonada
+    for (let x = 0; x < W; x += 4) { const h = ((x / 4) % 8) < 4 ? 0 : 4; ctx.fillRect(x, top - 4 + h, 4, 4); }
+    return;
+  }
+  const wave = (x) => top + Math.sin(x / 18 + clock * 4) * 3;
+  ctx.beginPath(); ctx.moveTo(0, H); for (let x = 0; x <= W; x += 6) ctx.lineTo(x, wave(x)); ctx.lineTo(W, H); ctx.closePath();
+  if (s.tide.top) { const g = ctx.createLinearGradient(0, top, 0, H); g.addColorStop(0, s.tide.top); g.addColorStop(1, s.tide.bottom); ctx.fillStyle = g; }
+  else ctx.fillStyle = s.tide.fill;
+  ctx.fill();
+  if (s.tide.stripes) { ctx.fillStyle = s.tide.stripes; for (let y = top + 8; y < H; y += 6) ctx.fillRect(0, y, W, 2); }
+  glow(ctx, s, s.tide.edge, 24); ctx.strokeStyle = s.tide.edge; ctx.lineWidth = 3;
+  ctx.beginPath(); for (let x = 0; x <= W; x += 6) x ? ctx.lineTo(x, wave(x)) : ctx.moveTo(x, wave(x)); ctx.stroke(); noGlow(ctx);
+  ctx.strokeStyle = s.tide.crest; ctx.lineWidth = 1; ctx.beginPath(); for (let x = 0; x <= W; x += 6) x ? ctx.lineTo(x, wave(x) - 1) : ctx.moveTo(x, wave(x) - 1); ctx.stroke();
+}
+
+/* ---------- HUD y carteles ---------- */
+function drawHud(ctx, s) {
+  ctx.fillStyle = s.hud.bg; ctx.fillRect(0, 0, W, HUD_H);
+  ctx.fillStyle = s.hud.rule; ctx.fillRect(0, HUD_H - (s.fx.pixel ? 4 : 1), W, s.fx.pixel ? 4 : 1);
+  ctx.font = FONT(10); ctx.textBaseline = "middle"; const y = HUD_H / 2 + 1;
+  const t = (txt, x, color, align) => { ctx.textAlign = align; glow(ctx, s, color, s.hud.glow || 0); ctx.fillStyle = color; ctx.fillText(txt, x, y); noGlow(ctx); };
+  t("PUNTOS", 12, s.hud.label, "left"); t(HUD.score, 84, s.hud.value, "left");
+  t(HUD.meters, 268, s.hud.meters, "center"); t(HUD.level, W - 12, s.hud.level, "right");
+  ctx.textBaseline = "alphabetic";
+}
+function drawBanner(ctx, s, mode) {
+  ctx.textAlign = "center";
+  const txt = (str, y, px, color, blur) => {
+    ctx.font = FONT(px);
+    if (s.banner.shadow) { ctx.fillStyle = s.banner.shadow; ctx.fillText(str, W / 2 + 4, y + 4); }
+    glow(ctx, s, color, blur); ctx.fillStyle = color; ctx.fillText(str, W / 2, y); noGlow(ctx);
+  };
+  if (mode === "level") { txt("NIVEL 5", 300, 20, s.banner.title, 16); txt("DRONES EN EL POZO", 332, 8, s.banner.text, 0); return; }
+  ctx.fillStyle = s.banner.overlay; ctx.fillRect(0, HUD_H, W, H - HUD_H);
+  txt("GAME OVER", 290, 26, s.banner.over, 20);
+  txt("DERRIBADO POR UN DRON", 330, 9, s.banner.cause, 8);
+  txt("479 m · 837 PUNTOS", 360, 8, s.banner.text, 0);
+}
+
+function drawScanlines(ctx, s) { ctx.fillStyle = "rgba(0,0,0,0.28)"; for (let y = 3; y < H; y += 4) ctx.fillRect(0, y, W, 1); }
+
+/* ---------- Escena completa ---------- */
+function render(canvas, skinId, clock, mode) {
+  const s = SKINS[skinId], ctx = canvas.getContext("2d"), snap = snapper(s.fx.pixel);
+  ctx.imageSmoothingEnabled = !s.fx.pixel; noGlow(ctx); ctx.setLineDash([]);
+  drawShaft(ctx, s, clock);
+  for (const seg of SEGMENTS) {
+    const y0 = sy(seg.k * SEG + SEG);
+    for (const side of ["left", "right"]) {
+      const r = wallRect(side, y0), kind = seg[side];
+      if (kind === "normal") drawNormal(ctx, s, r);
+      else if (kind === "slick") drawSlick(ctx, s, r, clock);
+      else if (kind === "void") drawVoid(ctx, s, r, clock);
+      else drawShock(ctx, s, r, shockState(seg, clock));
+    }
+    if (seg.ledge) drawLedge(ctx, s, seg.ledge, y0 + 8);
+  }
+  ORBS.forEach((o) => drawOrb(ctx, s, snap(o.x), snap(sy(o.alt)), clock));
+  const dx = DRONE.x + (mode === "play" ? 0 : 0);
+  drawDrone(ctx, s, snap(dx), snap(sy(DRONE.alt)), DRONE.vx, clock);
+  drawTide(ctx, s, clock);
+  drawPlayer(ctx, s, snap, clock);
+  if (mode !== "play") drawBanner(ctx, s, mode);
+  drawHud(ctx, s);
+  if (s.fx.scanlines) drawScanlines(ctx, s);
+}
+
+/* ---------- Controles ---------- */
+const canvases = [...document.querySelectorAll("canvas[data-skin]")];
+const stage = document.getElementById("stage");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let clock = 0, last = 0, raf = 0;
+const mode = () => document.querySelector("input[name=state]:checked").value;
+function paint() { canvases.forEach((c) => render(c, c.dataset.skin, clock, mode())); }
+function tick(t) { if (last) clock += Math.min(0.05, (t - last) / 1000); last = t; paint(); raf = requestAnimationFrame(tick); }
+document.getElementById("controls").addEventListener("change", (e) => {
+  stage.classList.toggle("crt", document.getElementById("crt").checked);
+  stage.classList.toggle("mobile", document.getElementById("mobile").checked);
+  stage.classList.remove("v-protan", "v-deutan", "v-tritan", "v-gray");
+  const v = document.getElementById("vision").value; if (v) stage.classList.add(v);
+  if (e.target.id === "animate") {
+    cancelAnimationFrame(raf); last = 0;
+    if (e.target.checked && !reduced) raf = requestAnimationFrame(tick); else { clock = 0; }
+  }
+  paint();
+});
+// Estado inicial desde el hash, para enlazar o capturar una vista: #state=over&vision=v-deutan&mobile=1&crt=0
+const hash = new URLSearchParams(location.hash.slice(1));
+if (hash.get("state")) { const r = document.querySelector(`input[name=state][value="${hash.get("state")}"]`); if (r) r.checked = true; }
+if (hash.get("vision")) document.getElementById("vision").value = hash.get("vision");
+if (hash.get("mobile") === "1") document.getElementById("mobile").checked = true;
+if (hash.get("crt") === "0") document.getElementById("crt").checked = false;
+document.getElementById("controls").dispatchEvent(new Event("change"));
+document.fonts.load(FONT(10)).then(paint, paint);
+paint();
+</script>
+</body>
+</html>
