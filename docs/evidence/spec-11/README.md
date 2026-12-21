@@ -1,6 +1,6 @@
 # SPEC 11 — METEOR STORM jugable en móvil con el mando virtual: evidencia
 
-Build de producción (`npm run build` + `npx next start -p 3011`), `playwright-core` 1.66 con Chromium 153, 2026-12-21. Móvil: contexto táctil (`isMobile`, `hasTouch`, DPR 3) con toques reales por CDP `Input.dispatchTouchEvent` (también multitáctil). El script está en [`measurements/verify.cjs`](measurements/verify.cjs) y todas las medidas en [`measurements/results.json`](measurements/results.json). Revisé cada captura a mano.
+Build de producción (`npm run build` + `npx next start -p 3011`), `playwright-core` 1.66 con Chromium 153, 2026-12-21. Móvil: contexto táctil (`isMobile`, `hasTouch`, DPR 3) con toques reales por CDP `Input.dispatchTouchEvent` (también multitáctil). El script de Playwright no se versiona (ESLint prohíbe sus `require()`; quedó fuera del repo) y todas las medidas en [`measurements/results.json`](measurements/results.json). Revisé cada captura a mano.
 
 > La nave parpadea los primeros 3 s de cada vida (invencibilidad), así que las pruebas de controles empiezan a los 3,3 s.
 
