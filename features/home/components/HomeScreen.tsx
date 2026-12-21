@@ -37,7 +37,7 @@ export function HomeScreen({ activity }: Props) {
           </p>
           <div className="home-ctas">
             <Link className="btn xl pulse" style={{ textAlign: "center" }} href="/biblioteca">▶  EXPLORAR JUEGOS</Link>
-            <Link className="btn xl magenta" style={{ textAlign: "center" }} href="/acceso">✦  CREAR CUENTA</Link>
+            <Link className="btn xl magenta" style={{ textAlign: "center" }} href="/acceso?modo=registro">✦  CREAR CUENTA</Link>
           </div>
           <div className="hero-scroll" aria-hidden="true">
             <span>DESLIZA</span>

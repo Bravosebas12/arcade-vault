@@ -54,6 +54,25 @@ export type Database = {
         }
         Relationships: []
       }
+      profiles: {
+        Row: {
+          created_at: string
+          id: string
+          player_name: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id: string
+          player_name: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          player_name?: string
+        }
+        Relationships: []
+      }
       scores: {
         Row: {
           created_at: string
@@ -95,6 +114,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      is_player_name_available: {
+        Args: { p_player_name: string }
+        Returns: boolean
+      }
       submit_score: {
         Args: { p_game_id: string; p_player_name: string; p_score: number }
         Returns: undefined

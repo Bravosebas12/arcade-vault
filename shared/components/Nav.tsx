@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { useSession } from "@/features/session/SessionProvider";
 import { MobileMenu } from "@/shared/components/MobileMenu";
+import { accountLink } from "@/shared/lib/account-link";
 import { isImmersivePath } from "@/shared/lib/immersive-paths";
 
 // Biblioteca stays active on the game detail and player routes, as in the prototype.
@@ -13,7 +14,8 @@ const isLibrary = (path: string) => path === "/biblioteca" || path.startsWith("/
 export function Nav() {
   const pathname = usePathname();
   const router = useRouter();
-  const { user, signOut } = useSession();
+  const { session } = useSession();
+  const account = accountLink(session);
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
@@ -44,11 +46,14 @@ export function Nav() {
           <span className="coin"></span>
           <span>CRÉDITOS · 03</span>
         </div>
-        {user ? (
-          <button className="btn ghost auth-btn" onClick={signOut}>{user.name} ▾</button>
-        ) : (
-          <button className="btn auth-btn" onClick={() => router.push("/acceso")}>Iniciar Sesión</button>
-        )}
+        <button
+          className={"btn auth-btn" + (session.status === "authenticated" ? " ghost" : "")}
+          style={account.hidden ? { visibility: "hidden" } : undefined}
+          aria-label={account.ariaLabel}
+          onClick={() => router.push("/acceso")}
+        >
+          {account.label}
+        </button>
         <button className="btn ghost hamburger" onClick={() => setOpen(true)} aria-label="Menú">≡</button>
       </nav>
 
@@ -60,7 +65,7 @@ export function Nav() {
           { href: "/biblioteca", label: "Biblioteca", active: library },
           { href: "/salon", label: "Salón de la Fama", active: hall },
           { href: "/acerca", label: "Acerca de", active: about },
-          { href: "/acceso", label: user ? "Cuenta" : "Iniciar Sesión", active: pathname === "/acceso" },
+          { href: "/acceso", label: account.menuLabel, active: pathname === "/acceso" },
         ]}
       />
     </>

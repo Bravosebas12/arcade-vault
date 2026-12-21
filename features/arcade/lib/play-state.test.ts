@@ -116,4 +116,21 @@ describe("arcadePlayReducer", () => {
     const over = arcadePlayReducer(arcadePlayReducer(playing, { type: "end" }), { type: "saved" });
     expect(arcadePlayReducer(over, { type: "restart" })).toEqual({ ...initialArcadePlayState, runId: 5 });
   });
+
+  describe("nameTaken (SPEC 17)", () => {
+    const saved = arcadePlayReducer(arcadePlayReducer(playing, { type: "end" }), { type: "saved" });
+
+    it("asks for another name, and saving again clears it", () => {
+      const taken = arcadePlayReducer(saved, { type: "nameTaken", runId: 4 });
+      expect(taken).toMatchObject({ over: true, saved: false, nameTaken: true });
+      expect(arcadePlayReducer(taken, { type: "saved" })).toMatchObject({ saved: true, nameTaken: false });
+    });
+
+    it("ignores the late answer of a previous run", () => {
+      const next = arcadePlayReducer(saved, { type: "restart" });
+      expect(arcadePlayReducer(next, { type: "nameTaken", runId: 4 })).toBe(next);
+      const savedAgain = arcadePlayReducer(next, { type: "saved" });
+      expect(arcadePlayReducer(savedAgain, { type: "nameTaken", runId: 4 })).toBe(savedAgain);
+    });
+  });
 });

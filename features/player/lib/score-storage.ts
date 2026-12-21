@@ -12,6 +12,14 @@ export function appendScore(entry: Omit<SavedScore, "at">): void {
   writeJson(SCORES_KEY, [...readScores(), { ...entry, at: Date.now() }]);
 }
 
+/** Renames the newest entry of a game with this score (the player had to pick another name). No-op if there is none. */
+export function renameLastScore(gameId: string, score: number, name: string): void {
+  const scores = readScores();
+  const index = scores.findLastIndex((entry) => entry?.game === gameId && entry.score === score);
+  if (index === -1) return;
+  writeJson(SCORES_KEY, scores.map((entry, i) => (i === index ? { ...entry, name } : entry)));
+}
+
 /** Highest saved score of this browser for a game (first one wins on ties), or null. */
 export function bestLocalScore(gameId: string): SavedScore | null {
   let best: SavedScore | null = null;
