@@ -73,6 +73,23 @@ Para comprobar la conexión con Supabase: `curl -i http://localhost:3000/api/hea
 
 Next.js lee `.env.local` al arrancar: **reinicia el servidor** después de cambiarlo.
 
+### Probar en un móvil (misma Wi-Fi)
+
+Sirve para jugar desde un teléfono real contra el servidor de tu PC, sin desplegar nada.
+
+| Variable | Obligatoria | Qué es |
+| -------- | ----------- | ------ |
+| `DEV_ALLOWED_ORIGINS` | No, solo para `next dev` | IPs o nombres de host desde los que se puede abrir el servidor de desarrollo además de `localhost`, separados por comas, sin `http://` ni puerto. Pon la IP de tu PC en la Wi-Fi. |
+
+1. **Saca la IP de tu PC en la Wi-Fi.** En Windows: `ipconfig` → *Adaptador de LAN inalámbrica Wi-Fi* → *Dirección IPv4* (por ejemplo `192.168.0.13`). En macOS/Linux: `ipconfig getifaddr en0` o `hostname -I`.
+2. **Ponla en `.env.local`**: `DEV_ALLOWED_ORIGINS=192.168.0.13`. Cada persona pone la suya; el archivo no se sube.
+3. **Arranca escuchando en la red** (no solo en `localhost`):
+   - desarrollo: `npm run dev -- -H 0.0.0.0`
+   - o build de producción (lo más fiel a lo real, no necesita `DEV_ALLOWED_ORIGINS`): `npm run build` y `npx next start -H 0.0.0.0`
+4. **Abre en el móvil**, conectado a la **misma Wi-Fi**, `http://<IP del PC>:3000` (por ejemplo `http://192.168.0.13:3000/juegos/neon-ascent/jugar`).
+
+Si no carga: comprueba que el móvil no esté en datos móviles ni en una red de invitados, y permite **Node.js** en *redes privadas* en el Firewall de Windows (se pregunta la primera vez que arranca el servidor). Si el router le da otra IP al PC, cambia `.env.local` y reinicia el servidor.
+
 ### Problemas frecuentes con el correo
 
 | Síntoma | Causa | Solución |
