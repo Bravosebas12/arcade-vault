@@ -1,0 +1,392 @@
+[
+  {
+    "file": "classic\\desktop-1440\\hops.png",
+    "regions": {
+      "hud": 0,
+      "board": 0.088,
+      "battery": 0
+    },
+    "w": 420,
+    "h": 560,
+    "anyPct": 0.499,
+    "strongPct": 0.088,
+    "maxDelta": 81
+  },
+  {
+    "file": "classic\\desktop-1440\\intro.png",
+    "regions": {
+      "hud": 0,
+      "board": 0.056,
+      "battery": 0
+    },
+    "w": 420,
+    "h": 560,
+    "anyPct": 0.318,
+    "strongPct": 0.056,
+    "maxDelta": 58
+  },
+  {
+    "file": "classic\\desktop-1440\\late.png",
+    "regions": {
+      "hud": 0,
+      "board": 0.03,
+      "battery": 0
+    },
+    "w": 420,
+    "h": 560,
+    "anyPct": 0.448,
+    "strongPct": 0.03,
+    "maxDelta": 62
+  },
+  {
+    "file": "classic\\desktop-1440\\playing.png",
+    "regions": {
+      "hud": 0,
+      "board": 0.056,
+      "battery": 0
+    },
+    "w": 420,
+    "h": 560,
+    "anyPct": 0.319,
+    "strongPct": 0.056,
+    "maxDelta": 58
+  },
+  {
+    "file": "classic\\desktop-1440\\rush.png",
+    "regions": {
+      "hud": 0,
+      "board": 0.031,
+      "battery": 0
+    },
+    "w": 420,
+    "h": 560,
+    "anyPct": 0.466,
+    "strongPct": 0.031,
+    "maxDelta": 51
+  },
+  {
+    "file": "classic\\mobile-390\\hops.png",
+    "regions": {
+      "hud": 0,
+      "board": 0.081,
+      "battery": 0
+    },
+    "w": 1086,
+    "h": 1449,
+    "anyPct": 0.745,
+    "strongPct": 0.081,
+    "maxDelta": 69
+  },
+  {
+    "file": "classic\\mobile-390\\intro.png",
+    "regions": {
+      "hud": 0,
+      "board": 0.033,
+      "battery": 0
+    },
+    "w": 1086,
+    "h": 1449,
+    "anyPct": 0.542,
+    "strongPct": 0.033,
+    "maxDelta": 50
+  },
+  {
+    "file": "classic\\mobile-390\\late.png",
+    "regions": {
+      "hud": 0,
+      "board": 0.022,
+      "battery": 0
+    },
+    "w": 1086,
+    "h": 1449,
+    "anyPct": 0.576,
+    "strongPct": 0.022,
+    "maxDelta": 56
+  },
+  {
+    "file": "classic\\mobile-390\\playing.png",
+    "regions": {
+      "hud": 0,
+      "board": 0.034,
+      "battery": 0
+    },
+    "w": 1086,
+    "h": 1449,
+    "anyPct": 0.556,
+    "strongPct": 0.034,
+    "maxDelta": 54
+  },
+  {
+    "file": "classic\\mobile-390\\rush.png",
+    "regions": {
+      "hud": 0,
+      "board": 0.018,
+      "battery": 0
+    },
+    "w": 1086,
+    "h": 1449,
+    "anyPct": 0.675,
+    "strongPct": 0.018,
+    "maxDelta": 51
+  },
+  {
+    "file": "neon\\desktop-1440\\hops.png",
+    "regions": {
+      "hud": 0,
+      "board": 0.084,
+      "battery": 0
+    },
+    "w": 420,
+    "h": 560,
+    "anyPct": 7.563,
+    "strongPct": 0.084,
+    "maxDelta": 63
+  },
+  {
+    "file": "neon\\desktop-1440\\intro.png",
+    "regions": {
+      "hud": 0,
+      "board": 0.043,
+      "battery": 0
+    },
+    "w": 420,
+    "h": 560,
+    "anyPct": 7.615,
+    "strongPct": 0.043,
+    "maxDelta": 42
+  },
+  {
+    "file": "neon\\desktop-1440\\late.png",
+    "regions": {
+      "hud": 0,
+      "board": 0.025,
+      "battery": 0
+    },
+    "w": 420,
+    "h": 560,
+    "anyPct": 7.182,
+    "strongPct": 0.025,
+    "maxDelta": 43
+  },
+  {
+    "file": "neon\\desktop-1440\\playing.png",
+    "regions": {
+      "hud": 0,
+      "board": 0.043,
+      "battery": 0
+    },
+    "w": 420,
+    "h": 560,
+    "anyPct": 7.25,
+    "strongPct": 0.043,
+    "maxDelta": 42
+  },
+  {
+    "file": "neon\\desktop-1440\\rush.png",
+    "regions": {
+      "hud": 0,
+      "board": 0.016,
+      "battery": 0
+    },
+    "w": 420,
+    "h": 560,
+    "anyPct": 7.783,
+    "strongPct": 0.016,
+    "maxDelta": 45
+  },
+  {
+    "file": "neon\\mobile-390\\hops.png",
+    "regions": {
+      "hud": 0,
+      "board": 0.05,
+      "battery": 0
+    },
+    "w": 1086,
+    "h": 1449,
+    "anyPct": 5.386,
+    "strongPct": 0.05,
+    "maxDelta": 54
+  },
+  {
+    "file": "neon\\mobile-390\\intro.png",
+    "regions": {
+      "hud": 0,
+      "board": 0.021,
+      "battery": 0
+    },
+    "w": 1086,
+    "h": 1449,
+    "anyPct": 5.331,
+    "strongPct": 0.021,
+    "maxDelta": 36
+  },
+  {
+    "file": "neon\\mobile-390\\late.png",
+    "regions": {
+      "hud": 0,
+      "board": 0.013,
+      "battery": 0
+    },
+    "w": 1086,
+    "h": 1449,
+    "anyPct": 4.926,
+    "strongPct": 0.013,
+    "maxDelta": 43
+  },
+  {
+    "file": "neon\\mobile-390\\playing.png",
+    "regions": {
+      "hud": 0,
+      "board": 0.019,
+      "battery": 0
+    },
+    "w": 1086,
+    "h": 1449,
+    "anyPct": 4.822,
+    "strongPct": 0.019,
+    "maxDelta": 39
+  },
+  {
+    "file": "neon\\mobile-390\\rush.png",
+    "regions": {
+      "hud": 0,
+      "board": 0.01,
+      "battery": 0
+    },
+    "w": 1086,
+    "h": 1449,
+    "anyPct": 5.307,
+    "strongPct": 0.01,
+    "maxDelta": 45
+  },
+  {
+    "file": "retro\\desktop-1440\\hops.png",
+    "regions": {
+      "hud": 0,
+      "board": 0,
+      "battery": 0
+    },
+    "w": 420,
+    "h": 560,
+    "anyPct": 0,
+    "strongPct": 0,
+    "maxDelta": 0
+  },
+  {
+    "file": "retro\\desktop-1440\\intro.png",
+    "regions": {
+      "hud": 0,
+      "board": 0,
+      "battery": 0
+    },
+    "w": 420,
+    "h": 560,
+    "anyPct": 0,
+    "strongPct": 0,
+    "maxDelta": 0
+  },
+  {
+    "file": "retro\\desktop-1440\\late.png",
+    "regions": {
+      "hud": 0,
+      "board": 0,
+      "battery": 0
+    },
+    "w": 420,
+    "h": 560,
+    "anyPct": 0,
+    "strongPct": 0,
+    "maxDelta": 0
+  },
+  {
+    "file": "retro\\desktop-1440\\playing.png",
+    "regions": {
+      "hud": 0,
+      "board": 0,
+      "battery": 0
+    },
+    "w": 420,
+    "h": 560,
+    "anyPct": 0,
+    "strongPct": 0,
+    "maxDelta": 0
+  },
+  {
+    "file": "retro\\desktop-1440\\rush.png",
+    "regions": {
+      "hud": 0,
+      "board": 0,
+      "battery": 0
+    },
+    "w": 420,
+    "h": 560,
+    "anyPct": 0,
+    "strongPct": 0,
+    "maxDelta": 0
+  },
+  {
+    "file": "retro\\mobile-390\\hops.png",
+    "regions": {
+      "hud": 0,
+      "board": 0,
+      "battery": 0
+    },
+    "w": 1086,
+    "h": 1449,
+    "anyPct": 0,
+    "strongPct": 0,
+    "maxDelta": 0
+  },
+  {
+    "file": "retro\\mobile-390\\intro.png",
+    "regions": {
+      "hud": 0,
+      "board": 0,
+      "battery": 0
+    },
+    "w": 1086,
+    "h": 1449,
+    "anyPct": 0,
+    "strongPct": 0,
+    "maxDelta": 0
+  },
+  {
+    "file": "retro\\mobile-390\\late.png",
+    "regions": {
+      "hud": 0,
+      "board": 0,
+      "battery": 0
+    },
+    "w": 1086,
+    "h": 1449,
+    "anyPct": 0,
+    "strongPct": 0,
+    "maxDelta": 0
+  },
+  {
+    "file": "retro\\mobile-390\\playing.png",
+    "regions": {
+      "hud": 0,
+      "board": 0,
+      "battery": 0
+    },
+    "w": 1086,
+    "h": 1449,
+    "anyPct": 0,
+    "strongPct": 0,
+    "maxDelta": 0
+  },
+  {
+    "file": "retro\\mobile-390\\rush.png",
+    "regions": {
+      "hud": 0,
+      "board": 0,
+      "battery": 0
+    },
+    "w": 1086,
+    "h": 1449,
+    "anyPct": 0,
+    "strongPct": 0,
+    "maxDelta": 0
+  }
+]

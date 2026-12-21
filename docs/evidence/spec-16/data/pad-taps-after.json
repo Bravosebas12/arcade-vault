@@ -1,0 +1,122 @@
+[
+  {
+    "game": "circuit-cross",
+    "cpu": 4,
+    "mode": "coords",
+    "taps": 13,
+    "frames": 500,
+    "p95": 13.9,
+    "max": 90.3,
+    "over33": 7
+  },
+  {
+    "game": "circuit-cross",
+    "cpu": 4,
+    "mode": "coords-warm",
+    "taps": 14,
+    "frames": 548,
+    "p95": 7.1,
+    "max": 20.8,
+    "over33": 0
+  },
+  {
+    "game": "circuit-cross",
+    "cpu": 4,
+    "mode": "coords",
+    "taps": 13,
+    "frames": 540,
+    "p95": 7.2,
+    "max": 41.6,
+    "over33": 2
+  },
+  {
+    "game": "circuit-cross",
+    "cpu": 4,
+    "mode": "coords-warm",
+    "taps": 14,
+    "frames": 556,
+    "p95": 7.1,
+    "max": 27.7,
+    "over33": 0
+  },
+  {
+    "game": "circuit-cross",
+    "cpu": 4,
+    "mode": "coords",
+    "taps": 14,
+    "frames": 551,
+    "p95": 7.1,
+    "max": 34.6,
+    "over33": 1
+  },
+  {
+    "game": "circuit-cross",
+    "cpu": 4,
+    "mode": "coords-warm",
+    "taps": 14,
+    "frames": 557,
+    "p95": 7.1,
+    "max": 20.8,
+    "over33": 0
+  },
+  {
+    "game": "neon-ascent",
+    "cpu": 4,
+    "mode": "coords",
+    "taps": 14,
+    "frames": 551,
+    "p95": 7.1,
+    "max": 34.8,
+    "over33": 1
+  },
+  {
+    "game": "neon-ascent",
+    "cpu": 4,
+    "mode": "coords-warm",
+    "taps": 14,
+    "frames": 555,
+    "p95": 7.1,
+    "max": 20.9,
+    "over33": 0
+  },
+  {
+    "game": "neon-ascent",
+    "cpu": 4,
+    "mode": "coords",
+    "taps": 14,
+    "frames": 554,
+    "p95": 7.1,
+    "max": 27.7,
+    "over33": 0
+  },
+  {
+    "game": "neon-ascent",
+    "cpu": 4,
+    "mode": "coords-warm",
+    "taps": 14,
+    "frames": 554,
+    "p95": 7.1,
+    "max": 20.8,
+    "over33": 0
+  },
+  {
+    "game": "neon-ascent",
+    "cpu": 4,
+    "mode": "coords",
+    "taps": 14,
+    "frames": 552,
+    "p95": 7.1,
+    "max": 34.8,
+    "over33": 1
+  },
+  {
+    "game": "neon-ascent",
+    "cpu": 4,
+    "mode": "coords-warm",
+    "taps": 14,
+    "frames": 560,
+    "p95": 7.1,
+    "max": 21,
+    "over33": 0
+  }
+]

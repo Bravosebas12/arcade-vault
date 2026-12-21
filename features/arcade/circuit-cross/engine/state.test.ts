@@ -15,6 +15,7 @@ import {
 } from "@/features/arcade/circuit-cross/engine/constants";
 import { LANE_SPECS, type Lane, type Piece } from "@/features/arcade/circuit-cross/engine/lanes";
 import {
+  advanceCross,
   batteryFor,
   createCrossState,
   crossStats,
@@ -290,5 +291,78 @@ describe("inputs", () => {
     expect(swipeToDir(-40, 30, 20)).toBe("left");
     expect(swipeToDir(10, 50, 20)).toBe("down");
     expect(swipeToDir(0, -25, 20)).toBe("up");
+  });
+});
+
+describe("advanceCross (SPEC 16)", () => {
+  const DTS = [1 / 60, 1 / 144, 0.05, 1 / 30, 0, 0.0071];
+  const DIRS: Dir[][] = [[], [], ["up"], [], ["left"], [], ["up", "up"], ["right"], [], ["down"], ["up", "left"], []];
+
+  /**
+   * Plays the same seed and presses with stepCross (pure) and with advanceCross on a deep copy,
+   * comparing both states (events included) after every step.
+   */
+  function compare(start: CrossState, seed: number, steps: number, dirsAt: (i: number) => Dir[] = (i) => DIRS[i % DIRS.length]) {
+    const r1 = createRng(seed);
+    const r2 = createRng(seed);
+    let pure = start;
+    const inPlace = structuredClone(start);
+    const phases = new Set<string>();
+    const events = new Set<CrossEvent>();
+    for (let i = 0; i < steps; i++) {
+      const input = { dirs: dirsAt(i) };
+      const dt = DTS[i % DTS.length];
+      pure = stepCross(pure, input, dt, r1);
+      const same = advanceCross(inPlace, input, dt, r2);
+      expect(same).toBe(inPlace);
+      expect(inPlace).toEqual(pure);
+      phases.add(pure.phase);
+      for (const e of pure.events) events.add(e);
+    }
+    return { state: pure, phases, events };
+  }
+
+  it("matches stepCross for 600 steps of a whole game: hops, deaths and game over", () => {
+    const { phases, events } = compare(createCrossState(createRng(42)), 42, 600, (i) => (i % 5 === 0 ? ["up"] : DIRS[i % DIRS.length]));
+    expect(events).toContain("hop");
+    expect(events).toContain("die");
+    expect(phases).toContain("dying");
+  });
+
+  it("matches stepCross through deliveries, the round and level 2", () => {
+    const underDock3 = { row: 1, x: DOCK_COLS[3] * CELL };
+    const start = playing({ docks: [true, true, true, false], battery: 20.5, bestRow: 1 }, underDock3, lanes({ 1: [piece(0, 12, "barge")] }));
+    const { state, phases, events } = compare(start, 9, 600, (i) => (i === 0 ? ["up"] : i > 300 && i % 7 === 0 ? ["up"] : []));
+    expect(events).toContain("deliver");
+    expect(events).toContain("round");
+    expect(phases).toContain("round");
+    expect(state.level).toBe(2);
+  });
+
+  it("matches stepCross with the packet and a doubled delivery", () => {
+    const start = playing({ battery: 10.2, bestRow: 1 }, { row: 1, x: DOCK_COLS[2] * CELL, carrying: true }, lanes({ 1: [piece(0, 12, "barge")] }));
+    const { events } = compare(start, 3, 200, (i) => (i === 0 ? ["up"] : []));
+    expect(events).toContain("deliver");
+  });
+
+  it("keeps the same objects step after step: no copies of the state, lanes or docks", () => {
+    const s = createCrossState(createRng(5));
+    const { lanes: laneArray, docks, events } = s;
+    const firstPiece = s.lanes[0].pieces[0];
+    for (let i = 0; i < 300; i++) advanceCross(s, { dirs: i % 30 === 0 ? ["up"] : [] }, 1 / 60, rng);
+    expect(s.lanes).toBe(laneArray);
+    expect(s.docks).toBe(docks);
+    expect(s.events).toBe(events);
+    expect(s.lanes[0].pieces[0]).toBe(firstPiece);
+  });
+
+  it("same seed and presses give the same score with either function", () => {
+    const play = (step: typeof stepCross) => {
+      const r = createRng(77);
+      let s = createCrossState(r);
+      for (let i = 0; i < 900; i++) s = step(s, { dirs: i % 12 === 0 ? ["up"] : i % 17 === 0 ? ["left"] : [] }, 1 / 60, r);
+      return crossStats(s);
+    };
+    expect(play(advanceCross)).toEqual(play(stepCross));
   });
 });

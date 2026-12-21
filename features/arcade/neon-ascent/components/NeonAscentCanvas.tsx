@@ -75,7 +75,7 @@ type NeonAscentCanvasProps = ArcadeCanvasProps & {
  * WebAudio beeps; obeys the container through ArcadeCanvasProps. P and Escape belong to the
  * container's pause.
  */
-export function NeonAscentCanvas({ paused, runId, onStats, onGameOver, padPresses, skin: skinProp }: NeonAscentCanvasProps) {
+export function NeonAscentCanvas({ paused, runId, onStats, onGameOver, padPresses, padBus, skin: skinProp }: NeonAscentCanvasProps) {
   const contextSkin = use(AscentSkinContext);
   const skin = skinProp ?? contextSkin;
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -90,8 +90,9 @@ export function NeonAscentCanvas({ paused, runId, onStats, onGameOver, padPresse
   const pausedRef = useRef(paused);
   /** Taps since the last frame (pointer, keys and pad), consumed by the next step. */
   const tapsRef = useRef(0);
-  /** Latest pad counters received, and the ones already consumed (see PadPresses). */
+  /** Pad counters from props (legacy `padPresses`) and the bus (SPEC 16), and the ones already consumed (see PadPresses). */
   const padRef = useRef<PadPresses>(EMPTY_PAD_PRESSES);
+  const padBusRef = useRef(padBus);
   const padSeenRef = useRef<PadPresses>(EMPTY_PAD_PRESSES);
   const trailRef = useRef<TrailPoint[]>([]);
 
@@ -160,6 +161,11 @@ export function NeonAscentCanvas({ paused, runId, onStats, onGameOver, padPresse
   useEffect(() => {
     padRef.current = padPresses ?? EMPTY_PAD_PRESSES;
   }, [padPresses]);
+  useEffect(() => {
+    padBusRef.current = padBus;
+  }, [padBus]);
+  /** Latest pad counters: the bus when the player passes one, else the props. Never allocates. */
+  const readPad = () => padBusRef.current?.read() ?? padRef.current;
 
   // Follows the displayed width; repaints so a paused or finished game also updates its texts.
   const onResize = useEffectEvent((displayedWidth: number) => {
@@ -209,7 +215,7 @@ export function NeonAscentCanvas({ paused, runId, onStats, onGameOver, padPresse
   useEffect(() => {
     pausedRef.current = paused;
     tapsRef.current = 0;
-    padSeenRef.current = padRef.current;
+    padSeenRef.current = readPad();
     repaint();
   }, [paused]);
 
@@ -220,7 +226,7 @@ export function NeonAscentCanvas({ paused, runId, onStats, onGameOver, padPresse
     const stats = ascentStats(state);
     runRef.current = { state, rng, stats, over: false };
     tapsRef.current = 0;
-    padSeenRef.current = padRef.current;
+    padSeenRef.current = readPad();
     trailRef.current = [];
     paint(state);
     onStats(stats);
@@ -235,7 +241,7 @@ export function NeonAscentCanvas({ paused, runId, onStats, onGameOver, padPresse
     if (!run || run.over) return;
 
     // Pad presses since the last frame become taps with the same rule as the keyboard.
-    const current = padRef.current;
+    const current = readPad();
     if (current !== padSeenRef.current) {
       const delta = padPressDelta(current, padSeenRef.current);
       padSeenRef.current = current;

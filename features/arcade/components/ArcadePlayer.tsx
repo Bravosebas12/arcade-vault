@@ -3,10 +3,10 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useReducer, useState, useSyncExternalStore, type ReactNode } from "react";
 import { arcadeArenaFit, COMPACT_ARENA_CLASS, DEFAULT_ARENA_SIZE, type ArenaSize } from "@/features/arcade/lib/arena-fit";
-import { addPadPress, EMPTY_PAD_PRESSES } from "@/features/arcade/lib/pad-presses";
+import { createPadBus } from "@/features/arcade/lib/pad-bus";
 import { arcadePlayReducer, initialArcadePlayState, isStopped } from "@/features/arcade/lib/play-state";
 import { useBlockGameKeys } from "@/features/arcade/lib/use-keys";
-import type { ArcadeCanvas, GameStats, PadButton, PadPresses } from "@/features/arcade/model/arcade-game";
+import type { ArcadeCanvas, GameStats, PadButton } from "@/features/arcade/model/arcade-game";
 import type { Game } from "@/features/games/model/game";
 import { submitScore } from "@/features/leaderboard/actions/submit-score";
 import { toPlayerName } from "@/features/leaderboard/lib/score-input";
@@ -56,7 +56,7 @@ type ArcadePlayerProps = {
   compact?: boolean;
   /**
    * Shows the virtual gamepad under the CRT. START toggles the pause, SELECT calls `skin.onCycle`,
-   * and the d-pad, A and B reach the canvas as `padPresses` (ignored while paused or stopped).
+   * and the d-pad, A and B reach the canvas through `padBus` (ignored while paused or stopped).
    */
   pad?: ArcadePadConfig;
   /** Shows the COLORES button in the HUD and enables SELECT. */
@@ -119,8 +119,9 @@ export function ArcadePlayer({ game, Canvas, arena = DEFAULT_ARENA_SIZE, compact
   const [editedName, setEditedName] = useState<string | null>(null);
   const rememberedName = useSyncExternalStore(subscribeNoop, readPlayerName, getServerName);
   const name = editedName ?? rememberedName ?? (user ? user.name : "INVITADO");
-  // Monotonic counters (see PadPresses); never reset, the canvas syncs its copy on each runId.
-  const [padPresses, setPadPresses] = useState<PadPresses>(EMPTY_PAD_PRESSES);
+  // Gamepad presses outside React state (SPEC 16): a press never re-renders the player, the HUD or
+  // the CRT. Monotonic counters (see PadPresses); never reset, the canvas syncs its copy on each runId.
+  const [padBus] = useState(createPadBus);
   const landscapeTouch = useSyncExternalStore(subscribeLandscapeTouch, getLandscapeTouch, getServerLandscapeTouch);
 
   const stopped = isStopped(state);
@@ -171,7 +172,7 @@ export function ArcadePlayer({ game, Canvas, arena = DEFAULT_ARENA_SIZE, compact
   const onPad = (button: PadButton) => {
     if (button === "start") dispatch({ type: "togglePause" });
     else if (button === "select") skin?.onCycle();
-    else if (!state.paused && !stopped) setPadPresses((prev) => addPadPress(prev, button));
+    else if (!state.paused && !stopped) padBus.press(button);
   };
 
   // Local copy first and "saved" right away: the remote save never blocks the player,
@@ -210,7 +211,7 @@ export function ArcadePlayer({ game, Canvas, arena = DEFAULT_ARENA_SIZE, compact
           runId={state.runId}
           onStats={(stats: GameStats) => dispatch({ type: "stats", stats })}
           onGameOver={(stats: GameStats) => dispatch({ type: "gameOver", stats })}
-          {...(pad ? { padPresses } : {})}
+          {...(pad ? { padBus } : {})}
         />
       </CrtScreen>
 
