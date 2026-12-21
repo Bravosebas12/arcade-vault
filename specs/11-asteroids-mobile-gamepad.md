@@ -1,6 +1,6 @@
 # SPEC 11 — METEOR STORM jugable en móvil con el mando virtual
 
-> **Estado:** Borrador
+> **Estado:** Aprobado
 > **Depende de:** SPEC 05, SPEC 10
 > **Fecha:** 2026-12-21
 > **Objetivo:** Que METEOR STORM (`asteroids`) se juegue entero en móvil y en PC con el mando virtual de SPEC 10, en una pantalla de juego inmersiva y sin cambiar el teclado.

@@ -79,3 +79,18 @@ describe("compact mode (SPEC 10, narrow portrait screens)", () => {
     expect(fit.screen).toEqual({ aspectRatio: "420 / 640" });
   });
 });
+
+describe("compact mode for landscape 4:3 games in portrait (SPEC 11, METEOR STORM)", () => {
+  const ASTEROIDS = { width: 800, height: 600 };
+
+  it("is limited by the width on common phones", () => {
+    expect(fitArenaScreen(ASTEROIDS, { width: 362, height: 844 }, { compact: true })).toEqual({ width: 362, height: 271.5 });
+    expect(fitArenaScreen(ASTEROIDS, { width: 362, height: 664 }, { compact: true })).toEqual({ width: 362, height: 271.5 });
+    expect(fitArenaScreen(ASTEROIDS, { width: 332, height: 640 }, { compact: true })).toEqual({ width: 332, height: 249 });
+  });
+
+  it("keeps the 240 px minimum height on very short screens (so the width still limits)", () => {
+    // 568 − 354 = 214 < 240, so the height fit is 240 × 4/3 = 320 and the 292 px of room win.
+    expect(fitArenaScreen(ASTEROIDS, { width: 292, height: 568 }, { compact: true })).toEqual({ width: 292, height: 219 });
+  });
+});

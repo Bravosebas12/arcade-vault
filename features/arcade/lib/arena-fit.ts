@@ -20,7 +20,8 @@ const CHROME_HEIGHT_PX = 300;
 
 /**
  * Vertical space around the CRT screen in compact mode (SPEC 10), on narrow portrait screens of an
- * immersive game (no nav bar): player margin (8) + HUD with only its buttons, in two rows at most
+ * immersive game (no nav bar), vertical (NEON ASCENT) or landscape 4:3 played in portrait (METEOR
+ * STORM, SPEC 11): player margin (8) + HUD with only its buttons, in two rows at most
  * (≈112) + HUD margin (8) + CRT padding (2 × 6, no bottom bar) + gap to the gamepad (16) + compact
  * gamepad (≈190) + bottom margin (8). Mirrored by `.av-arena-compact` in globals.css.
  */

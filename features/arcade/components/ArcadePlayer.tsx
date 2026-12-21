@@ -49,14 +49,16 @@ type ArcadePlayerProps = {
   /** Logical canvas size: the CRT takes its proportion and never grows past it (default 800×600, 4:3). */
   arena?: ArenaSize;
   /**
-   * Compact layout for portrait games on narrow portrait screens (≤ 620px): HUD with buttons only,
-   * 6px CRT frame without its footer, compact gamepad, and the "GIRA EL MÓVIL" notice (which pauses)
-   * on touch phones in landscape. Default false.
+   * Compact layout on narrow portrait screens (≤ 620px), for any game played in portrait on phones
+   * (vertical games and, since SPEC 11, landscape 4:3 games with the gamepad below): HUD with buttons
+   * only, 6px CRT frame without its footer, compact gamepad, and the "GIRA EL MÓVIL" notice (which
+   * pauses) on touch phones in landscape. Default false.
    */
   compact?: boolean;
   /**
    * Shows the virtual gamepad under the CRT. START toggles the pause, SELECT calls `skin.onCycle`,
-   * and the d-pad, A and B reach the canvas through `padBus` (ignored while paused or stopped).
+   * and the d-pad, A and B reach the canvas through `padBus`: presses (ignored while paused or
+   * stopped) and, since SPEC 11, the buttons held right now.
    */
   pad?: ArcadePadConfig;
   /** Shows the COLORES button in the HUD and enables SELECT. */
@@ -157,9 +159,27 @@ export function ArcadePlayer({ game, Canvas, arena = DEFAULT_ARENA_SIZE, compact
   // During that delay the canvas no longer reads the keyboard, so keep arrows/space from scrolling.
   useBlockGameKeys(state.gameOverPending);
 
+  // No button stays "stuck" if the system steals the finger without pointercancel (incoming call,
+  // app switch): losing the window focus or hiding the tab releases every held button (SPEC 11).
+  const hasPad = pad !== undefined;
+  useEffect(() => {
+    if (!hasPad) return;
+    const releaseAll = () => padBus.releaseAll();
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") releaseAll();
+    };
+    window.addEventListener("blur", releaseAll);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      window.removeEventListener("blur", releaseAll);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [hasPad, padBus]);
+
   const restart = () => {
     dispatch({ type: "restart" });
     setEditedName(null);
+    padBus.releaseAll();
   };
 
   // Cache Components keeps the route state alive after navigating away, so reset before leaving.
@@ -168,11 +188,21 @@ export function ArcadePlayer({ game, Canvas, arena = DEFAULT_ARENA_SIZE, compact
     router.push(href);
   };
 
-  // START and SELECT are the HUD's PAUSA and COLORES; game buttons only count while the game runs.
+  // START and SELECT are the HUD's PAUSA and COLORES. Game buttons are always marked as held (the
+  // canvas ignores them while paused, and a button still held on resume acts from then on, like a
+  // key), but their presses only count while the game runs. Neither re-renders the player.
   const onPad = (button: PadButton) => {
     if (button === "start") dispatch({ type: "togglePause" });
     else if (button === "select") skin?.onCycle();
-    else if (!state.paused && !stopped) padBus.press(button);
+    else {
+      padBus.hold(button, true);
+      if (!state.paused && !stopped) padBus.press(button);
+    }
+  };
+
+  // Idempotent: pointerup is followed by lostpointercapture.
+  const onPadRelease = (button: PadButton) => {
+    if (button !== "start" && button !== "select") padBus.hold(button, false);
   };
 
   // Local copy first and "saved" right away: the remote save never blocks the player,
@@ -218,6 +248,7 @@ export function ArcadePlayer({ game, Canvas, arena = DEFAULT_ARENA_SIZE, compact
       {pad && (
         <Gamepad
           onPress={onPad}
+          onRelease={onPadRelease}
           disabled={padDisabled}
           theme={skin?.theme ?? pad.theme ?? "classic"}
           brand={pad.brand ?? game.title}

@@ -24,6 +24,14 @@ export const PAD_BUTTONS: readonly PadButton[] = ["up", "down", "left", "right",
  */
 export type PadPresses = Readonly<Record<PadButton, number>>;
 
+/**
+ * Gamepad buttons held right now (SPEC 11): true from pointerdown until pointerup, pointercancel
+ * or lostpointercapture. Only the game buttons (d-pad, A, B); START and SELECT are always false.
+ * For games with held actions (rotate, thrust, move); the canvas reads it from `padBus.held()` in
+ * its loop. Games that only need taps keep using the press counters.
+ */
+export type PadHeld = Readonly<Record<PadButton, boolean>>;
+
 /** Props the container (ArcadePlayer) passes to each game's canvas. */
 export type ArcadeCanvasProps = {
   /** The container decides; the canvas freezes its loop and input. */
@@ -42,7 +50,8 @@ export type ArcadeCanvasProps = {
   /**
    * Optional (SPEC 16): virtual gamepad presses outside React state, only passed when the player
    * shows a gamepad (`pad` prop of ArcadePlayer). Stable for the player's lifetime; the canvas
-   * calls `read()` in its loop and compares by identity. Canvases that don't support it ignore it.
+   * calls `read()` (presses) and `held()` (held buttons, SPEC 11) in its loop and compares by
+   * identity. Canvases that don't support it ignore it.
    */
   padBus?: PadBus;
 };

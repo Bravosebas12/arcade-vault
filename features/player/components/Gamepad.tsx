@@ -44,6 +44,13 @@ export type GamepadProps = {
    * WebAudio context, which iOS Safari only allows inside a gesture handler.
    */
   onGesture?: () => void;
+  /**
+   * Optional (SPEC 11): called when a held button is released (pointerup, pointercancel,
+   * lostpointercapture). It may be called more than once per press (pointerup is followed by
+   * lostpointercapture), so the consumer must be idempotent. Never for disabled buttons, and not
+   * for keyboard activation (Enter/Space on a focused button), which is a press without a hold.
+   */
+  onRelease?: (button: PadButton) => void;
 };
 
 const ARROW_PATHS: Record<"up" | "down" | "left" | "right", string> = {
@@ -57,17 +64,21 @@ const ARROW_PATHS: Record<"up" | "down" | "left" | "right", string> = {
  * Virtual gamepad under the CRT (SPEC 10), with the prototype GAMEPAD classes ported in
  * globals.css. UI only: it reports presses and each game decides what they do.
  */
-export function Gamepad({ onPress, disabled = [], theme = "classic", brand, legend, labels, compact = false, onGesture }: GamepadProps) {
+export function Gamepad({ onPress, disabled = [], theme = "classic", brand, legend, labels, compact = false, onGesture, onRelease }: GamepadProps) {
   // Buttons currently held (multi-touch: one entry per finger's button).
   const [held, setHeld] = useState<ReadonlySet<PadButton>>(() => new Set());
 
-  const release = (button: PadButton) =>
+  // onRelease is called from the handlers, never inside the setHeld updater (which React may run
+  // twice in strict mode). Disabled buttons are never held, so they never report a release.
+  const release = (button: PadButton) => {
+    if (!disabled.includes(button)) onRelease?.(button);
     setHeld((prev) => {
       if (!prev.has(button)) return prev;
       const next = new Set(prev);
       next.delete(button);
       return next;
     });
+  };
 
   const buttonProps = (button: PadButton) => {
     const isDisabled = disabled.includes(button);
