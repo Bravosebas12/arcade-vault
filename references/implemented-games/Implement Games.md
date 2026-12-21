@@ -13,6 +13,7 @@ Listado de los juegos reales (jugables) que hay hasta hoy, con los datos para co
 | 3 | `brick-breaker` | BRICK BREAKER | ARCADE | `cover-bricks` | cyan | 2 080 | `/juegos/brick-breaker/jugar` | `specs/08-brick-breaker-game.md` | `references/started-games/04-arkanoid/` |
 | 4 | `snake` | NEON SNAKE | ARCADE | `cover-snake` | green | 1 000 000 | `/juegos/snake/jugar` | `specs/09-snake-game.md` | `references/started-games/05-snake/` |
 | 5 | `neon-ascent` | NEON ASCENT | PLATFORM | `cover-ascent` | magenta | 1 000 000 | `/juegos/neon-ascent/jugar` | `specs/10-neon-ascent-game.md` | diseñado desde cero (game jam, variante C) |
+| 6 | `circuit-cross` | CIRCUIT CROSS | ARCADE | `cover-cross` | cyan | 1 000 000 | `/juegos/circuit-cross/jugar` | `specs/15-circuit-cross-game.md` | diseñado desde cero (género de cruce de carriles, a partir de la propuesta de la game jam) |
 
 Detalle de cada juego: `/juegos/<id>`. Código: `features/arcade/<id>/`.
 
@@ -58,6 +59,14 @@ Detalle de cada juego: `/juegos/<id>`. Código: `features/arcade/<id>/`.
 - **Skins:** `classic` (por defecto), `neon` y `retro`, con `?skin=` en la ruta de juego o el botón COLORES; diseño en `references/templates/games with themes/neon-ascent/`.
 - **Migración de alta:** `20261221120000_add_platform_category_and_neon_ascent_game.sql` (SPEC 10; también abre la categoría `PLATFORM` en el `check` de `games.category`).
 
+### 6. CIRCUIT CROSS — `circuit-cross`
+
+- **Descripción corta:** Cruza la autopista y el flujo de datos sin perder la carga.
+- **Tamaño lógico del canvas:** 420×560 (vertical).
+- **`max_score`:** 1 000 000 (las rondas no tienen fin; una ronda perfecta da menos de 3 570 puntos, así que el tope exige unas 280 rondas perfectas seguidas).
+- **Skins:** `classic` (por defecto), `neon` y `retro`, con `?skin=` en la ruta de juego o el botón COLORES.
+- **Migración de alta:** `20261221165331_add_circuit_cross_game.sql` (SPEC 15).
+
 ## Consultar la base de datos por juego
 
 Tablas: `public.games` (un registro por juego, solo lectura para la app) y `public.scores` (puntajes; se insertan únicamente con la RPC `public.submit_score`). Las consultas se pueden ejecutar en el SQL Editor del dashboard de Supabase.
@@ -72,7 +81,7 @@ order by sort_order;
 
 ### Top 10 de un juego
 
-Cambia `'snake'` por el `id` del juego (`asteroids`, `falling-blocks`, `brick-breaker`, `snake`, `neon-ascent`).
+Cambia `'snake'` por el `id` del juego (`asteroids`, `falling-blocks`, `brick-breaker`, `snake`, `neon-ascent`, `circuit-cross`).
 
 ```sql
 select player_name, score, created_at

@@ -1,0 +1,1595 @@
+{
+  "detail390": {
+    "scrollW": 396,
+    "inner": 396,
+    "play": {
+      "text": "▶ JUGAR AHORA",
+      "w": 290.46875,
+      "h": 63
+    }
+  },
+  "layout390": {
+    "inner": [
+      390,
+      844
+    ],
+    "scrollW": 390,
+    "scrollH": 909,
+    "nav": false,
+    "coarse": true,
+    "orientation": "portrait-primary",
+    "screen": [
+      390,
+      844
+    ],
+    "hud": {
+      "x": 8,
+      "y": 8,
+      "w": 374,
+      "h": 114,
+      "bottom": 122,
+      "right": 382
+    },
+    "hudStatsVisible": false,
+    "crt": {
+      "x": 8,
+      "y": 130,
+      "w": 374,
+      "h": 494.7,
+      "bottom": 624.7,
+      "right": 382
+    },
+    "canvas": {
+      "x": 14,
+      "y": 136,
+      "w": 362,
+      "h": 482.7,
+      "bottom": 618.7,
+      "right": 376
+    },
+    "canvasTouchAction": "none",
+    "gamepad": {
+      "x": 8,
+      "y": 640.7,
+      "w": 374,
+      "h": 178,
+      "bottom": 818.7,
+      "right": 382
+    },
+    "gamepadClass": "gp",
+    "btns": [
+      {
+        "text": "PAUSA",
+        "fontSize": "10px",
+        "x": 17,
+        "y": 17,
+        "w": 113.3,
+        "h": 44,
+        "bottom": 61,
+        "right": 130.3
+      },
+      {
+        "text": "COLORES",
+        "fontSize": "10px",
+        "x": 138.3,
+        "y": 17,
+        "w": 113.3,
+        "h": 44,
+        "bottom": 61,
+        "right": 251.7
+      },
+      {
+        "text": "ARCADE VAULT",
+        "fontSize": "10px",
+        "x": 259.7,
+        "y": 17,
+        "w": 113.3,
+        "h": 44,
+        "bottom": 61,
+        "right": 373
+      },
+      {
+        "text": "FIN",
+        "fontSize": "10px",
+        "x": 17,
+        "y": 69,
+        "w": 174,
+        "h": 44,
+        "bottom": 113,
+        "right": 191
+      },
+      {
+        "text": "SALIR",
+        "fontSize": "10px",
+        "x": 199,
+        "y": 69,
+        "w": 174,
+        "h": 44,
+        "bottom": 113,
+        "right": 373
+      }
+    ],
+    "pad": [
+      {
+        "label": "Arriba",
+        "x": 72,
+        "y": 657.7,
+        "w": 46,
+        "h": 46,
+        "bottom": 703.7,
+        "right": 118
+      },
+      {
+        "label": "Izquierda",
+        "x": 23,
+        "y": 706.7,
+        "w": 46,
+        "h": 46,
+        "bottom": 752.7,
+        "right": 69
+      },
+      {
+        "label": "Derecha",
+        "x": 121,
+        "y": 706.7,
+        "w": 46,
+        "h": 46,
+        "bottom": 752.7,
+        "right": 167
+      },
+      {
+        "label": "Abajo",
+        "x": 72,
+        "y": 755.7,
+        "w": 46,
+        "h": 46,
+        "bottom": 801.7,
+        "right": 118
+      },
+      {
+        "label": "Avanzar",
+        "x": 223,
+        "y": 697.7,
+        "w": 64,
+        "h": 64,
+        "bottom": 761.7,
+        "right": 287
+      },
+      {
+        "label": "Avanzar",
+        "x": 303,
+        "y": 697.7,
+        "w": 64,
+        "h": 64,
+        "bottom": 761.7,
+        "right": 367
+      }
+    ],
+    "rotate": false,
+    "paused": false
+  },
+  "moves390": [
+    {
+      "name": "pad Izquierda",
+      "before": {
+        "col": 5,
+        "row": 13,
+        "n": 422
+      },
+      "after": {
+        "col": 4,
+        "row": 13,
+        "n": 422
+      }
+    },
+    {
+      "name": "swipe right 80px",
+      "before": {
+        "col": 4,
+        "row": 13,
+        "n": 422
+      },
+      "after": {
+        "col": 5,
+        "row": 13,
+        "n": 422
+      }
+    },
+    {
+      "name": "swipe left 80px",
+      "before": {
+        "col": 5,
+        "row": 13,
+        "n": 422
+      },
+      "after": {
+        "col": 4,
+        "row": 13,
+        "n": 422
+      }
+    },
+    {
+      "name": "pad Derecha",
+      "before": {
+        "col": 4,
+        "row": 13,
+        "n": 422
+      },
+      "after": {
+        "col": 5,
+        "row": 13,
+        "n": 422
+      }
+    },
+    {
+      "name": "pad Avanzar (A)",
+      "before": {
+        "col": 5,
+        "row": 13,
+        "n": 422
+      },
+      "after": {
+        "col": 5,
+        "row": 12,
+        "n": 422
+      }
+    },
+    {
+      "name": "pad Abajo",
+      "before": {
+        "col": 5,
+        "row": 12,
+        "n": 422
+      },
+      "after": {
+        "col": 5,
+        "row": 13,
+        "n": 422
+      }
+    },
+    {
+      "name": "short tap on canvas",
+      "before": {
+        "col": 5,
+        "row": 13,
+        "n": 422
+      },
+      "after": {
+        "col": 5,
+        "row": 12,
+        "n": 422
+      }
+    },
+    {
+      "name": "swipe down 60px",
+      "before": {
+        "col": 5,
+        "row": 12,
+        "n": 422
+      },
+      "after": {
+        "col": 5,
+        "row": 13,
+        "n": 422
+      }
+    },
+    {
+      "name": "pad Arriba",
+      "before": {
+        "col": 5,
+        "row": 13,
+        "n": 422
+      },
+      "after": null
+    },
+    {
+      "name": "swipe up 60px",
+      "before": null,
+      "after": null
+    }
+  ],
+  "afterTouchScroll": [
+    0,
+    0,
+    1
+  ],
+  "pausedIgnoresInput": {
+    "before": null,
+    "after": {
+      "col": 6,
+      "row": 13,
+      "n": 422
+    },
+    "hudText": "PAUSA"
+  },
+  "colores-neon": {
+    "url": "http://localhost:3115/juegos/circuit-cross/jugar?skin=neon",
+    "pad": "gp gp-vapor"
+  },
+  "colores-retro": {
+    "url": "http://localhost:3115/juegos/circuit-cross/jugar?skin=retro",
+    "pad": "gp gp-phosphor"
+  },
+  "modal390": {
+    "modal": {
+      "x": 20,
+      "y": 209.75,
+      "w": 350,
+      "h": 424.5,
+      "right": 370,
+      "bottom": 634.25
+    },
+    "btns": [
+      {
+        "text": "GUARDAR PUNTUACIÓN",
+        "x": 39,
+        "y": 449.25,
+        "w": 312,
+        "h": 44,
+        "right": 351,
+        "bottom": 493.25
+      },
+      {
+        "text": "JUGAR DE NUEVO",
+        "x": 39,
+        "y": 511.25,
+        "w": 312,
+        "h": 44,
+        "right": 351,
+        "bottom": 555.25
+      },
+      {
+        "text": "VOLVER AL VAULT",
+        "x": 39,
+        "y": 565.25,
+        "w": 312,
+        "h": 44,
+        "right": 351,
+        "bottom": 609.25
+      }
+    ],
+    "input": {
+      "x": 39,
+      "y": 418.25,
+      "w": 312,
+      "h": 23,
+      "right": 351,
+      "bottom": 441.25
+    },
+    "inputFont": "16px",
+    "scrollW": 390,
+    "rotate": false
+  },
+  "modalFocusScale": 1,
+  "modalKeyboard": {
+    "rotate": false,
+    "btns": [
+      {
+        "text": "GUARDAR PUNTUACIÓN",
+        "top": 277.25,
+        "bottom": 321.25
+      },
+      {
+        "text": "JUGAR DE NUEVO",
+        "top": 339.25,
+        "bottom": 383.25
+      },
+      {
+        "text": "VOLVER AL VAULT",
+        "top": 393.25,
+        "bottom": 437.25
+      }
+    ],
+    "inner": 500,
+    "orientation": "portrait-primary"
+  },
+  "landscape": {
+    "inner": [
+      844,
+      390
+    ],
+    "scrollW": 844,
+    "scrollH": 1062,
+    "nav": false,
+    "coarse": true,
+    "orientation": "landscape-primary",
+    "screen": [
+      844,
+      390
+    ],
+    "hud": {
+      "x": 24,
+      "y": 32,
+      "w": 796,
+      "h": 145,
+      "bottom": 177,
+      "right": 820
+    },
+    "hudStatsVisible": true,
+    "crt": {
+      "x": 308,
+      "y": 195,
+      "w": 228,
+      "h": 352.4,
+      "bottom": 547.4,
+      "right": 536
+    },
+    "canvas": {
+      "x": 332,
+      "y": 219,
+      "w": 180,
+      "h": 240,
+      "bottom": 459,
+      "right": 512
+    },
+    "canvasTouchAction": "none",
+    "gamepad": {
+      "x": 24,
+      "y": 563.4,
+      "w": 796,
+      "h": 344.8,
+      "bottom": 908.2,
+      "right": 820
+    },
+    "gamepadClass": "gp",
+    "btns": [
+      {
+        "text": "REANUDAR",
+        "fontSize": "10px",
+        "x": 43,
+        "y": 106,
+        "w": 134.8,
+        "h": 56,
+        "bottom": 162,
+        "right": 177.8
+      },
+      {
+        "text": "COLORES: CLASSIC",
+        "fontSize": "10px",
+        "x": 187.8,
+        "y": 106,
+        "w": 166.3,
+        "h": 56,
+        "bottom": 162,
+        "right": 354.1
+      },
+      {
+        "text": "REGRESAR AL ARCADE VAULT",
+        "fontSize": "10px",
+        "x": 364.1,
+        "y": 106,
+        "w": 240.1,
+        "h": 56,
+        "bottom": 162,
+        "right": 604.2
+      },
+      {
+        "text": "FIN",
+        "fontSize": "10px",
+        "x": 614.2,
+        "y": 106,
+        "w": 76.8,
+        "h": 56,
+        "bottom": 162,
+        "right": 691
+      },
+      {
+        "text": "SALIR",
+        "fontSize": "10px",
+        "x": 701,
+        "y": 106,
+        "w": 100,
+        "h": 56,
+        "bottom": 162,
+        "right": 801
+      }
+    ],
+    "pad": [
+      {
+        "label": "Arriba",
+        "x": 130,
+        "y": 648.6,
+        "w": 50,
+        "h": 50,
+        "bottom": 698.6,
+        "right": 180
+      },
+      {
+        "label": "Izquierda",
+        "x": 77,
+        "y": 701.6,
+        "w": 50,
+        "h": 50,
+        "bottom": 751.6,
+        "right": 127
+      },
+      {
+        "label": "Derecha",
+        "x": 183,
+        "y": 701.6,
+        "w": 50,
+        "h": 50,
+        "bottom": 751.6,
+        "right": 233
+      },
+      {
+        "label": "Abajo",
+        "x": 130,
+        "y": 754.6,
+        "w": 50,
+        "h": 50,
+        "bottom": 804.6,
+        "right": 180
+      },
+      {
+        "label": "Cambiar colores",
+        "x": 363.6,
+        "y": 679.1,
+        "w": 116.8,
+        "h": 31.5,
+        "bottom": 710.6,
+        "right": 480.4
+      },
+      {
+        "label": "Pausa",
+        "x": 369,
+        "y": 720.6,
+        "w": 106,
+        "h": 31.5,
+        "bottom": 752.1,
+        "right": 475
+      },
+      {
+        "label": "Avanzar",
+        "x": 597,
+        "y": 689.6,
+        "w": 74,
+        "h": 74,
+        "bottom": 763.6,
+        "right": 671
+      },
+      {
+        "label": "Avanzar",
+        "x": 693,
+        "y": 689.6,
+        "w": 74,
+        "h": 74,
+        "bottom": 763.6,
+        "right": 767
+      }
+    ],
+    "rotate": true,
+    "paused": true
+  },
+  "backPortrait": {
+    "inner": [
+      390,
+      844
+    ],
+    "scrollW": 390,
+    "scrollH": 909,
+    "nav": false,
+    "coarse": true,
+    "orientation": "portrait-primary",
+    "screen": [
+      390,
+      844
+    ],
+    "hud": {
+      "x": 8,
+      "y": 8,
+      "w": 374,
+      "h": 114,
+      "bottom": 122,
+      "right": 382
+    },
+    "hudStatsVisible": false,
+    "crt": {
+      "x": 8,
+      "y": 130,
+      "w": 374,
+      "h": 494.7,
+      "bottom": 624.7,
+      "right": 382
+    },
+    "canvas": {
+      "x": 14,
+      "y": 136,
+      "w": 362,
+      "h": 482.7,
+      "bottom": 618.7,
+      "right": 376
+    },
+    "canvasTouchAction": "none",
+    "gamepad": {
+      "x": 8,
+      "y": 640.7,
+      "w": 374,
+      "h": 178,
+      "bottom": 818.7,
+      "right": 382
+    },
+    "gamepadClass": "gp",
+    "btns": [
+      {
+        "text": "REANUDAR",
+        "fontSize": "10px",
+        "x": 17,
+        "y": 17,
+        "w": 113.3,
+        "h": 44,
+        "bottom": 61,
+        "right": 130.3
+      },
+      {
+        "text": "COLORES",
+        "fontSize": "10px",
+        "x": 138.3,
+        "y": 17,
+        "w": 113.3,
+        "h": 44,
+        "bottom": 61,
+        "right": 251.7
+      },
+      {
+        "text": "ARCADE VAULT",
+        "fontSize": "10px",
+        "x": 259.7,
+        "y": 17,
+        "w": 113.3,
+        "h": 44,
+        "bottom": 61,
+        "right": 373
+      },
+      {
+        "text": "FIN",
+        "fontSize": "10px",
+        "x": 17,
+        "y": 69,
+        "w": 174,
+        "h": 44,
+        "bottom": 113,
+        "right": 191
+      },
+      {
+        "text": "SALIR",
+        "fontSize": "10px",
+        "x": 199,
+        "y": 69,
+        "w": 174,
+        "h": 44,
+        "bottom": 113,
+        "right": 373
+      }
+    ],
+    "pad": [
+      {
+        "label": "Arriba",
+        "x": 72,
+        "y": 657.7,
+        "w": 46,
+        "h": 46,
+        "bottom": 703.7,
+        "right": 118
+      },
+      {
+        "label": "Izquierda",
+        "x": 23,
+        "y": 706.7,
+        "w": 46,
+        "h": 46,
+        "bottom": 752.7,
+        "right": 69
+      },
+      {
+        "label": "Derecha",
+        "x": 121,
+        "y": 706.7,
+        "w": 46,
+        "h": 46,
+        "bottom": 752.7,
+        "right": 167
+      },
+      {
+        "label": "Abajo",
+        "x": 72,
+        "y": 755.7,
+        "w": 46,
+        "h": 46,
+        "bottom": 801.7,
+        "right": 118
+      },
+      {
+        "label": "Avanzar",
+        "x": 223,
+        "y": 697.7,
+        "w": 64,
+        "h": 64,
+        "bottom": 761.7,
+        "right": 287
+      },
+      {
+        "label": "Avanzar",
+        "x": 303,
+        "y": 697.7,
+        "w": 64,
+        "h": 64,
+        "bottom": 761.7,
+        "right": 367
+      }
+    ],
+    "rotate": false,
+    "paused": true
+  },
+  "layout360x740": {
+    "inner": [
+      360,
+      740
+    ],
+    "scrollW": 360,
+    "scrollH": 812,
+    "nav": false,
+    "coarse": true,
+    "orientation": "portrait-primary",
+    "screen": [
+      360,
+      740
+    ],
+    "hud": {
+      "x": 8,
+      "y": 8,
+      "w": 344,
+      "h": 114,
+      "bottom": 122,
+      "right": 352
+    },
+    "hudStatsVisible": false,
+    "crt": {
+      "x": 29.3,
+      "y": 130,
+      "w": 301.5,
+      "h": 398,
+      "bottom": 528,
+      "right": 330.8
+    },
+    "canvas": {
+      "x": 35.3,
+      "y": 136,
+      "w": 289.5,
+      "h": 386,
+      "bottom": 522,
+      "right": 324.8
+    },
+    "canvasTouchAction": "none",
+    "gamepad": {
+      "x": 8,
+      "y": 544,
+      "w": 344,
+      "h": 178,
+      "bottom": 722,
+      "right": 352
+    },
+    "gamepadClass": "gp",
+    "btns": [
+      {
+        "text": "PAUSA",
+        "fontSize": "10px",
+        "x": 17,
+        "y": 17,
+        "w": 103.3,
+        "h": 44,
+        "bottom": 61,
+        "right": 120.3
+      },
+      {
+        "text": "COLORES",
+        "fontSize": "10px",
+        "x": 128.3,
+        "y": 17,
+        "w": 103.3,
+        "h": 44,
+        "bottom": 61,
+        "right": 231.7
+      },
+      {
+        "text": "ARCADE VAULT",
+        "fontSize": "10px",
+        "x": 239.7,
+        "y": 17,
+        "w": 103.3,
+        "h": 44,
+        "bottom": 61,
+        "right": 343
+      },
+      {
+        "text": "FIN",
+        "fontSize": "10px",
+        "x": 17,
+        "y": 69,
+        "w": 159,
+        "h": 44,
+        "bottom": 113,
+        "right": 176
+      },
+      {
+        "text": "SALIR",
+        "fontSize": "10px",
+        "x": 184,
+        "y": 69,
+        "w": 159,
+        "h": 44,
+        "bottom": 113,
+        "right": 343
+      }
+    ],
+    "pad": [
+      {
+        "label": "Arriba",
+        "x": 72,
+        "y": 561,
+        "w": 46,
+        "h": 46,
+        "bottom": 607,
+        "right": 118
+      },
+      {
+        "label": "Izquierda",
+        "x": 23,
+        "y": 610,
+        "w": 46,
+        "h": 46,
+        "bottom": 656,
+        "right": 69
+      },
+      {
+        "label": "Derecha",
+        "x": 121,
+        "y": 610,
+        "w": 46,
+        "h": 46,
+        "bottom": 656,
+        "right": 167
+      },
+      {
+        "label": "Abajo",
+        "x": 72,
+        "y": 659,
+        "w": 46,
+        "h": 46,
+        "bottom": 705,
+        "right": 118
+      },
+      {
+        "label": "Avanzar",
+        "x": 193,
+        "y": 601,
+        "w": 64,
+        "h": 64,
+        "bottom": 665,
+        "right": 257
+      },
+      {
+        "label": "Avanzar",
+        "x": 273,
+        "y": 601,
+        "w": 64,
+        "h": 64,
+        "bottom": 665,
+        "right": 337
+      }
+    ],
+    "rotate": false,
+    "paused": false
+  },
+  "layout430x932": {
+    "inner": [
+      430,
+      932
+    ],
+    "scrollW": 430,
+    "scrollH": 962,
+    "nav": false,
+    "coarse": true,
+    "orientation": "portrait-primary",
+    "screen": [
+      430,
+      932
+    ],
+    "hud": {
+      "x": 8,
+      "y": 8,
+      "w": 414,
+      "h": 114,
+      "bottom": 122,
+      "right": 422
+    },
+    "hudStatsVisible": false,
+    "crt": {
+      "x": 8,
+      "y": 130,
+      "w": 414,
+      "h": 548,
+      "bottom": 678,
+      "right": 422
+    },
+    "canvas": {
+      "x": 14,
+      "y": 136,
+      "w": 402,
+      "h": 536,
+      "bottom": 672,
+      "right": 416
+    },
+    "canvasTouchAction": "none",
+    "gamepad": {
+      "x": 8,
+      "y": 694,
+      "w": 414,
+      "h": 178,
+      "bottom": 872,
+      "right": 422
+    },
+    "gamepadClass": "gp",
+    "btns": [
+      {
+        "text": "PAUSA",
+        "fontSize": "10px",
+        "x": 17,
+        "y": 17,
+        "w": 126.7,
+        "h": 44,
+        "bottom": 61,
+        "right": 143.7
+      },
+      {
+        "text": "COLORES",
+        "fontSize": "10px",
+        "x": 151.7,
+        "y": 17,
+        "w": 126.7,
+        "h": 44,
+        "bottom": 61,
+        "right": 278.3
+      },
+      {
+        "text": "ARCADE VAULT",
+        "fontSize": "10px",
+        "x": 286.3,
+        "y": 17,
+        "w": 126.7,
+        "h": 44,
+        "bottom": 61,
+        "right": 413
+      },
+      {
+        "text": "FIN",
+        "fontSize": "10px",
+        "x": 17,
+        "y": 69,
+        "w": 194,
+        "h": 44,
+        "bottom": 113,
+        "right": 211
+      },
+      {
+        "text": "SALIR",
+        "fontSize": "10px",
+        "x": 219,
+        "y": 69,
+        "w": 194,
+        "h": 44,
+        "bottom": 113,
+        "right": 413
+      }
+    ],
+    "pad": [
+      {
+        "label": "Arriba",
+        "x": 72,
+        "y": 711,
+        "w": 46,
+        "h": 46,
+        "bottom": 757,
+        "right": 118
+      },
+      {
+        "label": "Izquierda",
+        "x": 23,
+        "y": 760,
+        "w": 46,
+        "h": 46,
+        "bottom": 806,
+        "right": 69
+      },
+      {
+        "label": "Derecha",
+        "x": 121,
+        "y": 760,
+        "w": 46,
+        "h": 46,
+        "bottom": 806,
+        "right": 167
+      },
+      {
+        "label": "Abajo",
+        "x": 72,
+        "y": 809,
+        "w": 46,
+        "h": 46,
+        "bottom": 855,
+        "right": 118
+      },
+      {
+        "label": "Avanzar",
+        "x": 263,
+        "y": 751,
+        "w": 64,
+        "h": 64,
+        "bottom": 815,
+        "right": 327
+      },
+      {
+        "label": "Avanzar",
+        "x": 343,
+        "y": 751,
+        "w": 64,
+        "h": 64,
+        "bottom": 815,
+        "right": 407
+      }
+    ],
+    "rotate": false,
+    "paused": false
+  },
+  "layout390x664": {
+    "inner": [
+      390,
+      664
+    ],
+    "scrollW": 390,
+    "scrollH": 736,
+    "nav": false,
+    "coarse": true,
+    "orientation": "portrait-primary",
+    "screen": [
+      390,
+      664
+    ],
+    "hud": {
+      "x": 8,
+      "y": 8,
+      "w": 374,
+      "h": 114,
+      "bottom": 122,
+      "right": 382
+    },
+    "hudStatsVisible": false,
+    "crt": {
+      "x": 72.8,
+      "y": 130,
+      "w": 244.5,
+      "h": 322,
+      "bottom": 452,
+      "right": 317.3
+    },
+    "canvas": {
+      "x": 78.8,
+      "y": 136,
+      "w": 232.5,
+      "h": 310,
+      "bottom": 446,
+      "right": 311.3
+    },
+    "canvasTouchAction": "none",
+    "gamepad": {
+      "x": 8,
+      "y": 468,
+      "w": 374,
+      "h": 178,
+      "bottom": 646,
+      "right": 382
+    },
+    "gamepadClass": "gp",
+    "btns": [
+      {
+        "text": "PAUSA",
+        "fontSize": "10px",
+        "x": 17,
+        "y": 17,
+        "w": 113.3,
+        "h": 44,
+        "bottom": 61,
+        "right": 130.3
+      },
+      {
+        "text": "COLORES",
+        "fontSize": "10px",
+        "x": 138.3,
+        "y": 17,
+        "w": 113.3,
+        "h": 44,
+        "bottom": 61,
+        "right": 251.7
+      },
+      {
+        "text": "ARCADE VAULT",
+        "fontSize": "10px",
+        "x": 259.7,
+        "y": 17,
+        "w": 113.3,
+        "h": 44,
+        "bottom": 61,
+        "right": 373
+      },
+      {
+        "text": "FIN",
+        "fontSize": "10px",
+        "x": 17,
+        "y": 69,
+        "w": 174,
+        "h": 44,
+        "bottom": 113,
+        "right": 191
+      },
+      {
+        "text": "SALIR",
+        "fontSize": "10px",
+        "x": 199,
+        "y": 69,
+        "w": 174,
+        "h": 44,
+        "bottom": 113,
+        "right": 373
+      }
+    ],
+    "pad": [
+      {
+        "label": "Arriba",
+        "x": 72,
+        "y": 485,
+        "w": 46,
+        "h": 46,
+        "bottom": 531,
+        "right": 118
+      },
+      {
+        "label": "Izquierda",
+        "x": 23,
+        "y": 534,
+        "w": 46,
+        "h": 46,
+        "bottom": 580,
+        "right": 69
+      },
+      {
+        "label": "Derecha",
+        "x": 121,
+        "y": 534,
+        "w": 46,
+        "h": 46,
+        "bottom": 580,
+        "right": 167
+      },
+      {
+        "label": "Abajo",
+        "x": 72,
+        "y": 583,
+        "w": 46,
+        "h": 46,
+        "bottom": 629,
+        "right": 118
+      },
+      {
+        "label": "Avanzar",
+        "x": 223,
+        "y": 525,
+        "w": 64,
+        "h": 64,
+        "bottom": 589,
+        "right": 287
+      },
+      {
+        "label": "Avanzar",
+        "x": 303,
+        "y": 525,
+        "w": 64,
+        "h": 64,
+        "bottom": 589,
+        "right": 367
+      }
+    ],
+    "rotate": false,
+    "paused": false
+  },
+  "layout-desktop-1440": {
+    "inner": [
+      1440,
+      900
+    ],
+    "scrollW": 1440,
+    "scrollH": 1348,
+    "nav": false,
+    "coarse": false,
+    "orientation": "landscape-primary",
+    "screen": [
+      1440,
+      900
+    ],
+    "hud": {
+      "x": 194,
+      "y": 32,
+      "w": 1052,
+      "h": 130,
+      "bottom": 162,
+      "right": 1246
+    },
+    "hudStatsVisible": true,
+    "crt": {
+      "x": 486,
+      "y": 180,
+      "w": 468,
+      "h": 653.6,
+      "bottom": 833.6,
+      "right": 954
+    },
+    "canvas": {
+      "x": 510,
+      "y": 204,
+      "w": 420,
+      "h": 560,
+      "bottom": 764,
+      "right": 930
+    },
+    "canvasTouchAction": "none",
+    "gamepad": {
+      "x": 194,
+      "y": 849.6,
+      "w": 1052,
+      "h": 344.8,
+      "bottom": 1194.4,
+      "right": 1246
+    },
+    "gamepadClass": "gp",
+    "btns": [
+      {
+        "text": "PAUSA",
+        "fontSize": "10px",
+        "x": 213,
+        "y": 106,
+        "w": 100,
+        "h": 41,
+        "bottom": 147,
+        "right": 313
+      },
+      {
+        "text": "COLORES: CLASSIC",
+        "fontSize": "10px",
+        "x": 323,
+        "y": 106,
+        "w": 227.6,
+        "h": 41,
+        "bottom": 147,
+        "right": 550.6
+      },
+      {
+        "text": "REGRESAR AL ARCADE VAULT",
+        "fontSize": "10px",
+        "x": 560.6,
+        "y": 106,
+        "w": 337.9,
+        "h": 41,
+        "bottom": 147,
+        "right": 898.5
+      },
+      {
+        "text": "FIN",
+        "fontSize": "10px",
+        "x": 908.5,
+        "y": 106,
+        "w": 76.8,
+        "h": 41,
+        "bottom": 147,
+        "right": 985.3
+      },
+      {
+        "text": "SALIR",
+        "fontSize": "10px",
+        "x": 995.3,
+        "y": 106,
+        "w": 100,
+        "h": 41,
+        "bottom": 147,
+        "right": 1095.3
+      }
+    ],
+    "pad": [
+      {
+        "label": "Arriba",
+        "x": 428,
+        "y": 934.8,
+        "w": 50,
+        "h": 50,
+        "bottom": 984.8,
+        "right": 478
+      },
+      {
+        "label": "Izquierda",
+        "x": 375,
+        "y": 987.8,
+        "w": 50,
+        "h": 50,
+        "bottom": 1037.8,
+        "right": 425
+      },
+      {
+        "label": "Derecha",
+        "x": 481,
+        "y": 987.8,
+        "w": 50,
+        "h": 50,
+        "bottom": 1037.8,
+        "right": 531
+      },
+      {
+        "label": "Abajo",
+        "x": 428,
+        "y": 1040.8,
+        "w": 50,
+        "h": 50,
+        "bottom": 1090.8,
+        "right": 478
+      },
+      {
+        "label": "Cambiar colores",
+        "x": 661.6,
+        "y": 965.3,
+        "w": 116.8,
+        "h": 31.5,
+        "bottom": 996.8,
+        "right": 778.4
+      },
+      {
+        "label": "Pausa",
+        "x": 667,
+        "y": 1006.8,
+        "w": 106,
+        "h": 31.5,
+        "bottom": 1038.3,
+        "right": 773
+      },
+      {
+        "label": "Avanzar",
+        "x": 895,
+        "y": 975.8,
+        "w": 74,
+        "h": 74,
+        "bottom": 1049.8,
+        "right": 969
+      },
+      {
+        "label": "Avanzar",
+        "x": 991,
+        "y": 975.8,
+        "w": 74,
+        "h": 74,
+        "bottom": 1049.8,
+        "right": 1065
+      }
+    ],
+    "rotate": false,
+    "paused": false
+  },
+  "mouse-desktop-1440": {
+    "b0": {
+      "col": 5,
+      "row": 13,
+      "n": 422
+    },
+    "afterDragRight": {
+      "col": 6,
+      "row": 13,
+      "n": 422
+    },
+    "afterPadLeft": {
+      "col": 5,
+      "row": 13,
+      "n": 422
+    }
+  },
+  "layout-desktop-1280": {
+    "inner": [
+      1280,
+      720
+    ],
+    "scrollW": 1280,
+    "scrollH": 1227,
+    "nav": false,
+    "coarse": false,
+    "orientation": "landscape-primary",
+    "screen": [
+      1280,
+      720
+    ],
+    "hud": {
+      "x": 114,
+      "y": 32,
+      "w": 1052,
+      "h": 130,
+      "bottom": 162,
+      "right": 1166
+    },
+    "hudStatsVisible": true,
+    "crt": {
+      "x": 458.5,
+      "y": 180,
+      "w": 363,
+      "h": 532.4,
+      "bottom": 712.4,
+      "right": 821.5
+    },
+    "canvas": {
+      "x": 482.5,
+      "y": 204,
+      "w": 315,
+      "h": 420,
+      "bottom": 624,
+      "right": 797.5
+    },
+    "canvasTouchAction": "none",
+    "gamepad": {
+      "x": 114,
+      "y": 728.4,
+      "w": 1052,
+      "h": 344.8,
+      "bottom": 1073.2,
+      "right": 1166
+    },
+    "gamepadClass": "gp",
+    "btns": [
+      {
+        "text": "PAUSA",
+        "fontSize": "10px",
+        "x": 133,
+        "y": 106,
+        "w": 100,
+        "h": 41,
+        "bottom": 147,
+        "right": 233
+      },
+      {
+        "text": "COLORES: CLASSIC",
+        "fontSize": "10px",
+        "x": 243,
+        "y": 106,
+        "w": 227.6,
+        "h": 41,
+        "bottom": 147,
+        "right": 470.6
+      },
+      {
+        "text": "REGRESAR AL ARCADE VAULT",
+        "fontSize": "10px",
+        "x": 480.6,
+        "y": 106,
+        "w": 337.9,
+        "h": 41,
+        "bottom": 147,
+        "right": 818.5
+      },
+      {
+        "text": "FIN",
+        "fontSize": "10px",
+        "x": 828.5,
+        "y": 106,
+        "w": 76.8,
+        "h": 41,
+        "bottom": 147,
+        "right": 905.3
+      },
+      {
+        "text": "SALIR",
+        "fontSize": "10px",
+        "x": 915.3,
+        "y": 106,
+        "w": 100,
+        "h": 41,
+        "bottom": 147,
+        "right": 1015.3
+      }
+    ],
+    "pad": [
+      {
+        "label": "Arriba",
+        "x": 348,
+        "y": 813.6,
+        "w": 50,
+        "h": 50,
+        "bottom": 863.6,
+        "right": 398
+      },
+      {
+        "label": "Izquierda",
+        "x": 295,
+        "y": 866.6,
+        "w": 50,
+        "h": 50,
+        "bottom": 916.6,
+        "right": 345
+      },
+      {
+        "label": "Derecha",
+        "x": 401,
+        "y": 866.6,
+        "w": 50,
+        "h": 50,
+        "bottom": 916.6,
+        "right": 451
+      },
+      {
+        "label": "Abajo",
+        "x": 348,
+        "y": 919.6,
+        "w": 50,
+        "h": 50,
+        "bottom": 969.6,
+        "right": 398
+      },
+      {
+        "label": "Cambiar colores",
+        "x": 581.6,
+        "y": 844.1,
+        "w": 116.8,
+        "h": 31.5,
+        "bottom": 875.6,
+        "right": 698.4
+      },
+      {
+        "label": "Pausa",
+        "x": 587,
+        "y": 885.6,
+        "w": 106,
+        "h": 31.5,
+        "bottom": 917.1,
+        "right": 693
+      },
+      {
+        "label": "Avanzar",
+        "x": 815,
+        "y": 854.6,
+        "w": 74,
+        "h": 74,
+        "bottom": 928.6,
+        "right": 889
+      },
+      {
+        "label": "Avanzar",
+        "x": 911,
+        "y": 854.6,
+        "w": 74,
+        "h": 74,
+        "bottom": 928.6,
+        "right": 985
+      }
+    ],
+    "rotate": false,
+    "paused": false
+  },
+  "mouse-desktop-1280": {
+    "b0": {
+      "col": 5,
+      "row": 13,
+      "n": 422
+    },
+    "afterDragRight": {
+      "col": 6,
+      "row": 13,
+      "n": 422
+    },
+    "afterPadLeft": {
+      "col": 5,
+      "row": 13,
+      "n": 422
+    }
+  },
+  "errors": []
+}

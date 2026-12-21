@@ -1,0 +1,160 @@
+{
+  "inner": [
+    390,
+    844
+  ],
+  "scrollW": 390,
+  "scrollH": 909,
+  "nav": false,
+  "coarse": true,
+  "orientation": "portrait-primary",
+  "screen": [
+    390,
+    844
+  ],
+  "hud": {
+    "x": 8,
+    "y": 8,
+    "w": 374,
+    "h": 114,
+    "bottom": 122,
+    "right": 382
+  },
+  "hudStatsVisible": false,
+  "crt": {
+    "x": 8,
+    "y": 130,
+    "w": 374,
+    "h": 494.7,
+    "bottom": 624.7,
+    "right": 382
+  },
+  "canvas": {
+    "x": 14,
+    "y": 136,
+    "w": 362,
+    "h": 482.7,
+    "bottom": 618.7,
+    "right": 376
+  },
+  "canvasTouchAction": "none",
+  "gamepad": {
+    "x": 8,
+    "y": 640.7,
+    "w": 374,
+    "h": 178,
+    "bottom": 818.7,
+    "right": 382
+  },
+  "gamepadClass": "gp",
+  "btns": [
+    {
+      "text": "PAUSA",
+      "fontSize": "10px",
+      "x": 17,
+      "y": 17,
+      "w": 113.3,
+      "h": 44,
+      "bottom": 61,
+      "right": 130.3
+    },
+    {
+      "text": "COLORES",
+      "fontSize": "10px",
+      "x": 138.3,
+      "y": 17,
+      "w": 113.3,
+      "h": 44,
+      "bottom": 61,
+      "right": 251.7
+    },
+    {
+      "text": "ARCADE VAULT",
+      "fontSize": "10px",
+      "x": 259.7,
+      "y": 17,
+      "w": 113.3,
+      "h": 44,
+      "bottom": 61,
+      "right": 373
+    },
+    {
+      "text": "FIN",
+      "fontSize": "10px",
+      "x": 17,
+      "y": 69,
+      "w": 174,
+      "h": 44,
+      "bottom": 113,
+      "right": 191
+    },
+    {
+      "text": "SALIR",
+      "fontSize": "10px",
+      "x": 199,
+      "y": 69,
+      "w": 174,
+      "h": 44,
+      "bottom": 113,
+      "right": 373
+    }
+  ],
+  "pad": [
+    {
+      "label": "Arriba",
+      "x": 72,
+      "y": 657.7,
+      "w": 46,
+      "h": 46,
+      "bottom": 703.7,
+      "right": 118
+    },
+    {
+      "label": "Izquierda",
+      "x": 23,
+      "y": 706.7,
+      "w": 46,
+      "h": 46,
+      "bottom": 752.7,
+      "right": 69
+    },
+    {
+      "label": "Derecha",
+      "x": 121,
+      "y": 706.7,
+      "w": 46,
+      "h": 46,
+      "bottom": 752.7,
+      "right": 167
+    },
+    {
+      "label": "Abajo",
+      "x": 72,
+      "y": 755.7,
+      "w": 46,
+      "h": 46,
+      "bottom": 801.7,
+      "right": 118
+    },
+    {
+      "label": "Avanzar",
+      "x": 223,
+      "y": 697.7,
+      "w": 64,
+      "h": 64,
+      "bottom": 761.7,
+      "right": 287
+    },
+    {
+      "label": "Avanzar",
+      "x": 303,
+      "y": 697.7,
+      "w": 64,
+      "h": 64,
+      "bottom": 761.7,
+      "right": 367
+    }
+  ],
+  "rotate": false,
+  "paused": false
+}

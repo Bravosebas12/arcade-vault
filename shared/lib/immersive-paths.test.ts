@@ -2,13 +2,14 @@ import { describe, expect, it } from "vitest";
 import { IMMERSIVE_PATHS, isImmersivePath } from "@/shared/lib/immersive-paths";
 
 describe("isImmersivePath", () => {
-  it("lists only the NEON ASCENT player today", () => {
-    expect(IMMERSIVE_PATHS).toEqual(["/juegos/neon-ascent/jugar"]);
+  it("lists the NEON ASCENT and CIRCUIT CROSS players", () => {
+    expect(IMMERSIVE_PATHS).toEqual(["/juegos/neon-ascent/jugar", "/juegos/circuit-cross/jugar"]);
   });
 
-  it("is true for the NEON ASCENT player (with or without a trailing slash)", () => {
+  it("is true for the immersive players (with or without a trailing slash)", () => {
     expect(isImmersivePath("/juegos/neon-ascent/jugar")).toBe(true);
     expect(isImmersivePath("/juegos/neon-ascent/jugar/")).toBe(true);
+    expect(isImmersivePath("/juegos/circuit-cross/jugar")).toBe(true);
   });
 
   it("is false for the rest of the site and the other games", () => {
@@ -19,6 +20,7 @@ describe("isImmersivePath", () => {
       "/acerca",
       "/acceso",
       "/juegos/neon-ascent",
+      "/juegos/circuit-cross",
       "/juegos/asteroids/jugar",
       "/juegos/falling-blocks/jugar",
       "/juegos/brick-breaker/jugar",
