@@ -1,0 +1,98 @@
+[
+  {
+    "port": 3200,
+    "skin": "classic",
+    "cpu": 1,
+    "frames": 577,
+    "msPerFrame": 0.298,
+    "maxMs": 0.6
+  },
+  {
+    "port": 3200,
+    "skin": "classic",
+    "cpu": 4,
+    "frames": 579,
+    "msPerFrame": 1.583,
+    "maxMs": 4.6
+  },
+  {
+    "port": 3200,
+    "skin": "neon",
+    "cpu": 1,
+    "frames": 576,
+    "msPerFrame": 0.305,
+    "maxMs": 0.6
+  },
+  {
+    "port": 3200,
+    "skin": "neon",
+    "cpu": 4,
+    "frames": 579,
+    "msPerFrame": 1.735,
+    "maxMs": 7.6
+  },
+  {
+    "port": 3200,
+    "skin": "retro",
+    "cpu": 1,
+    "frames": 577,
+    "msPerFrame": 0.297,
+    "maxMs": 0.6
+  },
+  {
+    "port": 3200,
+    "skin": "retro",
+    "cpu": 4,
+    "frames": 578,
+    "msPerFrame": 1.57,
+    "maxMs": 4.8
+  },
+  {
+    "port": 3100,
+    "skin": "classic",
+    "cpu": 1,
+    "frames": 576,
+    "msPerFrame": 0.16,
+    "maxMs": 0.7
+  },
+  {
+    "port": 3100,
+    "skin": "classic",
+    "cpu": 4,
+    "frames": 578,
+    "msPerFrame": 0.835,
+    "maxMs": 3.5
+  },
+  {
+    "port": 3100,
+    "skin": "neon",
+    "cpu": 1,
+    "frames": 577,
+    "msPerFrame": 0.167,
+    "maxMs": 0.5
+  },
+  {
+    "port": 3100,
+    "skin": "neon",
+    "cpu": 4,
+    "frames": 578,
+    "msPerFrame": 0.908,
+    "maxMs": 4.5
+  },
+  {
+    "port": 3100,
+    "skin": "retro",
+    "cpu": 1,
+    "frames": 576,
+    "msPerFrame": 0.163,
+    "maxMs": 0.5
+  },
+  {
+    "port": 3100,
+    "skin": "retro",
+    "cpu": 4,
+    "frames": 577,
+    "msPerFrame": 0.576,
+    "maxMs": 2.3
+  }
+]

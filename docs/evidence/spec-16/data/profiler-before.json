@@ -1,0 +1,44 @@
+{
+  "circuit-cross": {
+    "presses": 6,
+    "duringPresses": {
+      "commits": 18,
+      "CircuitCrossPlayer": 0,
+      "ArcadePlayer": 6,
+      "Hud": 6,
+      "CrtScreen": 6,
+      "CircuitCrossCanvas": 6,
+      "Gamepad": 12
+    },
+    "idle1800ms": {
+      "commits": 0,
+      "CircuitCrossPlayer": 0,
+      "ArcadePlayer": 0,
+      "Hud": 0,
+      "CrtScreen": 0,
+      "CircuitCrossCanvas": 0,
+      "Gamepad": 0
+    }
+  },
+  "neon-ascent": {
+    "presses": 6,
+    "duringPresses": {
+      "commits": 42,
+      "NeonAscentPlayer": 0,
+      "ArcadePlayer": 30,
+      "Hud": 30,
+      "CrtScreen": 30,
+      "NeonAscentCanvas": 30,
+      "Gamepad": 36
+    },
+    "idle1800ms": {
+      "commits": 0,
+      "NeonAscentPlayer": 0,
+      "ArcadePlayer": 0,
+      "Hud": 0,
+      "CrtScreen": 0,
+      "NeonAscentCanvas": 0,
+      "Gamepad": 0
+    }
+  }
+}

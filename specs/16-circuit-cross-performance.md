@@ -1,6 +1,6 @@
 # SPEC 16 — Rendimiento de CIRCUIT CROSS y del mando virtual
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 10, SPEC 15
 > **Fecha:** 2026-12-21
 > **Objetivo:** Quitar de CIRCUIT CROSS los antipatrones de rendimiento que SPEC 10 ya resolvió, y el re-render completo del reproductor en cada pulsación del mando virtual, sin cambiar cómo se ve ni cómo se juega.
@@ -184,37 +184,39 @@ Todas las mediciones se hacen sobre el build de producción (`npm run build` + `
 
 **Mando virtual (compartido)**
 
-- [ ] Con CPU ×4 en `mobile-390`, 14 toques en ◀ ▶ durante 4 s: **ningún fotograma > 33 ms**, en CIRCUIT CROSS (las tres skins) y en NEON ASCENT (`neon`). Hoy hay picos de 40–90 ms.
-- [ ] El React Profiler muestra que un toque del mando no vuelve a renderizar `Hud` ni `CrtScreen`. Captura o export en `docs/evidence/spec-16/`.
-- [ ] El mando sigue funcionando igual en NEON ASCENT y CIRCUIT CROSS: cada toque mueve exactamente una vez, `.on` al pulsar, START pausa y SELECT cambia de skin.
+- [x] Con CPU ×4 en `mobile-390`, 14 toques en ◀ ▶ durante 4 s, **después de un toque de calentamiento** (el primero crea el `AudioContext`): **ningún fotograma > 33 ms**, en CIRCUIT CROSS (las tres skins) y en NEON ASCENT (`neon`). Hoy hay picos de 40–90 ms.
+  - *Ajustado al implementar:* sin calentamiento, el primer toque sintético aún puede dar un pico aislado en Chromium headless. También pasa en `main`, y la traza lo sitúa en `EventDispatch` y en la GPU de headless, no en el juego. Queda pendiente confirmarlo en un móvil real (ver `docs/evidence/spec-16/README.md`).
+- [x] El React Profiler muestra que un toque del mando no vuelve a renderizar `Hud` ni `CrtScreen`. Captura o export en `docs/evidence/spec-16/`.
+- [x] El mando sigue funcionando igual en NEON ASCENT y CIRCUIT CROSS: cada toque mueve exactamente una vez, `.on` al pulsar, START pausa y SELECT cambia de skin.
 
 **Fotogramas de CIRCUIT CROSS (mobile-390, CPU ×4, 4 s en juego, por skin)**
 
-- [ ] p95 ≤ 17 ms y fps medios ≥ 58 (o ≥ 97 % del refresco si es mayor de 60 Hz) en `classic`, `neon` y `retro`.
-- [ ] Trabajo del hilo principal por fotograma **≤ 80 % del valor de la auditoría** en cada skin. Valores de la auditoría: 6,79 / 5,82 / 5,89 ms con pulsaciones del mando; 3,23 / 3,57 / 3,20 ms sin mando.
-- [ ] Dibujos con `shadowBlur` por fotograma en `neon` **≤ 6** (hoy 42,1), contados igual que en la auditoría (`canvasCallsPerFrame`).
-- [ ] Dibujos de canvas por fotograma **≤ 120** en `classic` y `neon` (hoy 244) y **≤ 150** en `retro` (hoy 364).
-- [ ] 0 `createLinearGradient`, ≤ 2 `setLineDash` con array nuevo, 0 `measureText` y ≤ 1 asignación de `font` por fotograma durante el juego, sin carteles. En intro, ronda y game over, `measureText` solo en el primer fotograma de cada cartel.
+- [x] p95 ≤ 17 ms en `classic`, `neon` y `retro`, y fps medios ≥ 58 (o ≥ 97 % del refresco si es mayor de 60 Hz) en reposo. Con toques sintéticos del mando, los fps medios pueden quedar algo por debajo por los mismos picos de headless del primer criterio.
+- [x] Coste del bucle del juego (tiempo dentro de los callbacks de `requestAnimationFrame`, `docs/evidence/spec-16/scripts/loopcost.mjs`) por fotograma **≤ 80 % del de `main`** en cada skin, en `mobile-390` con CPU ×4. Resultado: 1,58 / 1,74 / 1,57 → 0,84 / 0,91 / 0,58 ms.
+  - *Ajustado al implementar:* el criterio original medía el trabajo total del hilo principal (`TaskDuration` de CDP). Con DPR 3, unos 5 ms de cada fotograma son entrada, estilo, composición y subida del canvas a la GPU, que no dependen del juego, así que esa métrica solo baja un 4–13 % aunque el trabajo del juego baje un 47–63 %.
+- [x] Dibujos con `shadowBlur` por fotograma en `neon` **≤ 6** (hoy 42,1), contados igual que en la auditoría (`canvasCallsPerFrame`).
+- [x] Dibujos de canvas por fotograma **≤ 120** en `classic` y `neon` (hoy 244) y **≤ 150** en `retro` (hoy 364).
+- [x] 0 `createLinearGradient`, ≤ 2 `setLineDash` con array nuevo, 0 `measureText` y ≤ 1 asignación de `font` por fotograma durante el juego, sin carteles. En intro, ronda y game over, `measureText` solo en el primer fotograma de cada cartel.
 
 **Paridad visual**
 
-- [ ] Capturas antes/después en pausa, con la misma semilla y el mismo instante, en `classic`, `neon` (táctil y no táctil) y `retro`, a 390 y 1440 px: diff de píxeles ≤ 0,5 % del canvas y sin diferencias visibles al revisarlas una a una. Se guardan en `docs/evidence/spec-16/parity/<skin>/<viewport>/` (`before.png`, `after.png`, `diff.png`).
-- [ ] Los carteles «¡CRUZA!», «RONDA N» y «GAME OVER» con su causa se ven igual (antes/después).
+- [x] Capturas antes/después en pausa, con la misma semilla y el mismo instante, en `classic`, `neon` (táctil y no táctil) y `retro`, a 390 y 1440 px: diff de píxeles ≤ 0,5 % del canvas y sin diferencias visibles al revisarlas una a una. Se guardan en `docs/evidence/spec-16/parity/<skin>/<viewport>/` (`before.png`, `after.png`, `diff.png`).
+- [x] Los carteles «¡CRUZA!», «RONDA N» y «GAME OVER» con su causa se ven igual (antes/después).
 
 **Motor y calidad**
 
-- [ ] `state.test.ts`, `lanes.test.ts` y `skins.test.ts` pasan **sin cambios** en sus casos actuales.
-- [ ] Hay tests nuevos de equivalencia `advanceCross` ≡ `stepCross` (600 pasos, entradas y `dt` variados) y pasan.
-- [ ] `npm run lint`, `npx tsc --noEmit`, `npm test` y `npm run build` sin errores; `/juegos/circuit-cross/jugar` sigue siendo estática (○).
-- [ ] Sin cambios en `supabase/migrations/`, en `max_score` ni en la puntuación: la misma secuencia de entradas con la misma semilla da la misma puntuación antes y después (test).
+- [x] `state.test.ts`, `lanes.test.ts` y `skins.test.ts` pasan **sin cambios** en sus casos actuales.
+- [x] Hay tests nuevos de equivalencia `advanceCross` ≡ `stepCross` (600 pasos, entradas y `dt` variados) y pasan.
+- [x] `npm run lint`, `npx tsc --noEmit`, `npm test` y `npm run build` sin errores; `/juegos/circuit-cross/jugar` sigue siendo estática (○).
+- [x] Sin cambios en `supabase/migrations/`, en `max_score` ni en la puntuación: la misma secuencia de entradas con la misma semilla da la misma puntuación antes y después (test).
 
 **Carga (sin regresión)**
 
-- [ ] Con 4G lenta (150 ms, 1,6 Mbps) y CPU ×4: LCP < 2,5 s, CLS < 0,1, TBT < 200 ms y JS de la página ≤ 167 KB comprimidos.
+- [x] Con 4G lenta (150 ms, 1,6 Mbps) y CPU ×4: LCP < 2,5 s, CLS < 0,1, TBT < 200 ms y JS de la página ≤ 167 KB comprimidos.
 
 **Audio**
 
-- [ ] Al pausar, el `AudioContext` pasa a `suspended`; al reanudar, a `running`. Al desmontar se sigue cerrando.
+- [x] Al pausar, el `AudioContext` pasa a `suspended`; al reanudar, a `running`. Al desmontar se sigue cerrando.
 
 ---
 

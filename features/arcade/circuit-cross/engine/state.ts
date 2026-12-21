@@ -1,4 +1,6 @@
-// CIRCUIT CROSS engine (SPEC 15, Estado y funciones): pure state + rules, injected rng, no DOM.
+// CIRCUIT CROSS engine (SPEC 15, Estado y funciones): state + rules, injected rng, no DOM.
+// stepCross is pure (copies, then advances); advanceCross (SPEC 16) advances in place for the canvas,
+// which owns its state, so a frame creates no garbage. The hot paths use for loops, not closures.
 import {
   BATTERY_BASE,
   BATTERY_MIN,
@@ -94,7 +96,10 @@ const startBot = (): Bot => ({ x: START_COL * CELL, row: START_ROW, hop: null, q
 const randomCol = (rng: () => number) => Math.min(COLS - 1, Math.floor(rng() * COLS));
 const snapX = (x: number) => Math.min(COLS - 1, Math.max(0, Math.round(x / CELL))) * CELL;
 const centerOf = (x: number) => x + CELL / 2;
-const laneOf = (state: CrossState, row: number) => state.lanes.find((lane) => lane.row === row);
+function laneOf(state: CrossState, row: number): Lane | undefined {
+  for (let i = 0; i < state.lanes.length; i++) if (state.lanes[i].row === row) return state.lanes[i];
+  return undefined;
+}
 
 export function createCrossState(rng: () => number): CrossState {
   return {
@@ -149,7 +154,10 @@ function die(state: CrossState, cause: DeathCause) {
 /** Index of the free dock aligned with BIT's center, or -1. */
 function alignedDock(state: CrossState, x: number): number {
   const center = centerOf(x);
-  return DOCK_COLS.findIndex((col, i) => !state.docks[i] && Math.abs(center - centerOf(col * CELL)) <= DOCK_TOLERANCE);
+  for (let i = 0; i < DOCK_COLS.length; i++) {
+    if (!state.docks[i] && Math.abs(center - centerOf(DOCK_COLS[i] * CELL)) <= DOCK_TOLERANCE) return i;
+  }
+  return -1;
 }
 
 function tryHop(state: CrossState, dir: Dir) {
@@ -188,19 +196,33 @@ function tryHop(state: CrossState, dir: Dir) {
 }
 
 function deliver(state: CrossState, rng: () => number) {
-  const dock = DOCK_COLS.findIndex((col) => col * CELL === state.bot.x);
-  if (dock >= 0) state.docks[dock] = true;
+  for (let i = 0; i < DOCK_COLS.length; i++) {
+    if (DOCK_COLS[i] * CELL === state.bot.x) {
+      state.docks[i] = true;
+      break;
+    }
+  }
   const points = (DELIVERY_POINTS + Math.floor(state.battery) * BATTERY_POINTS) * (state.bot.carrying ? PACKET_MULTIPLIER : 1);
   state.score += points;
-  state.bonus = { points, timer: BONUS_TIME };
+  if (state.bonus) {
+    state.bonus.points = points;
+    state.bonus.timer = BONUS_TIME;
+  } else {
+    state.bonus = { points, timer: BONUS_TIME };
+  }
   state.events.push("deliver");
   newTrip(state, rng);
-  if (state.docks.every(Boolean)) {
+  if (allDocked(state.docks)) {
     state.score += ROUND_BONUS;
     state.events.push("round");
     state.phase = "round";
     state.timer = ROUND_TIME;
   }
+}
+
+function allDocked(docks: readonly boolean[]): boolean {
+  for (let i = 0; i < docks.length; i++) if (!docks[i]) return false;
+  return true;
 }
 
 /** Death in the stream when nothing holds BIT at its center. Returns true when it died. */
@@ -239,16 +261,18 @@ function hitsVehicle(state: CrossState): boolean {
   const inset = (CELL - BOT_SIZE) / 2;
   const left = pos.x + inset;
   const right = pos.x + CELL - inset;
-  return lane.pieces.some(
-    (p) => !isFloatKind(p.kind) && left < p.x + p.len * CELL - VEHICLE_MARGIN && right > p.x + VEHICLE_MARGIN,
-  );
+  for (let i = 0; i < lane.pieces.length; i++) {
+    const p = lane.pieces[i];
+    if (!isFloatKind(p.kind) && left < p.x + p.len * CELL - VEHICLE_MARGIN && right > p.x + VEHICLE_MARGIN) return true;
+  }
+  return false;
 }
 
 function playingStep(state: CrossState, dirs: readonly Dir[], h: number, rng: () => number) {
   const bot = state.bot;
-  for (const dir of dirs) {
-    if (bot.hop) bot.queued = dir;
-    else tryHop(state, dir);
+  for (let i = 0; i < dirs.length; i++) {
+    if (bot.hop) bot.queued = dirs[i];
+    else tryHop(state, dirs[i]);
   }
 
   if (bot.hop) {
@@ -309,7 +333,7 @@ function substep(state: CrossState, dirs: readonly Dir[], h: number, rng: () => 
     case "round":
       state.timer -= h;
       if (state.timer > 0) return;
-      state.docks = state.docks.map(() => false);
+      state.docks.fill(false);
       state.level += 1;
       state.battery = batteryFor(state.level);
       state.phase = "playing";
@@ -325,7 +349,32 @@ function substep(state: CrossState, dirs: readonly Dir[], h: number, rng: () => 
 /** Read through a function: substep changes the phase, which TypeScript cannot see. */
 const isOver = (state: CrossState) => state.phase === "gameover";
 
-/** Advances the game `dt` seconds in substeps of 1/120 s. Never mutates `state`. */
+const NO_DIRS: readonly Dir[] = [];
+
+/**
+ * Same as stepCross, but changes `state` in place and returns it (SPEC 16): only for the canvas,
+ * which is the only owner of its state. Its events are emptied in place at the start of each step.
+ */
+export function advanceCross(state: CrossState, input: CrossInput, dt: number, rng: () => number): CrossState {
+  state.events.length = 0;
+  if (state.phase === "gameover") {
+    state.clock += dt;
+    return state;
+  }
+  // Presses only count on the first substep, and only while playing.
+  let dirs: readonly Dir[] = state.phase === "playing" ? input.dirs : NO_DIRS;
+  let remaining = dt;
+  while (remaining > 1e-9 && !isOver(state)) {
+    const h = Math.min(SUBSTEP, remaining);
+    remaining -= h;
+    substep(state, dirs, h, rng);
+    dirs = NO_DIRS;
+  }
+  if (remaining > 1e-9) state.clock += remaining;
+  return state;
+}
+
+/** Advances the game `dt` seconds in substeps of 1/120 s. Never mutates `state`: copies it and calls advanceCross. */
 export function stepCross(state: CrossState, input: CrossInput, dt: number, rng: () => number): CrossState {
   const next: CrossState = {
     ...state,
@@ -335,20 +384,7 @@ export function stepCross(state: CrossState, input: CrossInput, dt: number, rng:
     bonus: state.bonus ? { ...state.bonus } : null,
     events: [],
   };
-  if (next.phase === "gameover") {
-    next.clock += dt;
-    return next;
-  }
-  let dirs: readonly Dir[] = next.phase === "playing" ? input.dirs : [];
-  let remaining = dt;
-  while (remaining > 1e-9 && !isOver(next)) {
-    const h = Math.min(SUBSTEP, remaining);
-    remaining -= h;
-    substep(next, dirs, h, rng);
-    dirs = [];
-  }
-  if (remaining > 1e-9) next.clock += remaining;
-  return next;
+  return advanceCross(next, input, dt, rng);
 }
 
 /** Keyboard (KeyboardEvent.code) → direction: arrows, WASD, Space = up. */

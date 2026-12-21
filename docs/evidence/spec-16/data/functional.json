@@ -1,0 +1,28 @@
+{
+  "padEqualsKeys": {
+    "differingBytes": 0
+  },
+  "padMoved": {
+    "differingBytesVsNoInput": 43749
+  },
+  "audioBefore": [
+    "running"
+  ],
+  "pausedOverlay": true,
+  "audioPaused": [
+    "suspended"
+  ],
+  "audioResumed": [
+    "running"
+  ],
+  "pausedOverlayAfterResume": false,
+  "skinLabels": [
+    "COLORES: NEON",
+    "COLORES: RETRO",
+    "COLORES: CLASSIC",
+    "COLORES: NEON"
+  ],
+  "skinCycleSamePicture": {
+    "differingBytes": 0
+  }
+}

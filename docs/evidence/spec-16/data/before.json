@@ -1,0 +1,794 @@
+{
+  "date": "2026-12-21T19:59:02.958Z",
+  "base": "http://localhost:3100",
+  "chromium": "153.0.8010.12",
+  "refreshHz": 125,
+  "frames": [
+    {
+      "game": "circuit-cross",
+      "vp": "mobile-390",
+      "skin": "classic",
+      "cpu": 1,
+      "intro": {
+        "frames": 173,
+        "fps": 144,
+        "p95": 7.1,
+        "max": 7.2,
+        "over33": 0,
+        "longTasks": 0,
+        "taskMsPerFrame": 0.72,
+        "calls": {
+          "draws": 247.4,
+          "glowDraws": 0,
+          "gradients": 0,
+          "setLineDash": 19.3,
+          "measureText": 11,
+          "fontSets": 6
+        },
+        "inputs": 0
+      },
+      "idle": {
+        "frames": 432,
+        "fps": 144,
+        "p95": 7.1,
+        "max": 7.4,
+        "over33": 0,
+        "longTasks": 0,
+        "taskMsPerFrame": 0.67,
+        "calls": {
+          "draws": 247.3,
+          "glowDraws": 0,
+          "gradients": 0,
+          "setLineDash": 19.4,
+          "measureText": 5.2,
+          "fontSets": 2.1
+        },
+        "inputs": 0
+      },
+      "playing": {
+        "frames": 548,
+        "fps": 136.8,
+        "p95": 7.1,
+        "max": 83.6,
+        "over33": 4,
+        "longTasks": 0,
+        "taskMsPerFrame": 1.16,
+        "calls": {
+          "draws": 243.3,
+          "glowDraws": 0,
+          "gradients": 0,
+          "setLineDash": 19.7,
+          "measureText": 5,
+          "fontSets": 2
+        },
+        "inputs": 15
+      }
+    },
+    {
+      "game": "circuit-cross",
+      "vp": "mobile-390",
+      "skin": "classic",
+      "cpu": 4,
+      "intro": {
+        "frames": 173,
+        "fps": 144,
+        "p95": 7.1,
+        "max": 8.3,
+        "over33": 0,
+        "longTasks": 0,
+        "taskMsPerFrame": 2.94,
+        "calls": {
+          "draws": 240.4,
+          "glowDraws": 0,
+          "gradients": 0,
+          "setLineDash": 18.3,
+          "measureText": 9.9,
+          "fontSets": 5.3
+        },
+        "inputs": 0
+      },
+      "idle": {
+        "frames": 432,
+        "fps": 144,
+        "p95": 7.1,
+        "max": 7.6,
+        "over33": 0,
+        "longTasks": 0,
+        "taskMsPerFrame": 3.23,
+        "calls": {
+          "draws": 248.5,
+          "glowDraws": 0,
+          "gradients": 0,
+          "setLineDash": 20.1,
+          "measureText": 5,
+          "fontSets": 2
+        },
+        "inputs": 0
+      },
+      "playing": {
+        "frames": 533,
+        "fps": 133,
+        "p95": 7.2,
+        "max": 125.1,
+        "over33": 2,
+        "longTasks": 1,
+        "taskMsPerFrame": 6.14,
+        "calls": {
+          "draws": 243.4,
+          "glowDraws": 0,
+          "gradients": 0,
+          "setLineDash": 20.4,
+          "measureText": 5,
+          "fontSets": 2
+        },
+        "inputs": 12
+      }
+    },
+    {
+      "game": "circuit-cross",
+      "vp": "mobile-390",
+      "skin": "neon",
+      "cpu": 1,
+      "intro": {
+        "frames": 173,
+        "fps": 144,
+        "p95": 7.1,
+        "max": 7.4,
+        "over33": 0,
+        "longTasks": 0,
+        "taskMsPerFrame": 0.76,
+        "calls": {
+          "draws": 243.8,
+          "glowDraws": 44.1,
+          "gradients": 2,
+          "setLineDash": 19.2,
+          "measureText": 9.9,
+          "fontSets": 5.3
+        },
+        "inputs": 0
+      },
+      "idle": {
+        "frames": 432,
+        "fps": 144,
+        "p95": 7.1,
+        "max": 7.2,
+        "over33": 0,
+        "longTasks": 0,
+        "taskMsPerFrame": 0.67,
+        "calls": {
+          "draws": 245.9,
+          "glowDraws": 42.4,
+          "gradients": 2,
+          "setLineDash": 19.7,
+          "measureText": 5,
+          "fontSets": 2
+        },
+        "inputs": 0
+      },
+      "playing": {
+        "frames": 576,
+        "fps": 144,
+        "p95": 7.1,
+        "max": 7.4,
+        "over33": 0,
+        "longTasks": 0,
+        "taskMsPerFrame": 1.14,
+        "calls": {
+          "draws": 245.9,
+          "glowDraws": 41.9,
+          "gradients": 2,
+          "setLineDash": 20.4,
+          "measureText": 5,
+          "fontSets": 2
+        },
+        "inputs": 15
+      }
+    },
+    {
+      "game": "circuit-cross",
+      "vp": "mobile-390",
+      "skin": "neon",
+      "cpu": 4,
+      "intro": {
+        "frames": 173,
+        "fps": 144,
+        "p95": 7,
+        "max": 7.5,
+        "over33": 0,
+        "longTasks": 0,
+        "taskMsPerFrame": 3.4,
+        "calls": {
+          "draws": 245.8,
+          "glowDraws": 44.2,
+          "gradients": 2,
+          "setLineDash": 19.8,
+          "measureText": 9.9,
+          "fontSets": 5.3
+        },
+        "inputs": 0
+      },
+      "idle": {
+        "frames": 433,
+        "fps": 144,
+        "p95": 7.1,
+        "max": 7.4,
+        "over33": 0,
+        "longTasks": 0,
+        "taskMsPerFrame": 3.59,
+        "calls": {
+          "draws": 247.6,
+          "glowDraws": 42.3,
+          "gradients": 2,
+          "setLineDash": 20.2,
+          "measureText": 5,
+          "fontSets": 2
+        },
+        "inputs": 0
+      },
+      "playing": {
+        "frames": 536,
+        "fps": 134,
+        "p95": 7.2,
+        "max": 118,
+        "over33": 1,
+        "longTasks": 1,
+        "taskMsPerFrame": 6.14,
+        "calls": {
+          "draws": 245.4,
+          "glowDraws": 42.5,
+          "gradients": 2,
+          "setLineDash": 19.5,
+          "measureText": 5,
+          "fontSets": 2
+        },
+        "inputs": 12
+      }
+    },
+    {
+      "game": "circuit-cross",
+      "vp": "mobile-390",
+      "skin": "retro",
+      "cpu": 1,
+      "intro": {
+        "frames": 173,
+        "fps": 144,
+        "p95": 7.1,
+        "max": 7.3,
+        "over33": 0,
+        "longTasks": 0,
+        "taskMsPerFrame": 0.68,
+        "calls": {
+          "draws": 363.5,
+          "glowDraws": 0,
+          "gradients": 0,
+          "setLineDash": 17.7,
+          "measureText": 9.9,
+          "fontSets": 5.3
+        },
+        "inputs": 0
+      },
+      "idle": {
+        "frames": 432,
+        "fps": 144,
+        "p95": 7.1,
+        "max": 7.4,
+        "over33": 0,
+        "longTasks": 0,
+        "taskMsPerFrame": 0.65,
+        "calls": {
+          "draws": 368,
+          "glowDraws": 0,
+          "gradients": 0,
+          "setLineDash": 19.7,
+          "measureText": 5,
+          "fontSets": 2
+        },
+        "inputs": 0
+      },
+      "playing": {
+        "frames": 576,
+        "fps": 144,
+        "p95": 7.1,
+        "max": 7.5,
+        "over33": 0,
+        "longTasks": 0,
+        "taskMsPerFrame": 1.12,
+        "calls": {
+          "draws": 365.3,
+          "glowDraws": 0,
+          "gradients": 0,
+          "setLineDash": 20,
+          "measureText": 5,
+          "fontSets": 2
+        },
+        "inputs": 15
+      }
+    },
+    {
+      "game": "circuit-cross",
+      "vp": "mobile-390",
+      "skin": "retro",
+      "cpu": 4,
+      "intro": {
+        "frames": 173,
+        "fps": 144,
+        "p95": 7.1,
+        "max": 7.3,
+        "over33": 0,
+        "longTasks": 0,
+        "taskMsPerFrame": 3.09,
+        "calls": {
+          "draws": 372.5,
+          "glowDraws": 0,
+          "gradients": 0,
+          "setLineDash": 20.2,
+          "measureText": 9.9,
+          "fontSets": 5.3
+        },
+        "inputs": 0
+      },
+      "idle": {
+        "frames": 430,
+        "fps": 143.4,
+        "p95": 7.1,
+        "max": 14,
+        "over33": 0,
+        "longTasks": 0,
+        "taskMsPerFrame": 4.15,
+        "calls": {
+          "draws": 365.3,
+          "glowDraws": 0,
+          "gradients": 0,
+          "setLineDash": 19.3,
+          "measureText": 5,
+          "fontSets": 2
+        },
+        "inputs": 0
+      },
+      "playing": {
+        "frames": 523,
+        "fps": 130.8,
+        "p95": 13.9,
+        "max": 124.9,
+        "over33": 1,
+        "longTasks": 1,
+        "taskMsPerFrame": 6.53,
+        "calls": {
+          "draws": 365.9,
+          "glowDraws": 0,
+          "gradients": 0,
+          "setLineDash": 19.7,
+          "measureText": 5,
+          "fontSets": 2
+        },
+        "inputs": 12
+      }
+    },
+    {
+      "game": "circuit-cross",
+      "vp": "desktop-1440",
+      "skin": "classic",
+      "cpu": 1,
+      "intro": {
+        "frames": 173,
+        "fps": 144,
+        "p95": 7.1,
+        "max": 7.4,
+        "over33": 0,
+        "longTasks": 0,
+        "taskMsPerFrame": 0.76,
+        "calls": {
+          "draws": 248.4,
+          "glowDraws": 0,
+          "gradients": 0,
+          "setLineDash": 18.8,
+          "measureText": 9.9,
+          "fontSets": 5.3
+        },
+        "inputs": 0
+      },
+      "idle": {
+        "frames": 432,
+        "fps": 144,
+        "p95": 7.1,
+        "max": 7.3,
+        "over33": 0,
+        "longTasks": 0,
+        "taskMsPerFrame": 0.7,
+        "calls": {
+          "draws": 246.5,
+          "glowDraws": 0,
+          "gradients": 0,
+          "setLineDash": 19.4,
+          "measureText": 5,
+          "fontSets": 2
+        },
+        "inputs": 0
+      },
+      "playing": {
+        "frames": 576,
+        "fps": 144,
+        "p95": 7.1,
+        "max": 7.2,
+        "over33": 0,
+        "longTasks": 0,
+        "taskMsPerFrame": 0.73,
+        "calls": {
+          "draws": 245.2,
+          "glowDraws": 0,
+          "gradients": 0,
+          "setLineDash": 20,
+          "measureText": 5,
+          "fontSets": 2
+        },
+        "inputs": 17
+      }
+    },
+    {
+      "game": "circuit-cross",
+      "vp": "desktop-1440",
+      "skin": "classic",
+      "cpu": 4,
+      "intro": {
+        "frames": 173,
+        "fps": 144,
+        "p95": 7.1,
+        "max": 7.2,
+        "over33": 0,
+        "longTasks": 0,
+        "taskMsPerFrame": 4.01,
+        "calls": {
+          "draws": 244.1,
+          "glowDraws": 0,
+          "gradients": 0,
+          "setLineDash": 19.1,
+          "measureText": 10,
+          "fontSets": 5.3
+        },
+        "inputs": 0
+      },
+      "idle": {
+        "frames": 433,
+        "fps": 144,
+        "p95": 7.1,
+        "max": 7.2,
+        "over33": 0,
+        "longTasks": 0,
+        "taskMsPerFrame": 4.14,
+        "calls": {
+          "draws": 246.2,
+          "glowDraws": 0,
+          "gradients": 0,
+          "setLineDash": 20.1,
+          "measureText": 5,
+          "fontSets": 2
+        },
+        "inputs": 0
+      },
+      "playing": {
+        "frames": 575,
+        "fps": 143.5,
+        "p95": 7.1,
+        "max": 20.9,
+        "over33": 0,
+        "longTasks": 0,
+        "taskMsPerFrame": 4.62,
+        "calls": {
+          "draws": 245.2,
+          "glowDraws": 0,
+          "gradients": 0,
+          "setLineDash": 19.1,
+          "measureText": 5,
+          "fontSets": 2
+        },
+        "inputs": 16
+      }
+    },
+    {
+      "game": "circuit-cross",
+      "vp": "desktop-1440",
+      "skin": "neon",
+      "cpu": 1,
+      "intro": {
+        "frames": 173,
+        "fps": 144,
+        "p95": 7.1,
+        "max": 7.2,
+        "over33": 0,
+        "longTasks": 0,
+        "taskMsPerFrame": 0.82,
+        "calls": {
+          "draws": 248.6,
+          "glowDraws": 44.3,
+          "gradients": 2,
+          "setLineDash": 19.3,
+          "measureText": 9.9,
+          "fontSets": 5.3
+        },
+        "inputs": 0
+      },
+      "idle": {
+        "frames": 432,
+        "fps": 144,
+        "p95": 7.1,
+        "max": 7.3,
+        "over33": 0,
+        "longTasks": 0,
+        "taskMsPerFrame": 0.75,
+        "calls": {
+          "draws": 247.8,
+          "glowDraws": 42.8,
+          "gradients": 2,
+          "setLineDash": 19.8,
+          "measureText": 5,
+          "fontSets": 2
+        },
+        "inputs": 0
+      },
+      "playing": {
+        "frames": 576,
+        "fps": 144,
+        "p95": 7.1,
+        "max": 7.5,
+        "over33": 0,
+        "longTasks": 0,
+        "taskMsPerFrame": 0.76,
+        "calls": {
+          "draws": 244.5,
+          "glowDraws": 42.3,
+          "gradients": 2,
+          "setLineDash": 19.3,
+          "measureText": 5,
+          "fontSets": 2
+        },
+        "inputs": 17
+      }
+    },
+    {
+      "game": "circuit-cross",
+      "vp": "desktop-1440",
+      "skin": "neon",
+      "cpu": 4,
+      "intro": {
+        "frames": 173,
+        "fps": 144,
+        "p95": 7,
+        "max": 7.1,
+        "over33": 0,
+        "longTasks": 0,
+        "taskMsPerFrame": 4.2,
+        "calls": {
+          "draws": 255.9,
+          "glowDraws": 45.3,
+          "gradients": 2,
+          "setLineDash": 19.9,
+          "measureText": 10,
+          "fontSets": 5.4
+        },
+        "inputs": 0
+      },
+      "idle": {
+        "frames": 433,
+        "fps": 144,
+        "p95": 7.1,
+        "max": 7.2,
+        "over33": 0,
+        "longTasks": 0,
+        "taskMsPerFrame": 4.55,
+        "calls": {
+          "draws": 244.2,
+          "glowDraws": 42.2,
+          "gradients": 2,
+          "setLineDash": 19.8,
+          "measureText": 5,
+          "fontSets": 2
+        },
+        "inputs": 0
+      },
+      "playing": {
+        "frames": 576,
+        "fps": 143.8,
+        "p95": 7.1,
+        "max": 14,
+        "over33": 0,
+        "longTasks": 0,
+        "taskMsPerFrame": 4.76,
+        "calls": {
+          "draws": 244.6,
+          "glowDraws": 42.4,
+          "gradients": 2,
+          "setLineDash": 19.4,
+          "measureText": 5,
+          "fontSets": 2
+        },
+        "inputs": 16
+      }
+    },
+    {
+      "game": "circuit-cross",
+      "vp": "desktop-1440",
+      "skin": "retro",
+      "cpu": 1,
+      "intro": {
+        "frames": 173,
+        "fps": 144,
+        "p95": 7.1,
+        "max": 7.3,
+        "over33": 0,
+        "longTasks": 0,
+        "taskMsPerFrame": 0.79,
+        "calls": {
+          "draws": 364.5,
+          "glowDraws": 0,
+          "gradients": 0,
+          "setLineDash": 20.8,
+          "measureText": 9.9,
+          "fontSets": 5.3
+        },
+        "inputs": 0
+      },
+      "idle": {
+        "frames": 432,
+        "fps": 144,
+        "p95": 7.1,
+        "max": 7.5,
+        "over33": 0,
+        "longTasks": 0,
+        "taskMsPerFrame": 0.71,
+        "calls": {
+          "draws": 364.5,
+          "glowDraws": 0,
+          "gradients": 0,
+          "setLineDash": 20.1,
+          "measureText": 5,
+          "fontSets": 2
+        },
+        "inputs": 0
+      },
+      "playing": {
+        "frames": 576,
+        "fps": 144,
+        "p95": 7.1,
+        "max": 7.3,
+        "over33": 0,
+        "longTasks": 0,
+        "taskMsPerFrame": 0.74,
+        "calls": {
+          "draws": 367.4,
+          "glowDraws": 0,
+          "gradients": 0,
+          "setLineDash": 19.2,
+          "measureText": 5,
+          "fontSets": 2
+        },
+        "inputs": 17
+      }
+    },
+    {
+      "game": "circuit-cross",
+      "vp": "desktop-1440",
+      "skin": "retro",
+      "cpu": 4,
+      "intro": {
+        "frames": 173,
+        "fps": 144,
+        "p95": 7.1,
+        "max": 7.2,
+        "over33": 0,
+        "longTasks": 0,
+        "taskMsPerFrame": 4.02,
+        "calls": {
+          "draws": 373.7,
+          "glowDraws": 0,
+          "gradients": 0,
+          "setLineDash": 20.6,
+          "measureText": 9.9,
+          "fontSets": 5.3
+        },
+        "inputs": 0
+      },
+      "idle": {
+        "frames": 433,
+        "fps": 144,
+        "p95": 7.1,
+        "max": 7.5,
+        "over33": 0,
+        "longTasks": 0,
+        "taskMsPerFrame": 4.17,
+        "calls": {
+          "draws": 363.4,
+          "glowDraws": 0,
+          "gradients": 0,
+          "setLineDash": 19.8,
+          "measureText": 5,
+          "fontSets": 2
+        },
+        "inputs": 0
+      },
+      "playing": {
+        "frames": 577,
+        "fps": 144,
+        "p95": 7.1,
+        "max": 7.2,
+        "over33": 0,
+        "longTasks": 0,
+        "taskMsPerFrame": 4.37,
+        "calls": {
+          "draws": 366.6,
+          "glowDraws": 0,
+          "gradients": 0,
+          "setLineDash": 19.8,
+          "measureText": 5,
+          "fontSets": 2
+        },
+        "inputs": 16
+      }
+    },
+    {
+      "game": "neon-ascent",
+      "vp": "mobile-390",
+      "skin": "neon",
+      "cpu": 4,
+      "playing": {
+        "frames": 531,
+        "fps": 132.5,
+        "p95": 13.7,
+        "max": 48.7,
+        "over33": 3,
+        "longTasks": 0,
+        "taskMsPerFrame": 6.49,
+        "calls": {
+          "draws": 49.1,
+          "glowDraws": 8.2,
+          "gradients": 0.1,
+          "setLineDash": 1,
+          "measureText": 0.5,
+          "fontSets": 0.9
+        },
+        "inputs": 10
+      }
+    }
+  ],
+  "load": [
+    {
+      "route": "circuit-cross",
+      "run": 0,
+      "fcp": 960,
+      "lcp": 1212,
+      "cls": 0,
+      "tbt": 128,
+      "jsKB": 153,
+      "totalKB": 259
+    },
+    {
+      "route": "circuit-cross",
+      "run": 1,
+      "fcp": 932,
+      "lcp": 1184,
+      "cls": 0,
+      "tbt": 100,
+      "jsKB": 153,
+      "totalKB": 259
+    },
+    {
+      "route": "circuit-cross",
+      "run": 2,
+      "fcp": 956,
+      "lcp": 1208,
+      "cls": 0,
+      "tbt": 107,
+      "jsKB": 153,
+      "totalKB": 259
+    },
+    {
+      "route": "neon-ascent",
+      "run": 3,
+      "fcp": 952,
+      "lcp": 1196,
+      "cls": 0,
+      "tbt": 93,
+      "jsKB": 156,
+      "totalKB": 262
+    }
+  ]
+}

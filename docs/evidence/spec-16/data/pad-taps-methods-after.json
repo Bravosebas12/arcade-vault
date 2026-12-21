@@ -1,0 +1,162 @@
+[
+  {
+    "game": "circuit-cross",
+    "cpu": 1,
+    "mode": "locator",
+    "taps": 13,
+    "frames": 548,
+    "p95": 7.1,
+    "max": 76,
+    "over33": 4
+  },
+  {
+    "game": "circuit-cross",
+    "cpu": 1,
+    "mode": "coords",
+    "taps": 14,
+    "frames": 576,
+    "p95": 7.1,
+    "max": 7.2,
+    "over33": 0
+  },
+  {
+    "game": "circuit-cross",
+    "cpu": 1,
+    "mode": "coords-empty",
+    "taps": 15,
+    "frames": 576,
+    "p95": 7.1,
+    "max": 7.2,
+    "over33": 0
+  },
+  {
+    "game": "circuit-cross",
+    "cpu": 1,
+    "mode": "none",
+    "taps": 15,
+    "frames": 577,
+    "p95": 7.1,
+    "max": 7.2,
+    "over33": 0
+  },
+  {
+    "game": "circuit-cross",
+    "cpu": 4,
+    "mode": "locator",
+    "taps": 11,
+    "frames": 547,
+    "p95": 7.1,
+    "max": 34.7,
+    "over33": 1
+  },
+  {
+    "game": "circuit-cross",
+    "cpu": 4,
+    "mode": "coords",
+    "taps": 14,
+    "frames": 555,
+    "p95": 7.1,
+    "max": 41.7,
+    "over33": 1
+  },
+  {
+    "game": "circuit-cross",
+    "cpu": 4,
+    "mode": "coords-empty",
+    "taps": 14,
+    "frames": 576,
+    "p95": 7.1,
+    "max": 7.3,
+    "over33": 0
+  },
+  {
+    "game": "circuit-cross",
+    "cpu": 4,
+    "mode": "none",
+    "taps": 15,
+    "frames": 574,
+    "p95": 7.1,
+    "max": 14,
+    "over33": 0
+  },
+  {
+    "game": "neon-ascent",
+    "cpu": 1,
+    "mode": "locator",
+    "taps": 14,
+    "frames": 576,
+    "p95": 7.1,
+    "max": 8.3,
+    "over33": 0
+  },
+  {
+    "game": "neon-ascent",
+    "cpu": 1,
+    "mode": "coords",
+    "taps": 15,
+    "frames": 576,
+    "p95": 7.1,
+    "max": 7.3,
+    "over33": 0
+  },
+  {
+    "game": "neon-ascent",
+    "cpu": 1,
+    "mode": "coords-empty",
+    "taps": 15,
+    "frames": 576,
+    "p95": 7.1,
+    "max": 7.3,
+    "over33": 0
+  },
+  {
+    "game": "neon-ascent",
+    "cpu": 1,
+    "mode": "none",
+    "taps": 15,
+    "frames": 576,
+    "p95": 7.1,
+    "max": 7.2,
+    "over33": 0
+  },
+  {
+    "game": "neon-ascent",
+    "cpu": 4,
+    "mode": "locator",
+    "taps": 12,
+    "frames": 560,
+    "p95": 7.1,
+    "max": 41.6,
+    "over33": 1
+  },
+  {
+    "game": "neon-ascent",
+    "cpu": 4,
+    "mode": "coords",
+    "taps": 14,
+    "frames": 540,
+    "p95": 7.2,
+    "max": 34.8,
+    "over33": 1
+  },
+  {
+    "game": "neon-ascent",
+    "cpu": 4,
+    "mode": "coords-empty",
+    "taps": 14,
+    "frames": 576,
+    "p95": 7.1,
+    "max": 7.2,
+    "over33": 0
+  },
+  {
+    "game": "neon-ascent",
+    "cpu": 4,
+    "mode": "none",
+    "taps": 15,
+    "frames": 577,
+    "p95": 7.1,
+    "max": 7.1,
+    "over33": 0
+  }
+]

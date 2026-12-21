@@ -8,17 +8,17 @@ import { createRng } from "@/features/arcade/lib/rng";
 import { useGameLoop } from "@/features/arcade/lib/use-game-loop";
 import { useKeyDown } from "@/features/arcade/lib/use-keys";
 import { PAD_BUTTONS, type ArcadeCanvasProps, type GameStats, type PadPresses } from "@/features/arcade/model/arcade-game";
-import { closeCrossAudio, getCrossAudio, unlockCrossAudio } from "@/features/arcade/circuit-cross/components/cross-audio";
+import { closeCrossAudio, getCrossAudio, setCrossAudioPaused, unlockCrossAudio } from "@/features/arcade/circuit-cross/components/cross-audio";
 import { CrossSkinContext } from "@/features/arcade/circuit-cross/components/skin-context";
 import { H, SWIPE_MIN_PX, W, type Dir } from "@/features/arcade/circuit-cross/engine/constants";
-import { renderCross } from "@/features/arcade/circuit-cross/engine/render";
+import { createCrossRenderCache, renderCross, type RenderOptions } from "@/features/arcade/circuit-cross/engine/render";
 import { CROSS_SKINS, resolveCrossSkin, type CrossSkin, type CrossSkinId } from "@/features/arcade/circuit-cross/engine/skins";
 import {
+  advanceCross,
   createCrossState,
   crossStats,
   keyToDir,
   padToDir,
-  stepCross,
   swipeToDir,
   type CrossEvent,
   type CrossState,
@@ -33,7 +33,8 @@ type Run = {
   over: boolean;
 };
 
-const sameStats = (a: GameStats, b: GameStats) => a.score === b.score && a.lives === b.lives && a.level === b.level;
+/** Stats changed since the last notification (compared field by field: no object per frame). */
+const statsChanged = (state: CrossState, last: GameStats) => state.score !== last.score || state.lives !== last.lives || state.level !== last.level;
 
 /** Synthesized beep: frequency (Hz), duration (s), wave, volume, slide target and delay. */
 type Beep = [freq: number, dur: number, type?: OscillatorType, vol?: number, slideTo?: number | null, delay?: number];
@@ -70,22 +71,29 @@ type CircuitCrossCanvasProps = ArcadeCanvasProps & {
  * WebAudio beeps; obeys the container through ArcadeCanvasProps. P and Escape belong to the
  * container's pause.
  */
-export function CircuitCrossCanvas({ paused, runId, onStats, onGameOver, padPresses, skin: skinProp }: CircuitCrossCanvasProps) {
+export function CircuitCrossCanvas({ paused, runId, onStats, onGameOver, padPresses, padBus, skin: skinProp }: CircuitCrossCanvasProps) {
   const contextSkin = use(CrossSkinContext);
   const skin = skinProp ?? contextSkin;
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const runRef = useRef<Run | null>(null);
   /** Resolved skin (classic and neon follow the site tokens, read after mounting). */
   const skinRef = useRef<CrossSkin>(CROSS_SKINS[skin]);
+  /** Board, sprites, HUD and scanlines painted once (SPEC 16); emptied by renderCross when the skin, glow or text scale change. */
+  const cacheRef = useRef(createCrossRenderCache());
+  const renderOptsRef = useRef<RenderOptions>({ hudScale: 1, glowScale: 1, reducedMotion: false, paused: false });
   /** Enlarges the in-canvas texts when the canvas is displayed narrower than W. */
   const hudScaleRef = useRef(1);
   const coarseRef = useRef(false);
   const reducedMotionRef = useRef(false);
   const pausedRef = useRef(paused);
-  /** Directions since the last frame (keys, swipes and pad), consumed by the next step. */
-  const dirsRef = useRef<Dir[]>([]);
-  /** Latest pad counters received, and the ones already consumed (see PadPresses). */
+  /**
+   * Directions since the last frame (keys, swipes and pad), consumed by the next step. The input
+   * object is reused on every frame (SPEC 16): its array is emptied in place, never replaced.
+   */
+  const inputRef = useRef<{ dirs: Dir[] }>({ dirs: [] });
+  /** Pad counters from props (legacy `padPresses`) and the bus (SPEC 16), and the ones already consumed (see PadPresses). */
   const padRef = useRef<PadPresses>(EMPTY_PAD_PRESSES);
+  const padBusRef = useRef(padBus);
   const padSeenRef = useRef<PadPresses>(EMPTY_PAD_PRESSES);
   /** Start of the current drag on the canvas (CSS px). */
   const dragRef = useRef<{ id: number; x: number; y: number } | null>(null);
@@ -94,12 +102,13 @@ export function CircuitCrossCanvas({ paused, runId, onStats, onGameOver, padPres
     const ctx = canvasRef.current?.getContext("2d");
     if (!ctx) return;
     const s = skinRef.current;
-    renderCross(ctx, state, s, {
-      hudScale: hudScaleRef.current,
-      glowScale: coarseRef.current ? s.glowMobile : 1,
-      reducedMotion: reducedMotionRef.current,
-      paused: pausedRef.current,
-    });
+    // One options object, refreshed in place on each paint (no object per frame).
+    const opts = renderOptsRef.current;
+    opts.hudScale = hudScaleRef.current;
+    opts.glowScale = coarseRef.current ? s.glowMobile : 1;
+    opts.reducedMotion = reducedMotionRef.current;
+    opts.paused = pausedRef.current;
+    renderCross(ctx, state, s, opts, cacheRef.current);
   };
 
   const repaint = useEffectEvent(() => {
@@ -122,7 +131,7 @@ export function CircuitCrossCanvas({ paused, runId, onStats, onGameOver, padPres
       const dir = keyToDir(code);
       if (!dir) return;
       unlockCrossAudio();
-      dirsRef.current.push(dir);
+      inputRef.current.dirs.push(dir);
     },
     { ignoreRepeat: true },
   );
@@ -142,7 +151,7 @@ export function CircuitCrossCanvas({ paused, runId, onStats, onGameOver, padPres
     if (pausedRef.current) return;
     // Browsers count pointerup (not pointerdown) as the audio-unlocking gesture on touch screens.
     unlockCrossAudio();
-    dirsRef.current.push(swipeToDir(e.clientX - drag.x, e.clientY - drag.y, SWIPE_MIN_PX));
+    inputRef.current.dirs.push(swipeToDir(e.clientX - drag.x, e.clientY - drag.y, SWIPE_MIN_PX));
   };
   const onPointerCancel = () => {
     dragRef.current = null;
@@ -152,6 +161,11 @@ export function CircuitCrossCanvas({ paused, runId, onStats, onGameOver, padPres
   useEffect(() => {
     padRef.current = padPresses ?? EMPTY_PAD_PRESSES;
   }, [padPresses]);
+  useEffect(() => {
+    padBusRef.current = padBus;
+  }, [padBus]);
+  /** Latest pad counters: the bus when the player passes one, else the props. Never allocates. */
+  const readPad = () => padBusRef.current?.read() ?? padRef.current;
 
   // Follows the displayed width; repaints so a paused or finished game also updates its texts.
   const onResize = useEffectEvent((displayedWidth: number) => {
@@ -196,12 +210,13 @@ export function CircuitCrossCanvas({ paused, runId, onStats, onGameOver, padPres
   }, [skin]);
 
   // The loop is frozen while paused, so the dimmed board is painted (and removed) here. Input made
-  // while paused is dropped.
+  // while paused is dropped, and the beeps are suspended until play continues.
   useEffect(() => {
     pausedRef.current = paused;
-    dirsRef.current = [];
+    setCrossAudioPaused(paused);
+    inputRef.current.dirs.length = 0;
     dragRef.current = null;
-    padSeenRef.current = padRef.current;
+    padSeenRef.current = readPad();
     repaint();
   }, [paused]);
 
@@ -211,8 +226,8 @@ export function CircuitCrossCanvas({ paused, runId, onStats, onGameOver, padPres
     const state = createCrossState(rng);
     const stats = crossStats(state);
     runRef.current = { state, rng, stats, over: false };
-    dirsRef.current = [];
-    padSeenRef.current = padRef.current;
+    inputRef.current.dirs.length = 0;
+    padSeenRef.current = readPad();
     paint(state);
     onStats(stats);
   });
@@ -226,31 +241,30 @@ export function CircuitCrossCanvas({ paused, runId, onStats, onGameOver, padPres
     if (!run || run.over) return;
 
     // Pad presses since the last frame become directions.
-    const current = padRef.current;
+    const current = readPad();
     if (current !== padSeenRef.current) {
       const delta = padPressDelta(current, padSeenRef.current);
       padSeenRef.current = current;
       for (const button of PAD_BUTTONS) {
         const dir = padToDir(button);
-        for (let i = 0; dir && i < delta[button]; i++) dirsRef.current.push(dir);
+        for (let i = 0; dir && i < delta[button]; i++) inputRef.current.dirs.push(dir);
       }
     }
 
-    const dirs = dirsRef.current;
-    dirsRef.current = [];
-    run.state = stepCross(run.state, { dirs }, dt, run.rng);
+    // The canvas owns its state: advance it in place (SPEC 16), then empty the consumed directions.
+    advanceCross(run.state, inputRef.current, dt, run.rng);
+    inputRef.current.dirs.length = 0;
 
     paint(run.state);
     playSounds(run.state.events);
 
-    const stats = crossStats(run.state);
-    if (!sameStats(stats, run.stats)) {
-      run.stats = stats;
-      onStats(stats);
+    if (statsChanged(run.state, run.stats)) {
+      run.stats = crossStats(run.state);
+      onStats(run.stats);
     }
     if (run.state.phase === "gameover") {
       run.over = true;
-      onGameOver(stats);
+      onGameOver(run.stats);
     }
   }, paused);
 

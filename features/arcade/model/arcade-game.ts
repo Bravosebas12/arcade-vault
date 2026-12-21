@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import type { PadBus } from "@/features/arcade/lib/pad-bus";
 
 export type GameStats = {
   score: number;
@@ -34,10 +35,16 @@ export type ArcadeCanvasProps = {
   /** Called once per game, when it ends. */
   onGameOver: (stats: GameStats) => void;
   /**
-   * Optional (SPEC 10): virtual gamepad presses, only passed when the player shows a gamepad
-   * (`pad` prop of ArcadePlayer). Canvases that don't support it ignore it.
+   * Optional (SPEC 10): virtual gamepad presses as props. Kept for compatibility (SPECS 11–14);
+   * ArcadePlayer now passes `padBus` instead, so a press does not re-render the player.
    */
   padPresses?: PadPresses;
+  /**
+   * Optional (SPEC 16): virtual gamepad presses outside React state, only passed when the player
+   * shows a gamepad (`pad` prop of ArcadePlayer). Stable for the player's lifetime; the canvas
+   * calls `read()` in its loop and compares by identity. Canvases that don't support it ignore it.
+   */
+  padBus?: PadBus;
 };
 
 export type ArcadeCanvas = ComponentType<ArcadeCanvasProps>;
