@@ -16,7 +16,7 @@ Se diseña **desde cero**: no hay carpeta en `references/started-games/` (ya no 
 Relación con la plataforma:
 
 - **Catálogo:** hoy hay ARCADE ×2, PUZZLE ×1 y SHOOTER ×1. Este juego abre `PLATFORM`, que no existe: hace falta ampliar el `check` de `games.category`, el tipo `GameCategory` y `CATS`.
-- **Móvil:** es el primer juego diseñado para vertical y para un pulgar. Se juega entero tocando el canvas en cualquier punto; no hay botones virtuales encima del juego.
+- **Móvil:** es el primer juego diseñado para vertical y para un pulgar. Se juega entero tocando el canvas en cualquier punto, sin botones virtuales encima del juego; además, debajo de la pantalla hay un mando virtual (el bloque GAMEPAD del prototipo) que funciona en PC y en móvil, y la pantalla de juego no tiene barra de navegación.
 - **Leaderboard:** hoy no tiene fila en `games`. Este spec la añade (`sort_order` 5) en la misma entrega.
 - **Distinto de las variantes A y B:** A salta sola sobre plataformas y se dirige arrastrando el pulgar en horizontal; B carga el salto manteniendo y soltando. C no tiene plataformas que pisar (salvo repisas de descanso), no tiene control horizontal ni carga: un toque = un salto de pared, y el peligro viene de abajo y de las paredes.
 
@@ -47,8 +47,9 @@ Relación con la plataforma:
     - **una vida**: la tocan la marea, un dron o un tramo eléctrico encendido, o cae por el borde inferior → fase `dying` (1 s, la figura se deshace en chispas) → "GAME OVER" con la causa.
   - **Controles:**
     - **táctil:** tocar en cualquier parte del canvas = saltar (en el aire, el toque se guarda para el siguiente agarre). No hay arrastres, ni botones virtuales, ni zonas: se juega con un pulgar en vertical.
-    - **teclado:** Espacio, ↑ o W = saltar.
-    - **ratón:** clic en el canvas = saltar (mismo evento `pointerdown`).
+    - **mando virtual** (debajo de la pantalla, en PC y en móvil): ↑, A y B = saltar; ← y → = saltar si apuntan a la pared contraria; START = pausa; SELECT = colores (ver Pantalla de juego).
+    - **teclado:** Espacio, ↑ o W = saltar; ←/A y →/D = saltar si apuntan a la pared contraria.
+    - **ratón:** clic en el canvas o en el mando = saltar (mismo evento `pointerdown`).
     - P y Escape (pausa) y FIN son del contenedor (`ArcadePlayer`).
   - **Canvas:** 420×640 en vertical, con HUD interno de 36 px arriba ("PUNTOS 000000", "123 m" y "NV 01"), indicador de cadena "×N" junto a la figura, cartel de inicio "¡SUBE!" con la pista "TOCA O ESPACIO PARA SALTAR", cartel "NIVEL N" al subir de nivel y pantalla "GAME OVER" con la causa. Tres skins: `classic` (por defecto), `neon` y `retro`.
   - **Sonidos:** pitidos sintetizados con WebAudio (salto, agarre, orbe, nivel, muerte). Sin archivos de audio.
@@ -67,7 +68,9 @@ Relación con la plataforma:
 
 **Fuera de alcance (para specs futuros):**
 
-- El **sistema de skins** de la plataforma (selector en la UI, preferencia guardada, skins de los otros juegos). Este juego define sus tres skins como datos y las dibuja; mientras no exista ese sistema, la skin se elige solo con el parámetro `?skin=classic|neon|retro` de su propia ruta (ver Convenciones).
+- El **sistema de skins** de la plataforma (selector en la UI, preferencia guardada, skins de los otros juegos). Este juego define sus tres skins como datos y las dibuja; mientras no exista ese sistema, la skin se elige con el parámetro `?skin=classic|neon|retro` de su propia ruta y con el botón COLORES del HUD (ver Pantalla de juego y Convenciones).
+- Mandos físicos (API Gamepad del navegador) y vibración: el mando de este spec es solo virtual, en pantalla.
+- Mando virtual, modo inmersivo sin barra de navegación y botón REGRESAR AL ARCADE VAULT en los otros 4 juegos: las props son opcionales y quedan listas para que un spec de móvil los active.
 - Salto corto/largo según la duración del toque, deslizar para otras acciones, power-ups (escudo, imán), personajes o figuras desbloqueables.
 - Botón de silencio o volumen; vibración (`navigator.vibrate`).
 - Retos diarios con semilla compartida, fantasma del mejor intento.
@@ -311,6 +314,45 @@ Las tablas `scores`, los permisos y `submit_score` ya existen (SPEC 06) y no se 
 - `visibleCategories` muestra el chip PLATFORM sin cambios de código, porque ya filtra `CATS` por los juegos que existen.
 - `app/globals.css`: nueva regla `.cover-ascent` (y su `::after`) junto a las demás portadas: degradado vertical de `#1a0030` a `#0a0a18`, dos bandas laterales cian como paredes, una chispa verde a media altura y una franja magenta abajo como la marea. Es un añadido documentado al CSS portado, igual que la corrección de `.cover-snake`.
 
+### Pantalla de juego: mando virtual, HUD y barra de navegación
+
+Decidido el 2026-12-21. Este juego estrena una pantalla de juego "inmersiva" que funciona igual en PC y en móvil. Todo es opcional en `ArcadePlayer`: los otros 4 juegos no pasan las props nuevas y se ven y juegan igual que antes.
+
+**1. Sin barra de navegación.** En `/juegos/neon-ascent/jugar` no se renderiza el `Nav` (ni su `MobileMenu`): no se oculta con CSS ni deja hueco, simplemente no está. `shared/components/Nav.tsx` devuelve `null` cuando `usePathname()` está en una lista nueva `IMMERSIVE_PATHS` (`shared/lib/immersive-paths.ts`, hoy solo con esta ruta). El fondo de la app (capas de `layout.tsx`) y el pie se mantienen. Para salir hay dos botones en el HUD (punto 2).
+
+**2. HUD del reproductor.** Los botones de `hud-actions` quedan, en este orden:
+
+| Botón | Clase | Acción |
+| --- | --- | --- |
+| PAUSA / REANUDAR | `btn yellow` | igual que hoy (también P y Escape) |
+| COLORES: CLASSIC / NEON / RETRO | `btn cyan` | pasa a la skin siguiente (`classic` → `neon` → `retro` → `classic`) sin pausar ni reiniciar la partida |
+| ◂ REGRESAR AL ARCADE VAULT | `btn ghost` | vuelve al menú principal (`/`, la Home) con `leaveTo("/")`, que reinicia el estado del reproductor antes de navegar; la partida en curso se pierde sin pedir confirmación |
+| FIN | `btn magenta` | igual que hoy |
+| SALIR | `btn ghost` | igual que hoy (detalle del juego) |
+
+- `Hud` acepta props opcionales `skinLabel` + `onCycleSkin` y `onHome`; cada botón nuevo solo aparece si recibe su prop. En pantallas ≤ 620 px los botones van en una fila que puede pasar a dos, y el de regresar se acorta a "◂ ARCADE VAULT".
+- **Colores (skin):** el valor inicial sale de `?skin=` (ver Convenciones → Skin). Al cambiarla, `NeonAscentPlayer` actualiza la URL con `history.replaceState` (sin navegar ni volver a renderizar la ruta), así que recargar conserva la skin; no se guarda en `localStorage`. La preferencia global llega con el spec del sistema de skins.
+
+**3. Mando virtual (bloque GAMEPAD del prototipo).** Debajo del CRT se dibuja el mando con las clases que ya están portadas en `globals.css` (`.gp`, `.gp-body`, `.gp-dpad` con `.dp-up/down/left/right` y `.dp-hub`, `.gp-pill` START/SELECT, `.gp-actions` con `.ab.a` y `.ab.b`), en un componente compartido nuevo `features/player/components/Gamepad.tsx` que solo pinta y avisa de pulsaciones; cada juego decide qué hace cada botón.
+
+- **Separación:** 16 px entre el borde inferior del CRT y el mando (dentro del margen pedido de 10–20 px), con `margin-top: 16px` en el contenedor del mando; en móvil, la misma distancia hasta la fila de la cruceta.
+- **Asignación en NEON ASCENT** (una sola acción, saltar):
+
+| Botón | Acción |
+| --- | --- |
+| ↑ de la cruceta, A y B | saltar a la pared contraria (igual que tocar el canvas o Espacio) |
+| ← y → de la cruceta | saltar solo si la flecha apunta a la pared contraria (agarrada a la izquierda, → salta y ← no hace nada); en el aire, el toque se guarda en el búfer igual que un toque normal |
+| ↓ de la cruceta | sin función: se dibuja atenuado y con `aria-disabled` |
+| START | pausa / reanuda (igual que PAUSA) |
+| SELECT | colores: pasa a la skin siguiente (igual que COLORES) |
+
+  El teclado gana la misma regla de ←/→ (y A/D), además de Espacio, ↑ y W.
+- **Entrada:** cada botón usa `pointerdown` (con `preventDefault` y `touch-action: none` en todo el mando, para que no haya zoom ni desplazamiento ni retraso de clic), marca su estado `.on` mientras se pulsa y llama a `onPad(button)`. `ArcadePlayer` reenvía las pulsaciones al canvas por una prop opcional nueva del contrato, `padPresses` (contador por botón que el canvas consume en el siguiente fotograma, igual que los toques), así que el motor no cambia: un botón de salto suma un toque en `AscentInput.taps` y ←/→ envían `taps` solo si apuntan a la pared contraria. En pausa los botones de juego no hacen nada; START y SELECT sí funcionan.
+- **Aspecto:** el mando sigue a la skin: `classic` usa `.gp` tal cual (cian), `neon` usa `.gp-vapor` (magenta) y `retro` usa `.gp-cabinet` (ámbar). En `.gp-brand` dice "ARCADE VAULT ◆ NEON ASCENT".
+- **PC:** el mando se ve y funciona con el ratón (útil en portátiles táctiles), pero el ajuste del canvas a la ventana no lo tiene en cuenta: en 1280×720 puede quedar por debajo del borde y hay que desplazar para verlo, porque en PC el control principal es el teclado. Debajo del mando, una leyenda (`.gp-legend`) recuerda las teclas: "ESPACIO / ↑ / W SALTAR · ← → HACIA LA OTRA PARED · P PAUSA".
+- **Móvil (≤ 620 px, vertical):** se usa el diseño compacto del prototipo (`@media (max-width: 620px)`: cruceta de 144 px y botones A/B de 64 px) y, para ganar altura, se ocultan las tiras `.gp-top` y `.gp-bottom`, la fila START/SELECT (ya están en el HUD como PAUSA y COLORES) y la leyenda. El mando ocupa así unos 190 px de alto, y el ajuste del canvas sí lo descuenta (ver Convenciones → Ajuste en móvil), de modo que HUD, pantalla y mando caben sin desplazar la página.
+- **Accesibilidad:** cada botón es un `<button>` con `aria-label` ("Saltar", "Saltar a la izquierda", "Saltar a la derecha", "Pausa", "Cambiar colores"); el mando entero tiene `role="group"` y `aria-label="Mando"`. Con `prefers-reduced-motion` no hay animaciones en los LED ni en los anillos de A/B.
+
 ### Convenciones
 
 - `dt` en segundos, limitado a 0,05 por `use-game-loop`. Como un paso de 0,05 s mueve como mucho 27 px en horizontal y 35 px en vertical, el choque con paredes, repisas y drones se resuelve con subpasos de 1/120 s dentro de `stepAscent` para que nada se atraviese.
@@ -318,15 +360,15 @@ Las tablas `scores`, los permisos y `submit_score` ya existen (SPEC 06) y no se 
 - **Táctil y ratón:** `pointerdown` en el `<canvas>` suma un toque (multitáctil: cada dedo cuenta) y llama a `preventDefault`; el canvas lleva `touch-action: none` y `user-select: none` para que no haya zoom por doble toque, desplazamiento ni selección. En pausa los toques se ignoran. El botón PAUSA del HUD del contenedor está fuera del canvas.
 - **Ajuste en móvil (vertical):** con el ajuste actual de `arena-fit` (300 px reservados para la interfaz de escritorio y 24 px de marco del CRT por lado), a 390×844 el canvas se queda en unos 320×490 px, y en un iPhone con la barra de Safari visible (unos 660 px de alto útil) baja a unos 235×360. Por eso este juego activa un **modo compacto** solo suyo:
   - `ArcadePlayer` acepta `compact?: boolean` (por defecto `false`, así que los otros 4 juegos no cambian) y `NeonAscentPlayer` lo pasa a `true`.
-  - Con `compact`, en pantallas estrechas en vertical (`@media (max-width: 600px) and (orientation: portrait)`), el marco del CRT pasa de 24 a 6 px por lado y el espacio reservado para la interfaz baja de 300 a 200 px, de modo que la pantalla ocupa todo el ancho disponible y el alto que deje la interfaz, sin pasar nunca de 420×640. Como `arcadeArenaFit` devuelve estilos en línea, la media query va en una clase nueva de `globals.css` (por ejemplo `.av-arena-compact`) que lee el tamaño del juego desde variables CSS (`--arena-w`, `--arena-h`); `fitArenaScreen` recibe la misma opción para que su test cubra las dos fórmulas.
-  - Objetivo a 390×844: pantalla de al menos 370 px de ancho (≈ 370×564). Con 660 px de alto útil, al menos 300×457.
+  - Con `compact`, en pantallas estrechas en vertical (`@media (max-width: 620px) and (orientation: portrait)`, el mismo corte que el mando compacto), el marco del CRT pasa de 24 a 6 px por lado y el espacio reservado se calcula para esta pantalla sin barra de navegación: HUD compacto (unos 110 px) + separación de 16 px + mando compacto (unos 190 px) + márgenes (unos 20 px), en total **unos 336 px**, en lugar de los 300 px de escritorio que no incluían el mando. La pantalla ocupa todo el ancho disponible y el alto que quede, sin pasar nunca de 420×640. Como `arcadeArenaFit` devuelve estilos en línea, la media query va en una clase nueva de `globals.css` (por ejemplo `.av-arena-compact`) que lee el tamaño del juego desde variables CSS (`--arena-w`, `--arena-h`); `fitArenaScreen` recibe la misma opción para que su test cubra las dos fórmulas.
+  - Objetivo a 390×844: HUD, pantalla y mando visibles a la vez sin desplazar, con la pantalla de al menos 330 px de ancho (≈ 330×503). Con 660 px de alto útil (Safari con barra), la pantalla baja a unos 210×324: se acepta, porque tocar el canvas sigue funcionando y el mando queda a mano; la pregunta abierta 7 recoge la opción de ocultar el mando para ganar pantalla.
   - El texto del HUD del canvas sigue escalado con `hud-scale`, así que se lee al tamaño reducido.
   - **Móvil en horizontal:** en un pozo vertical el canvas quedaría diminuto, así que, con `pointer: coarse` y orientación horizontal, se muestra encima del CRT el aviso "GIRA EL MÓVIL" (texto `--pixel`, sin bloquear la pausa) y el juego se pausa solo mientras dure; al volver a vertical, el jugador reanuda con el botón de pausa. En escritorio no hay aviso.
   - La página no se desplaza ni hace zoom al tocar el canvas (`touch-action: none` en el canvas), pero sí se puede desplazar tocando fuera de él.
-- **Teclado:** `useKeyDown` (pulsaciones sueltas, sin autorrepetición: se ignora `event.repeat`). Espacio, ↑ y W suman un toque. P y Escape son del contenedor; las flechas y Espacio no desplazan la página.
+- **Teclado:** `useKeyDown` (pulsaciones sueltas, sin autorrepetición: se ignora `event.repeat`). Espacio, ↑ y W suman un toque; ←/A y →/D suman un toque solo si apuntan a la pared contraria (ver Mando virtual). P y Escape son del contenedor; las flechas y Espacio no desplazan la página.
 - **Sonido:** el `AudioContext` se crea con el primer toque o tecla, se cierra al desmontar y no suena nada en pausa.
 - **Textos del canvas:** "PUNTOS", "m", "NV", "×N", "¡SUBE!", "TOCA O ESPACIO PARA SALTAR", "NIVEL N", "GAME OVER" y la causa ("TE ALCANZÓ EL LÁSER", "ELECTROCUTADO", "DERRIBADO POR UN DRON", "CAÍSTE AL VACÍO"), escalados con `hud-scale`. No hay pantalla de título, pausa propia ni reintento.
-- **Skin:** `NeonAscentCanvas` acepta `skin?: AscentSkinId` (por defecto `"classic"`). `NeonAscentPlayer` lee `?skin=` de `window.location.search` en un efecto tras montar (sin `useSearchParams`, para no sacar la ruta del prerenderizado ni necesitar `<Suspense>`), lo valida con `isAscentSkinId` y lo pasa al canvas; un valor ausente o desconocido cae a `classic`. No se guarda nada ni hay interfaz: el selector y la preferencia llegan con el spec del sistema de skins. Ejemplos: `/juegos/neon-ascent/jugar?skin=neon`, `/juegos/neon-ascent/jugar?skin=retro`.
+- **Skin:** `NeonAscentCanvas` acepta `skin?: AscentSkinId` (por defecto `"classic"`). `NeonAscentPlayer` lee `?skin=` de `window.location.search` en un efecto tras montar (sin `useSearchParams`, para no sacar la ruta del prerenderizado ni necesitar `<Suspense>`), lo valida con `isAscentSkinId` y lo pasa al canvas; un valor ausente o desconocido cae a `classic`. Después se cambia con el botón COLORES del HUD o con SELECT del mando (ver Pantalla de juego), que actualizan `?skin=` con `history.replaceState`. No se guarda en `localStorage`: la preferencia global llega con el spec del sistema de skins. Ejemplos: `/juegos/neon-ascent/jugar?skin=neon`, `/juegos/neon-ascent/jugar?skin=retro`.
 
 ---
 
@@ -339,7 +381,12 @@ features/games/lib/*.test.ts                   # catálogo con 5 juegos; chips T
 app/globals.css                                # + .cover-ascent y .av-arena-compact (modo compacto en móvil vertical)
 features/arcade/playable.ts                    # + "neon-ascent"
 features/arcade/lib/arena-fit.ts (+ test)         # opción compact en fitArenaScreen
-features/arcade/components/ArcadePlayer.tsx    # prop compact (false por defecto) y aviso "GIRA EL MÓVIL"
+features/arcade/components/ArcadePlayer.tsx    # props opcionales compact, pad, skin y home; aviso "GIRA EL MÓVIL"
+features/arcade/model/arcade-game.ts           # prop opcional padPresses en el contrato del canvas
+features/player/components/Hud.tsx             # botones opcionales COLORES y REGRESAR AL ARCADE VAULT
+features/player/components/Gamepad.tsx         # mando virtual con las clases .gp del prototipo (solo UI)
+shared/lib/immersive-paths.ts (+ test)         # rutas sin barra de navegación (hoy solo /juegos/neon-ascent/jugar)
+shared/components/Nav.tsx                      # no se renderiza en IMMERSIVE_PATHS
 app/juegos/neon-ascent/jugar/page.tsx          # <NeonAscentPlayer game={getGameById("neon-ascent")} />
 features/arcade/neon-ascent/
   engine/constants.ts
@@ -392,6 +439,12 @@ docs/evidence/spec-10/                         # capturas revisadas + README
    - Crear `render.ts` (recibe estado, skin y paleta), `NeonAscentCanvas.tsx` y `NeonAscentPlayer.tsx` (`arena` 420×640).
    - El canvas acumula toques (`pointerdown` y teclado) hasta el siguiente fotograma, reproduce `events` con WebAudio y notifica `onStats` solo cuando cambian puntuación o nivel, y `onGameOver` una vez.
    - Prueba manual: se juega tocando en un móvil real (o emulación táctil) y con Espacio/↑/W; los dos HUD coinciden; con `?skin=neon` y `?skin=retro`, las tres skins se ven bien. Desde un móvil real en la misma Wi-Fi: `npm run dev -- -H 0.0.0.0` y abrir `http://<IP del PC>:3000/juegos/neon-ascent/jugar`, con esa IP en `DEV_ALLOWED_ORIGINS` de `.env.local` (ver `.env.example`).
+3b. **Pantalla de juego: barra de navegación, HUD y mando (test primero donde hay lógica).**
+   - `immersive-paths.ts` con su test (`isImmersivePath("/juegos/neon-ascent/jugar") === true`; `"/"`, `"/biblioteca"` y las rutas de los otros juegos, `false`) y `Nav` que devuelve `null` en esas rutas.
+   - `Hud` con los botones opcionales COLORES y ◂ REGRESAR AL ARCADE VAULT; `ArcadePlayer` con las props opcionales `compact`, `pad`, `skin` y `home`, y `padPresses` en el contrato del canvas. Los tests existentes de `play-state` y de los otros juegos siguen pasando sin cambios.
+   - `Gamepad.tsx` con las clases `.gp` ya portadas, 16 px bajo el CRT, tema según la skin y diseño compacto en ≤ 620 px.
+   - En `NeonAscentCanvas`, la regla de ←/→ hacia la pared contraria, probada en el motor como función pura (`padToTaps(button, player)`).
+   - Prueba manual: en PC con ratón y teclado; en un móvil real por la Wi-Fi (`DEV_ALLOWED_ORIGINS`) que el mando no hace zoom ni desplaza y que HUD, pantalla y mando caben a la vez.
 4. **Leaderboard.** Comprobar el nombre de la restricción, crear la migración `add_platform_category_and_neon_ascent_game` con los textos copiados de `catalog.ts`, aplicarla con `npx supabase db push --linked --yes`, ejecutar `npm run db:types` y revisar los asesores.
 5. **Verificación con Playwright** a 1440×900, 1280×720 y 390×844 (con `hasTouch`), del juego y del leaderboard, con cada captura revisada y versionada en `docs/evidence/spec-10/` (incluidas las tres skins). Borrar las filas de prueba de `scores` al terminar.
 6. **Documentación.** Actualizar `CLAUDE.md` (Project state, rutas, tabla **Implemented games** con `neon-ascent`, PLATFORM, 1000000, 420×640) y `references/implemented-games/Implement Games.md`; marcar NEON ASCENT en `references/to-do/TODO.md`.
@@ -417,7 +470,10 @@ docs/evidence/spec-10/                         # capturas revisadas + README
 - [ ] JUGAR DE NUEVO empieza en la base con puntuación 0 y nivel 1.
 - [ ] Las skins `classic`, `neon` y `retro` se dibujan sin errores y con las mismas hitboxes (capturas de las tres).
 - [ ] Hay un solo bucle de animación, también al salir y volver; el canvas cabe a 1440×900 y 1280×720 y se ve entero y legible a 390×844 en vertical.
-- [ ] A 390×844 en vertical, con el modo compacto, la pantalla del juego mide al menos 370 px de ancho y se ve entera sin desplazar la página; los otros 4 juegos se ven igual que antes. Con el móvil en horizontal aparece "GIRA EL MÓVIL" y el juego queda en pausa.
+- [ ] En `/juegos/neon-ascent/jugar` no hay barra de navegación (ni en escritorio ni en móvil, y sin hueco donde estaba); en el resto de páginas sigue igual.
+- [ ] El HUD muestra PAUSA, COLORES, ◂ REGRESAR AL ARCADE VAULT, FIN y SALIR. COLORES cambia la skin al momento sin pausar ni reiniciar y la deja en `?skin=`; REGRESAR AL ARCADE VAULT lleva a la Home y, al volver al juego, empieza una partida nueva.
+- [ ] Debajo del CRT, separado 16 px, está el mando: ↑, A y B saltan; ← y → saltan solo hacia la pared contraria; ↓ está atenuado; START pausa y SELECT cambia los colores. Funciona con el ratón en PC y con el dedo en móvil (sin zoom ni desplazamiento al pulsar), y su color sigue a la skin.
+- [ ] A 390×844 en vertical, con el modo compacto, HUD, pantalla (al menos 330 px de ancho) y mando se ven a la vez sin desplazar la página; los otros 4 juegos se ven igual que antes. Con el móvil en horizontal aparece "GIRA EL MÓVIL" y el juego queda en pausa.
 - [ ] La consola no muestra errores y ningún recurso, nombre ni texto viene de un juego o marca existente.
 
 **Leaderboard:**
@@ -437,14 +493,16 @@ docs/evidence/spec-10/                         # capturas revisadas + README
 - **Sí:** categoría y fila del juego en **una sola migración**: la categoría solo existe para este juego y así se aplica o falla junta.
 - **Sí:** una sola acción pura (tocar = saltar a la otra pared), **sin rebote en el aire** (decidido el 2026-12-21); a cambio hay más repisas (30 % de los tramos normales, nunca más de 4 tramos sin una y una garantizada frente a cada tramo eléctrico). Es la variante C: se entiende en 10 s, se juega con un pulgar en vertical y no hay botones encima del juego. La profundidad viene del **momento** del salto (deslizarse para elegir dónde aterrizar, esperar en una repisa a que se apague la electricidad, encadenar saltos rápidos).
 - **No:** salto corto/largo por duración del toque ni gestos de deslizar. Añaden ambigüedad en táctil (un toque largo se confunde con uno lento) y solapan con la variante B (salto cargado).
-- **No:** control horizontal ni arrastre del pulgar. Es la variante A.
+- **No:** control horizontal ni arrastre del pulgar. Es la variante A. Las flechas ← y → del mando y del teclado no mueven en horizontal: solo son otra forma de pedir el mismo salto.
+- **Sí:** mando virtual debajo de la pantalla y no encima (decidido el 2026-12-21): no tapa el juego, reutiliza el bloque GAMEPAD que ya está portado y da el mismo control en PC y en móvil. Tocar el canvas sigue funcionando, así que el mando es una ayuda, no una obligación.
+- **Sí:** pantalla de juego sin barra de navegación y con botón REGRESAR AL ARCADE VAULT (a la Home) en el HUD (decidido el 2026-12-21), solo en este juego por ahora.
 - **Sí:** una vida y `lives: null` en `GameStats` (el HUD del Reproductor no muestra vidas), como pide el TODO.
 - **Sí:** puntuación = metros de altura máxima + orbes + cadena. La cadena premia la habilidad (saltar rápido sube más deprisa que la marea) sin dominar sobre la altura.
 - **Sí:** `max_score` 1000000: techo generoso (≈ 3 h de juego perfecto) que rechaza valores absurdos, como en METEOR STORM y NEON SNAKE.
 - **Sí:** generador con reglas que no dependen del tiempo (la electricidad no cuenta como agarre) y un BFS en los tests: es el riesgo clave del TODO.
 - **Sí:** la marea arrastrada por la cámara (`TIDE_LAG`). Evita partidas en las que la marea queda tan lejos que deja de presionar.
 - **Sí:** subpasos de 1/120 s en el motor para que `dt = 0,05` no atraviese paredes ni drones.
-- **Sí:** tres skins como datos del juego y `classic` por defecto, elegibles con `?skin=classic|neon|retro` en la ruta del juego (decidido el 2026-12-21); sin selector en la interfaz hasta que exista el sistema de skins de la plataforma.
+- **Sí:** tres skins como datos del juego y `classic` por defecto, elegibles con `?skin=classic|neon|retro` en la ruta del juego y con el botón COLORES del HUD o SELECT del mando (decidido el 2026-12-21); sin preferencia guardada hasta que exista el sistema de skins de la plataforma.
 - **Sí:** color `magenta` y valores de relleno del catálogo (`best` 3600, `plays` "1.2K") como los demás juegos (decidido el 2026-12-21).
 - **Sí:** portada nueva `.cover-ascent` en `globals.css`, añadido documentado al CSS portado (ninguna portada existente representa un pozo).
 - **Sí:** sonidos con WebAudio y `events` del motor, como NEON SNAKE.
@@ -466,7 +524,9 @@ docs/evidence/spec-10/                         # capturas revisadas + README
 | `dt` grande hace atravesar paredes, repisas o drones. | `dt` limitado a 0,05 y subpasos de 1/120 s, con test. |
 | El nombre de la restricción `check` no es `games_category_check`. | Consultarlo en `pg_constraint` antes de escribir la migración. |
 | `max_score` arbitrario deja pasar puntuaciones infladas por debajo del techo. | Es la misma defensa que en los otros juegos; el antitrampas fuerte queda fuera de alcance. |
-| Las skins `neon` y `retro` no se pueden ver sin selector. | Parámetro `?skin=neon` o `?skin=retro` en la ruta del juego, que también sirve para las capturas; el selector llega con el spec del sistema de skins. |
+| Cambios en piezas compartidas (`ArcadePlayer`, `Hud`, `Nav`, contrato del canvas) rompen los otros 4 juegos. | Todas las props nuevas son opcionales y los demás juegos no las pasan; los tests existentes siguen pasando y la verificación compara los otros juegos antes y después. |
+| Con el mando, la pantalla del juego queda pequeña en móviles bajos (unos 210×324 con la barra de Safari). | Mando compacto sin tiras ni START/SELECT, sin barra de navegación, y tocar el canvas sigue funcionando; la pregunta abierta 7 permite ocultar el mando. |
+| El dedo pulsa el mando y la página hace zoom o se desplaza. | `pointerdown` con `preventDefault` y `touch-action: none` en el mando; criterio a 390×844 con `hasTouch`. |
 
 ---
 
@@ -485,10 +545,11 @@ Cada uno de estos puntos, si llega, irá en su propio spec.
 ## Preguntas abiertas
 
 1. ~~**Variante:**~~ **Decidido (2026-12-21):** se elige la variante C (salto de pared) sin mezclar con A ni B. Las variantes descartadas quedan como referencia en `specs/game-jam/`.
-2. ~~**Skins sin selector:**~~ **Decidido (2026-12-21):** las tres skins (`classic`, `neon`, `retro`) se eligen con `?skin=` en la ruta del juego, leído en un efecto de `NeonAscentPlayer` y validado con `isAscentSkinId`; el selector y la preferencia llegan con el spec del sistema de skins.
+2. ~~**Skins sin selector:**~~ **Decidido (2026-12-21):** las tres skins (`classic`, `neon`, `retro`) se eligen con `?skin=` en la ruta del juego, leído en un efecto de `NeonAscentPlayer` y validado con `isAscentSkinId`, y se cambian con el botón COLORES del HUD o SELECT del mando; la preferencia guardada llega con el spec del sistema de skins.
 3. ~~**Color y portada:**~~ **Decidido (2026-12-21):** `magenta` y la portada nueva `.cover-ascent`.
 4. ~~**Valores simulados del catálogo:**~~ **Decidido (2026-12-21):** se mantienen `best` 3600 y `plays` "1.2K", de relleno como en los demás juegos, hasta que el catálogo se cargue solo desde Supabase.
 
-No quedan preguntas abiertas: el spec está listo para revisión y aprobación.
+7. **Ocultar el mando:** ¿se añade un botón "MANDO" en el HUD para ocultarlo y dar todo el alto a la pantalla (útil en móviles bajos, porque tocar el canvas ya basta), o el mando está siempre visible? Propuesta: siempre visible en esta versión.
+8. **Salir a mitad de partida:** REGRESAR AL ARCADE VAULT y SALIR pierden la partida en curso sin preguntar (como hoy SALIR). ¿Se pide confirmación si la puntuación es mayor que 0? Y con el botón nuevo, ¿se mantiene SALIR (al detalle del juego) o se quita para dejar menos botones en móvil? Propuesta: sin confirmación y mantener SALIR.
 5. ~~**Dificultad:**~~ **Decidido (2026-12-21):** curva suave, con la marea a `min(40 + 7 × (L − 1), 140)` px/s, menos densidad de peligros y drones más lentos, para partidas de 3 a 5 minutos de un jugador medio.
 6. ~~**Rebote en el aire:**~~ **Decidido (2026-12-21):** sin rebote; una sola acción, compensada con más repisas (reglas 5b y 5c del generador).
