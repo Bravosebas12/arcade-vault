@@ -1,6 +1,6 @@
 # SPEC 16 — Rendimiento de CIRCUIT CROSS y del mando virtual
 
-> **Estado:** Borrador
+> **Estado:** Aprobado
 > **Depende de:** SPEC 10, SPEC 15
 > **Fecha:** 2026-12-21
 > **Objetivo:** Quitar de CIRCUIT CROSS los antipatrones de rendimiento que SPEC 10 ya resolvió, y el re-render completo del reproductor en cada pulsación del mando virtual, sin cambiar cómo se ve ni cómo se juega.
