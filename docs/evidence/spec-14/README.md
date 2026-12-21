@@ -69,3 +69,7 @@ Medidas completas en `measurements/` (`mobile-390-flow.json`, `other-viewports.j
 - Latencia del mando en el mapa 5 o superior (14 a 16 celdas por segundo): que los giros no lleguen tarde con el búfer de 2.
 - Deslizar desde el borde de la pantalla en iOS ("atrás" del sistema) y la sensación del umbral de 24 px.
 - Girar el móvil de verdad (no emulado) con el modal abierto y en plena partida.
+
+## Integración con SPEC 16 (`PadBus`)
+
+Esta evidencia se capturó antes de rebasar sobre `main`, que ya traía SPEC 16: el reproductor pasa las pulsaciones por un `PadBus` fuera del estado de React en vez de la prop `padPresses`. Al rebasar, los botones mantenidos de SPEC 11 se movieron al mismo bus (`hold` / `releaseAll` / `held()`; ya no hay prop `padHeld`), y el canvas de NEON SNAKE lee `padBus.read()` en su bucle (cada pulsación es un giro; no usa los botones mantenidos), así que el mando no vuelve a renderizar el reproductor. Se repitieron los scripts de Playwright contra la build integrada (SPECs 11–14 + 16, 2026-12-21) con los mismos resultados funcionales; solo cambian valores que dependen del azar (piezas, puntuación de la partida automática).

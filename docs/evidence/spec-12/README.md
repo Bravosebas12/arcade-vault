@@ -81,3 +81,7 @@ Las medidas en bruto están en `measurements/falling-blocks-results.json` (pasad
 - [ ] Jugar una partida en un móvil real por la Wi-Fi (`npm run dev -- -H 0.0.0.0`, `DEV_ALLOWED_ORIGINS`) y ajustar `PAD_REPEAT` si 0,17 / 0,05 s (←/→) y 0,10 / 0,05 s (↓) se sienten lentos o nerviosos.
 - [ ] Comprobar en iOS Safari y en Android Chrome que ningún botón se queda pegado al recibir una notificación o cambiar de app, y que el doble toque no hace zoom.
 - [ ] Comprobar el aviso "GIRA EL MÓVIL" girando un teléfono de verdad.
+
+## Integración con SPEC 16 (`PadBus`)
+
+Esta evidencia se capturó antes de rebasar sobre `main`, que ya traía SPEC 16: el reproductor pasa las pulsaciones por un `PadBus` fuera del estado de React en vez de la prop `padPresses`. Al rebasar, los botones mantenidos de SPEC 11 se movieron al mismo bus (`hold` / `releaseAll` / `held()`; ya no hay prop `padHeld`), y el canvas de este juego lee `padBus.read()` y `padBus.held()` en su bucle, así que mantener o soltar un botón tampoco vuelve a renderizar el reproductor. Se repitieron los scripts de Playwright contra la build integrada (SPECs 11–14 + 16, 2026-12-21) con los mismos resultados funcionales; solo cambian valores que dependen del azar (piezas, puntuación de la partida automática).

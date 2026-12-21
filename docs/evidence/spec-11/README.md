@@ -64,3 +64,7 @@ Botones del HUD compacto: 174 × 44 px (159 × 44 a 360 px), 8 px de separación
 
 - **`arena-fit.test.ts`, caso 292×568:** el spec preveía 285,33 × 214, pero ese cálculo olvidaba el alto mínimo de 240 px de `fitArenaScreen` (568 − 354 = 214 < 240). Con la fórmula real el ajuste por alto da 320 px de ancho y limita el ancho disponible: **292 × 219**. El test usa ese valor; la fórmula no cambia.
 - **Mando en escritorio:** como aceptó SPEC 10, el mando empieza dentro de la pantalla (y = 870) y su cuerpo queda bajo el pliegue; para la prueba con ratón se desplaza la página hasta el mando.
+
+## Integración con SPEC 16 (`PadBus`)
+
+Esta evidencia se capturó antes de rebasar sobre `main`, que ya traía SPEC 16: el reproductor pasa las pulsaciones por un `PadBus` fuera del estado de React en vez de la prop `padPresses`. Al rebasar, los botones mantenidos de SPEC 11 se movieron al mismo bus (`hold` / `releaseAll` / `held()`; ya no hay prop `padHeld`), y el canvas de este juego lee `padBus.read()` y `padBus.held()` en su bucle, así que mantener o soltar un botón tampoco vuelve a renderizar el reproductor. Se repitieron los scripts de Playwright contra la build integrada (SPECs 11–14 + 16, 2026-12-21) con los mismos resultados funcionales; solo cambian valores que dependen del azar (piezas, puntuación de la partida automática).

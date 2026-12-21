@@ -14,9 +14,10 @@ Pendientes del proyecto y decisiones que guían a los agentes (`.claude/agents/`
 - [ ] Probar `/game-jam juego sobre café`.
 
 ## Móvil (prioridad 2)
-- [ ] Controles táctiles para `asteroids` (METEOR STORM): hoy solo teclado.
+- [x] Controles táctiles para `asteroids` (METEOR STORM): mando virtual con botones mantenidos y pantalla inmersiva (SPEC 11, `docs/evidence/spec-11/`).
 - [x] Controles táctiles para `falling-blocks` (FALLING BLOCKS): mando virtual con autorrepetición y pantalla inmersiva (SPEC 12, `docs/evidence/spec-12/`).
-- [ ] Controles táctiles para `snake` (NEON SNAKE): hoy solo teclado.
+- [x] Controles táctiles para `brick-breaker` (BRICK BREAKER): mando virtual y arrastre con captura del puntero (SPEC 13, `docs/evidence/spec-13/`).
+- [x] Controles táctiles para `snake` (NEON SNAKE): mando virtual y deslizamientos (SPEC 14, `docs/evidence/spec-14/`).
 - [ ] Primera auditoría móvil con `@mobile-porter` (390 px y horizontal) de todo el sitio. Ya hecha solo para la pantalla de NEON ASCENT (`docs/evidence/spec-10/`, PR #30); de ella salieron el arreglo del modal de GAME OVER (PR #32) y este pendiente:
   - [ ] La barra de navegación (`.av-nav`) se desplaza 6 px en horizontal a 390 px en las demás páginas.
 - [x] Probar en un móvil real desde la misma Wi-Fi (`DEV_ALLOWED_ORIGINS`, PR #29; guía en `README.md` y captura en `docs/evidence/spec-10/player/real-device/`, PR #31).

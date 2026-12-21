@@ -78,3 +78,7 @@ La posición de la pala se lee de los píxeles del canvas (`getImageData` en la 
 - Legibilidad de la pelota (≈ 7 px) a 362 px de ancho.
 - Llamada entrante / cambio de app con un botón mantenido (la liberación por `blur` / `visibilitychange` está implementada en SPEC 11, pero no se puede reproducir aquí).
 - NEON ASCENT jugado de nuevo a mano (cruceta, A/B, START, COLORES).
+
+## Integración con SPEC 16 (`PadBus`)
+
+Esta evidencia se capturó antes de rebasar sobre `main`, que ya traía SPEC 16: el reproductor pasa las pulsaciones por un `PadBus` fuera del estado de React en vez de la prop `padPresses`. Al rebasar, los botones mantenidos de SPEC 11 se movieron al mismo bus (`hold` / `releaseAll` / `held()`; ya no hay prop `padHeld`), y el canvas de este juego lee `padBus.read()` y `padBus.held()` en su bucle, así que mantener o soltar un botón tampoco vuelve a renderizar el reproductor. Se repitieron los scripts de Playwright contra la build integrada (SPECs 11–14 + 16, 2026-12-21) con los mismos resultados funcionales; solo cambian valores que dependen del azar (piezas, puntuación de la partida automática).
