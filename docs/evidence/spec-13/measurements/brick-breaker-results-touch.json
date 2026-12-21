@@ -1,0 +1,87 @@
+{
+  "mobile-390": {
+    "noGesturesDuringDrag": {
+      "scrollY": 0,
+      "scale": 1,
+      "selection": ""
+    },
+    "drag": {
+      "samples": [
+        {
+          "fingerX": 122.6,
+          "expected": 240,
+          "paddle": 239.5,
+          "errorPctOfWidth": 0.0625
+        },
+        {
+          "fingerX": 68.3,
+          "expected": 120,
+          "paddle": 119.5,
+          "errorPctOfWidth": 0.0625
+        },
+        {
+          "fingerX": 267.4,
+          "expected": 559.9999999999999,
+          "paddle": 560.5,
+          "errorPctOfWidth": 0.06250000000001421
+        },
+        {
+          "fingerX": 339.8,
+          "expected": 720,
+          "paddle": 720.5,
+          "errorPctOfWidth": 0.0625
+        }
+      ],
+      "outLeft": 40.5,
+      "outRight": 759.5,
+      "outBelowMid": 320.5,
+      "expectedOutBelowMid": 320.00000000000006
+    },
+    "holdLeft": {
+      "startX": 759.5,
+      "at1s": 354.5,
+      "heldMs": 1017,
+      "moved": 405,
+      "heldOn": true,
+      "releasedOn": false,
+      "afterRelease": 351.5,
+      "afterRelease400": 351.5
+    },
+    "slideOff": {
+      "onWhileOutside": true,
+      "onAfterLift": false,
+      "paddleAfterLift": 231.5,
+      "paddle400msLater": 231.5
+    },
+    "pauseHold": {
+      "labelPaused": "REANUDAR",
+      "before": 231.5,
+      "afterHoldPaused": 231.5,
+      "afterResumeStillHeld": 395.5,
+      "labelAfterResume": "PAUSA"
+    },
+    "disabledAttrs": {
+      "dp-up": "true",
+      "dp-down": "true",
+      "ab.a": "true",
+      "ab.b": "true",
+      "dp-left": null,
+      "dp-right": null
+    },
+    "gameOver": {
+      "modal": 1,
+      "seconds": 7.694,
+      "landscapeWithModal": {
+        "notice": 0,
+        "orientation": "landscape-primary"
+      },
+      "savedToast": 1,
+      "avScores": "[{\"game\":\"brick-breaker\",\"score\":30,\"name\":\"TACTIL\",\"at\":1797886678960}]",
+      "afterRestart": {
+        "modal": 0,
+        "paddle": 399.5,
+        "firstHud": "PAUSA"
+      }
+    }
+  }
+}

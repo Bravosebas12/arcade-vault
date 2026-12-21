@@ -1,0 +1,1048 @@
+{
+ "mobile-390x660": {
+  "m": {
+   "nav": false,
+   "scrollWidth": 390,
+   "scrollHeight": 660,
+   "innerWidth": 390,
+   "innerHeight": 660,
+   "canvas": {
+    "x": 14,
+    "y": 136,
+    "width": 362,
+    "height": 280.109375,
+    "bottom": 416.109375,
+    "right": 376
+   },
+   "cellCssPx": 12.928571428571427,
+   "canvasStyle": {
+    "touchAction": "none",
+    "userSelect": "none",
+    "webkitUserSelect": "none",
+    "tapHighlight": "rgba(0, 0, 0, 0)"
+   },
+   "hud": {
+    "x": 8,
+    "y": 8,
+    "width": 374,
+    "height": 114,
+    "bottom": 122,
+    "right": 382
+   },
+   "crt": {
+    "x": 8,
+    "y": 130,
+    "width": 374,
+    "height": 292.109375,
+    "bottom": 422.109375,
+    "right": 382
+   },
+   "gamepad": {
+    "x": 8,
+    "y": 438.109375,
+    "width": 374,
+    "height": 178,
+    "bottom": 616.109375,
+    "right": 382
+   },
+   "gapCrtPad": 16,
+   "hudButtons": [
+    {
+     "text": "PAUSA",
+     "aria": null,
+     "hasSvg": false,
+     "x": 17,
+     "y": 17,
+     "width": 174,
+     "height": 44,
+     "bottom": 61,
+     "right": 191
+    },
+    {
+     "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+     "aria": "REGRESAR AL ARCADE VAULT",
+     "hasSvg": true,
+     "x": 199,
+     "y": 17,
+     "width": 174,
+     "height": 44,
+     "bottom": 61,
+     "right": 373
+    },
+    {
+     "text": "FIN",
+     "aria": null,
+     "hasSvg": false,
+     "x": 17,
+     "y": 69,
+     "width": 174,
+     "height": 44,
+     "bottom": 113,
+     "right": 191
+    },
+    {
+     "text": "SALIR",
+     "aria": null,
+     "hasSvg": false,
+     "x": 199,
+     "y": 69,
+     "width": 174,
+     "height": 44,
+     "bottom": 113,
+     "right": 373
+    }
+   ],
+   "brand": "ARCADE VAULT◆NEON SNAKE",
+   "legend": "FLECHAS / WASD GIRAR · P PAUSA",
+   "legendVisible": false,
+   "startVisible": null,
+   "disabled": [
+    "Cambiar colores",
+    "Botón B",
+    "Botón A"
+   ],
+   "labels": [
+    "Girar arriba",
+    "Girar a la izquierda",
+    "Girar a la derecha",
+    "Girar abajo",
+    "Cambiar colores",
+    "Pausa",
+    "Botón B",
+    "Botón A"
+   ],
+   "dpad": {
+    "x": 23,
+    "y": 455.109375,
+    "width": 144,
+    "height": 144,
+    "bottom": 599.109375,
+    "right": 167
+   },
+   "dpButton": {
+    "x": 72,
+    "y": 455.109375,
+    "width": 46,
+    "height": 46,
+    "bottom": 501.109375,
+    "right": 118
+   },
+   "abButton": {
+    "x": 303,
+    "y": 495.109375,
+    "width": 64,
+    "height": 64,
+    "bottom": 559.109375,
+    "right": 367
+   },
+   "rotateNotice": null,
+   "pausedText": "PAUSA",
+   "orientation": "portrait-primary",
+   "coarse": true
+  },
+  "turnDown": {
+   "before": {
+    "x": 9,
+    "y": 10
+   },
+   "after": {
+    "x": 10,
+    "y": 13
+   },
+   "ok": true
+  }
+ },
+ "mobile-390x664": {
+  "m": {
+   "nav": false,
+   "scrollWidth": 390,
+   "scrollHeight": 664,
+   "innerWidth": 390,
+   "innerHeight": 664,
+   "canvas": {
+    "x": 14,
+    "y": 136,
+    "width": 362,
+    "height": 280.109375,
+    "bottom": 416.109375,
+    "right": 376
+   },
+   "cellCssPx": 12.928571428571427,
+   "canvasStyle": {
+    "touchAction": "none",
+    "userSelect": "none",
+    "webkitUserSelect": "none",
+    "tapHighlight": "rgba(0, 0, 0, 0)"
+   },
+   "hud": {
+    "x": 8,
+    "y": 8,
+    "width": 374,
+    "height": 114,
+    "bottom": 122,
+    "right": 382
+   },
+   "crt": {
+    "x": 8,
+    "y": 130,
+    "width": 374,
+    "height": 292.109375,
+    "bottom": 422.109375,
+    "right": 382
+   },
+   "gamepad": {
+    "x": 8,
+    "y": 438.109375,
+    "width": 374,
+    "height": 178,
+    "bottom": 616.109375,
+    "right": 382
+   },
+   "gapCrtPad": 16,
+   "hudButtons": [
+    {
+     "text": "PAUSA",
+     "aria": null,
+     "hasSvg": false,
+     "x": 17,
+     "y": 17,
+     "width": 174,
+     "height": 44,
+     "bottom": 61,
+     "right": 191
+    },
+    {
+     "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+     "aria": "REGRESAR AL ARCADE VAULT",
+     "hasSvg": true,
+     "x": 199,
+     "y": 17,
+     "width": 174,
+     "height": 44,
+     "bottom": 61,
+     "right": 373
+    },
+    {
+     "text": "FIN",
+     "aria": null,
+     "hasSvg": false,
+     "x": 17,
+     "y": 69,
+     "width": 174,
+     "height": 44,
+     "bottom": 113,
+     "right": 191
+    },
+    {
+     "text": "SALIR",
+     "aria": null,
+     "hasSvg": false,
+     "x": 199,
+     "y": 69,
+     "width": 174,
+     "height": 44,
+     "bottom": 113,
+     "right": 373
+    }
+   ],
+   "brand": "ARCADE VAULT◆NEON SNAKE",
+   "legend": "FLECHAS / WASD GIRAR · P PAUSA",
+   "legendVisible": false,
+   "startVisible": null,
+   "disabled": [
+    "Cambiar colores",
+    "Botón B",
+    "Botón A"
+   ],
+   "labels": [
+    "Girar arriba",
+    "Girar a la izquierda",
+    "Girar a la derecha",
+    "Girar abajo",
+    "Cambiar colores",
+    "Pausa",
+    "Botón B",
+    "Botón A"
+   ],
+   "dpad": {
+    "x": 23,
+    "y": 455.109375,
+    "width": 144,
+    "height": 144,
+    "bottom": 599.109375,
+    "right": 167
+   },
+   "dpButton": {
+    "x": 72,
+    "y": 455.109375,
+    "width": 46,
+    "height": 46,
+    "bottom": 501.109375,
+    "right": 118
+   },
+   "abButton": {
+    "x": 303,
+    "y": 495.109375,
+    "width": 64,
+    "height": 64,
+    "bottom": 559.109375,
+    "right": 367
+   },
+   "rotateNotice": null,
+   "pausedText": "PAUSA",
+   "orientation": "portrait-primary",
+   "coarse": true
+  },
+  "turnDown": {
+   "before": {
+    "x": 12,
+    "y": 10
+   },
+   "after": {
+    "x": 12,
+    "y": 13
+   },
+   "ok": true
+  }
+ },
+ "mobile-360": {
+  "m": {
+   "nav": false,
+   "scrollWidth": 360,
+   "scrollHeight": 640,
+   "innerWidth": 360,
+   "innerHeight": 640,
+   "canvas": {
+    "x": 14,
+    "y": 136,
+    "width": 332,
+    "height": 256.890625,
+    "bottom": 392.890625,
+    "right": 346
+   },
+   "cellCssPx": 11.857142857142858,
+   "canvasStyle": {
+    "touchAction": "none",
+    "userSelect": "none",
+    "webkitUserSelect": "none",
+    "tapHighlight": "rgba(0, 0, 0, 0)"
+   },
+   "hud": {
+    "x": 8,
+    "y": 8,
+    "width": 344,
+    "height": 114,
+    "bottom": 122,
+    "right": 352
+   },
+   "crt": {
+    "x": 8,
+    "y": 130,
+    "width": 344,
+    "height": 268.890625,
+    "bottom": 398.890625,
+    "right": 352
+   },
+   "gamepad": {
+    "x": 8,
+    "y": 414.890625,
+    "width": 344,
+    "height": 178,
+    "bottom": 592.890625,
+    "right": 352
+   },
+   "gapCrtPad": 16,
+   "hudButtons": [
+    {
+     "text": "PAUSA",
+     "aria": null,
+     "hasSvg": false,
+     "x": 17,
+     "y": 17,
+     "width": 159,
+     "height": 44,
+     "bottom": 61,
+     "right": 176
+    },
+    {
+     "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+     "aria": "REGRESAR AL ARCADE VAULT",
+     "hasSvg": true,
+     "x": 184,
+     "y": 17,
+     "width": 159,
+     "height": 44,
+     "bottom": 61,
+     "right": 343
+    },
+    {
+     "text": "FIN",
+     "aria": null,
+     "hasSvg": false,
+     "x": 17,
+     "y": 69,
+     "width": 159,
+     "height": 44,
+     "bottom": 113,
+     "right": 176
+    },
+    {
+     "text": "SALIR",
+     "aria": null,
+     "hasSvg": false,
+     "x": 184,
+     "y": 69,
+     "width": 159,
+     "height": 44,
+     "bottom": 113,
+     "right": 343
+    }
+   ],
+   "brand": "ARCADE VAULT◆NEON SNAKE",
+   "legend": "FLECHAS / WASD GIRAR · P PAUSA",
+   "legendVisible": false,
+   "startVisible": null,
+   "disabled": [
+    "Cambiar colores",
+    "Botón B",
+    "Botón A"
+   ],
+   "labels": [
+    "Girar arriba",
+    "Girar a la izquierda",
+    "Girar a la derecha",
+    "Girar abajo",
+    "Cambiar colores",
+    "Pausa",
+    "Botón B",
+    "Botón A"
+   ],
+   "dpad": {
+    "x": 23,
+    "y": 431.890625,
+    "width": 144,
+    "height": 144,
+    "bottom": 575.890625,
+    "right": 167
+   },
+   "dpButton": {
+    "x": 72,
+    "y": 431.890625,
+    "width": 46,
+    "height": 46,
+    "bottom": 477.890625,
+    "right": 118
+   },
+   "abButton": {
+    "x": 273,
+    "y": 471.890625,
+    "width": 64,
+    "height": 64,
+    "bottom": 535.890625,
+    "right": 337
+   },
+   "rotateNotice": null,
+   "pausedText": "PAUSA",
+   "orientation": "portrait-primary",
+   "coarse": true
+  },
+  "turnDown": {
+   "before": {
+    "x": 12,
+    "y": 10
+   },
+   "after": {
+    "x": 12,
+    "y": 13
+   },
+   "ok": true
+  }
+ },
+ "landscape-844": {
+  "m": {
+   "nav": false,
+   "scrollWidth": 844,
+   "scrollHeight": 989,
+   "innerWidth": 844,
+   "innerHeight": 390,
+   "canvas": {
+    "x": 266.921875,
+    "y": 204,
+    "width": 310.140625,
+    "height": 239.984375,
+    "bottom": 443.984375,
+    "right": 577.0625
+   },
+   "cellCssPx": 11.076450892857142,
+   "canvasStyle": {
+    "touchAction": "none",
+    "userSelect": "none",
+    "webkitUserSelect": "none",
+    "tapHighlight": "rgba(0, 0, 0, 0)"
+   },
+   "hud": {
+    "x": 24,
+    "y": 32,
+    "width": 796,
+    "height": 130,
+    "bottom": 162,
+    "right": 820
+   },
+   "crt": {
+    "x": 242.921875,
+    "y": 180,
+    "width": 358.140625,
+    "height": 352.375,
+    "bottom": 532.375,
+    "right": 601.0625
+   },
+   "gamepad": {
+    "x": 24,
+    "y": 548.375,
+    "width": 796,
+    "height": 344.84375,
+    "bottom": 893.21875,
+    "right": 820
+   },
+   "gapCrtPad": 16,
+   "hudButtons": [
+    {
+     "text": "REANUDAR",
+     "aria": null,
+     "hasSvg": false,
+     "x": 43,
+     "y": 106,
+     "width": 134.8125,
+     "height": 41,
+     "bottom": 147,
+     "right": 177.8125
+    },
+    {
+     "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+     "aria": "REGRESAR AL ARCADE VAULT",
+     "hasSvg": true,
+     "x": 187.8125,
+     "y": 106,
+     "width": 337.90625,
+     "height": 41,
+     "bottom": 147,
+     "right": 525.71875
+    },
+    {
+     "text": "FIN",
+     "aria": null,
+     "hasSvg": false,
+     "x": 535.71875,
+     "y": 106,
+     "width": 76.8125,
+     "height": 41,
+     "bottom": 147,
+     "right": 612.53125
+    },
+    {
+     "text": "SALIR",
+     "aria": null,
+     "hasSvg": false,
+     "x": 622.53125,
+     "y": 106,
+     "width": 100,
+     "height": 41,
+     "bottom": 147,
+     "right": 722.53125
+    }
+   ],
+   "brand": "ARCADE VAULT◆NEON SNAKE",
+   "legend": "FLECHAS / WASD GIRAR · P PAUSA",
+   "legendVisible": true,
+   "startVisible": null,
+   "disabled": [
+    "Cambiar colores",
+    "Botón B",
+    "Botón A"
+   ],
+   "labels": [
+    "Girar arriba",
+    "Girar a la izquierda",
+    "Girar a la derecha",
+    "Girar abajo",
+    "Cambiar colores",
+    "Pausa",
+    "Botón B",
+    "Botón A"
+   ],
+   "dpad": {
+    "x": 77,
+    "y": 633.625,
+    "width": 156,
+    "height": 156,
+    "bottom": 789.625,
+    "right": 233
+   },
+   "dpButton": {
+    "x": 130,
+    "y": 633.625,
+    "width": 50,
+    "height": 50,
+    "bottom": 683.625,
+    "right": 180
+   },
+   "abButton": {
+    "x": 693,
+    "y": 674.625,
+    "width": 74,
+    "height": 74,
+    "bottom": 748.625,
+    "right": 767
+   },
+   "rotateNotice": "GIRA EL MÓVILNEON SNAKE SE JUEGA EN VERTICAL",
+   "pausedText": "REANUDAR",
+   "orientation": "landscape-primary",
+   "coarse": true
+  },
+  "notAdvancing": true,
+  "headA": null,
+  "headB": null
+ },
+ "tablet-1024": {
+  "m": {
+   "nav": false,
+   "scrollWidth": 1024,
+   "scrollHeight": 1179,
+   "innerWidth": 1024,
+   "innerHeight": 768,
+   "canvas": {
+    "x": 209.59375,
+    "y": 204,
+    "width": 604.796875,
+    "height": 467.984375,
+    "bottom": 671.984375,
+    "right": 814.390625
+   },
+   "cellCssPx": 21.599888392857142,
+   "canvasStyle": {
+    "touchAction": "none",
+    "userSelect": "none",
+    "webkitUserSelect": "none",
+    "tapHighlight": "rgba(0, 0, 0, 0)"
+   },
+   "hud": {
+    "x": 24,
+    "y": 32,
+    "width": 976,
+    "height": 130,
+    "bottom": 162,
+    "right": 1000
+   },
+   "crt": {
+    "x": 185.59375,
+    "y": 180,
+    "width": 652.796875,
+    "height": 541.984375,
+    "bottom": 721.984375,
+    "right": 838.390625
+   },
+   "gamepad": {
+    "x": 24,
+    "y": 737.984375,
+    "width": 976,
+    "height": 344.84375,
+    "bottom": 1082.828125,
+    "right": 1000
+   },
+   "gapCrtPad": 16,
+   "hudButtons": [
+    {
+     "text": "PAUSA",
+     "aria": null,
+     "hasSvg": false,
+     "x": 43,
+     "y": 106,
+     "width": 100,
+     "height": 41,
+     "bottom": 147,
+     "right": 143
+    },
+    {
+     "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+     "aria": "REGRESAR AL ARCADE VAULT",
+     "hasSvg": true,
+     "x": 153,
+     "y": 106,
+     "width": 337.90625,
+     "height": 41,
+     "bottom": 147,
+     "right": 490.90625
+    },
+    {
+     "text": "FIN",
+     "aria": null,
+     "hasSvg": false,
+     "x": 500.90625,
+     "y": 106,
+     "width": 76.8125,
+     "height": 41,
+     "bottom": 147,
+     "right": 577.71875
+    },
+    {
+     "text": "SALIR",
+     "aria": null,
+     "hasSvg": false,
+     "x": 587.71875,
+     "y": 106,
+     "width": 100,
+     "height": 41,
+     "bottom": 147,
+     "right": 687.71875
+    }
+   ],
+   "brand": "ARCADE VAULT◆NEON SNAKE",
+   "legend": "FLECHAS / WASD GIRAR · P PAUSA",
+   "legendVisible": true,
+   "startVisible": null,
+   "disabled": [
+    "Cambiar colores",
+    "Botón B",
+    "Botón A"
+   ],
+   "labels": [
+    "Girar arriba",
+    "Girar a la izquierda",
+    "Girar a la derecha",
+    "Girar abajo",
+    "Cambiar colores",
+    "Pausa",
+    "Botón B",
+    "Botón A"
+   ],
+   "dpad": {
+    "x": 167,
+    "y": 823.234375,
+    "width": 156,
+    "height": 156,
+    "bottom": 979.234375,
+    "right": 323
+   },
+   "dpButton": {
+    "x": 220,
+    "y": 823.234375,
+    "width": 50,
+    "height": 50,
+    "bottom": 873.234375,
+    "right": 270
+   },
+   "abButton": {
+    "x": 783,
+    "y": 864.234375,
+    "width": 74,
+    "height": 74,
+    "bottom": 938.234375,
+    "right": 857
+   },
+   "rotateNotice": null,
+   "pausedText": "PAUSA",
+   "orientation": "landscape-primary",
+   "coarse": true
+  },
+  "turnUp": {
+   "before": {
+    "x": 11,
+    "y": 10
+   },
+   "after": {
+    "x": 14,
+    "y": 10
+   },
+   "ok": false
+  }
+ },
+ "desktop-1440": {
+  "m": {
+   "nav": false,
+   "scrollWidth": 1440,
+   "scrollHeight": 1231,
+   "innerWidth": 1440,
+   "innerHeight": 900,
+   "canvas": {
+    "x": 384,
+    "y": 204,
+    "width": 672,
+    "height": 520,
+    "bottom": 724,
+    "right": 1056
+   },
+   "cellCssPx": 24,
+   "canvasStyle": {
+    "touchAction": "none",
+    "userSelect": "none",
+    "webkitUserSelect": "none",
+    "tapHighlight": "rgba(0, 0, 0, 0)"
+   },
+   "hud": {
+    "x": 194,
+    "y": 32,
+    "width": 1052,
+    "height": 130,
+    "bottom": 162,
+    "right": 1246
+   },
+   "crt": {
+    "x": 360,
+    "y": 180,
+    "width": 720,
+    "height": 594,
+    "bottom": 774,
+    "right": 1080
+   },
+   "gamepad": {
+    "x": 194,
+    "y": 790,
+    "width": 1052,
+    "height": 344.84375,
+    "bottom": 1134.84375,
+    "right": 1246
+   },
+   "gapCrtPad": 16,
+   "hudButtons": [
+    {
+     "text": "PAUSA",
+     "aria": null,
+     "hasSvg": false,
+     "x": 213,
+     "y": 106,
+     "width": 100,
+     "height": 41,
+     "bottom": 147,
+     "right": 313
+    },
+    {
+     "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+     "aria": "REGRESAR AL ARCADE VAULT",
+     "hasSvg": true,
+     "x": 323,
+     "y": 106,
+     "width": 337.90625,
+     "height": 41,
+     "bottom": 147,
+     "right": 660.90625
+    },
+    {
+     "text": "FIN",
+     "aria": null,
+     "hasSvg": false,
+     "x": 670.90625,
+     "y": 106,
+     "width": 76.8125,
+     "height": 41,
+     "bottom": 147,
+     "right": 747.71875
+    },
+    {
+     "text": "SALIR",
+     "aria": null,
+     "hasSvg": false,
+     "x": 757.71875,
+     "y": 106,
+     "width": 100,
+     "height": 41,
+     "bottom": 147,
+     "right": 857.71875
+    }
+   ],
+   "brand": "ARCADE VAULT◆NEON SNAKE",
+   "legend": "FLECHAS / WASD GIRAR · P PAUSA",
+   "legendVisible": true,
+   "startVisible": null,
+   "disabled": [
+    "Cambiar colores",
+    "Botón B",
+    "Botón A"
+   ],
+   "labels": [
+    "Girar arriba",
+    "Girar a la izquierda",
+    "Girar a la derecha",
+    "Girar abajo",
+    "Cambiar colores",
+    "Pausa",
+    "Botón B",
+    "Botón A"
+   ],
+   "dpad": {
+    "x": 375,
+    "y": 875.25,
+    "width": 156,
+    "height": 156,
+    "bottom": 1031.25,
+    "right": 531
+   },
+   "dpButton": {
+    "x": 428,
+    "y": 875.25,
+    "width": 50,
+    "height": 50,
+    "bottom": 925.25,
+    "right": 478
+   },
+   "abButton": {
+    "x": 991,
+    "y": 916.25,
+    "width": 74,
+    "height": 74,
+    "bottom": 990.25,
+    "right": 1065
+   },
+   "rotateNotice": null,
+   "pausedText": "PAUSA",
+   "orientation": "landscape-primary",
+   "coarse": false
+  },
+  "rows": {
+   "dpad": {
+    "x": 375,
+    "y": 875.25,
+    "width": 156,
+    "height": 156,
+    "top": 875.25,
+    "right": 531,
+    "bottom": 1031.25,
+    "left": 375
+   },
+   "mid": {
+    "x": 644.59375,
+    "y": 892.75,
+    "width": 150.8125,
+    "height": 99,
+    "top": 892.75,
+    "right": 795.40625,
+    "bottom": 991.75,
+    "left": 644.59375
+   },
+   "actions": {
+    "x": 895,
+    "y": 916.25,
+    "width": 170,
+    "height": 74,
+    "top": 916.25,
+    "right": 1065,
+    "bottom": 990.25,
+    "left": 895
+   }
+  },
+  "oneRow": true,
+  "crtFullyVisible": true,
+  "keyboard": {
+   "k0": {
+    "x": 11,
+    "y": 10
+   },
+   "up": {
+    "x": 11,
+    "y": 8
+   },
+   "left": {
+    "x": 8,
+    "y": 8
+   },
+   "upOk": true,
+   "leftOk": true
+  },
+  "pauseP": {
+   "frozen": true,
+   "resumed": true
+  },
+  "mouseDown": {
+   "before": {
+    "x": 8,
+    "y": 8
+   },
+   "after": {
+    "x": 4,
+    "y": 8
+   },
+   "ok": false
+  },
+  "sounds": {
+   "contexts": 1,
+   "osc": 0
+  }
+ },
+ "detailNav": 1,
+ "regression": {
+  "neon-ascent": {
+   "nav": false,
+   "gamepad": true,
+   "canvas": {
+    "width": 321.5625,
+    "height": 490
+   },
+   "scrollWidth": 390,
+   "hudButtons": [
+    "PAUSA",
+    "COLORES: CLASSICCOLORES",
+    "REGRESAR AL ARCADE VAULTARCADE VAULT",
+    "FIN",
+    "SALIR"
+   ]
+  },
+  "asteroids": {
+   "nav": false,
+   "gamepad": true,
+   "canvas": {
+    "width": 362,
+    "height": 271.5
+   },
+   "scrollWidth": 390,
+   "hudButtons": [
+    "PAUSA",
+    "REGRESAR AL ARCADE VAULTARCADE VAULT",
+    "FIN",
+    "SALIR"
+   ]
+  },
+  "circuit-cross": {
+   "nav": false,
+   "gamepad": true,
+   "canvas": {
+    "width": 362,
+    "height": 482.65625
+   },
+   "scrollWidth": 390,
+   "hudButtons": [
+    "PAUSA",
+    "COLORES: CLASSICCOLORES",
+    "REGRESAR AL ARCADE VAULTARCADE VAULT",
+    "FIN",
+    "SALIR"
+   ]
+  },
+  "falling-blocks": {
+   "nav": true,
+   "gamepad": false,
+   "canvas": {
+    "width": 310,
+    "height": 442.84375
+   },
+   "scrollWidth": 396,
+   "hudButtons": [
+    "PAUSA",
+    "FIN",
+    "SALIR"
+   ]
+  },
+  "brick-breaker": {
+   "nav": true,
+   "gamepad": false,
+   "canvas": {
+    "width": 310,
+    "height": 232.5
+   },
+   "scrollWidth": 396,
+   "hudButtons": [
+    "PAUSA",
+    "FIN",
+    "SALIR"
+   ]
+  }
+ }
+}

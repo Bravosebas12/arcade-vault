@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addPadPress, EMPTY_PAD_PRESSES, padPressDelta } from "@/features/arcade/lib/pad-presses";
+import { addPadPress, EMPTY_PAD_HELD, EMPTY_PAD_PRESSES, padPressDelta, setPadHeld } from "@/features/arcade/lib/pad-presses";
 
 describe("pad presses", () => {
   it("starts with every button at 0", () => {
@@ -22,5 +22,25 @@ describe("pad presses", () => {
 
   it("padPressDelta is never negative", () => {
     expect(padPressDelta(EMPTY_PAD_PRESSES, addPadPress(EMPTY_PAD_PRESSES, "b")).b).toBe(0);
+  });
+
+  it("starts with no button held", () => {
+    expect(Object.values(EMPTY_PAD_HELD)).toEqual([false, false, false, false, false, false, false, false]);
+    expect(Object.isFrozen(EMPTY_PAD_HELD)).toBe(true);
+  });
+
+  it("setPadHeld holds and releases a button without mutating", () => {
+    const down = setPadHeld(EMPTY_PAD_HELD, "left", true);
+    expect(down.left).toBe(true);
+    expect(EMPTY_PAD_HELD.left).toBe(false);
+    const up = setPadHeld(down, "left", false);
+    expect(up.left).toBe(false);
+    expect(down.left).toBe(true);
+  });
+
+  it("setPadHeld returns the same object when nothing changes", () => {
+    expect(setPadHeld(EMPTY_PAD_HELD, "a", false)).toBe(EMPTY_PAD_HELD);
+    const held = setPadHeld(EMPTY_PAD_HELD, "b", true);
+    expect(setPadHeld(held, "b", true)).toBe(held);
   });
 });

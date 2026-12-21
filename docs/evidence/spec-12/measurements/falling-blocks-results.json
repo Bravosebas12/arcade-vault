@@ -1,0 +1,1301 @@
+{
+  "mobile-390": {
+    "initial": {
+      "nav": false,
+      "compact": true,
+      "scrollWidth": 390,
+      "scrollHeight": 844,
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "hud": {
+        "x": 8,
+        "y": 8,
+        "width": 374,
+        "height": 114,
+        "bottom": 122,
+        "right": 382
+      },
+      "hudStats": [],
+      "canvas": {
+        "x": 23.5,
+        "y": 136,
+        "width": 343,
+        "height": 490,
+        "bottom": 626,
+        "right": 366.5
+      },
+      "canvasTouchAction": "none",
+      "canvasUserSelect": "none",
+      "crt": {
+        "x": 17.5,
+        "y": 130,
+        "width": 355,
+        "height": 502,
+        "bottom": 632,
+        "right": 372.5
+      },
+      "gamepad": {
+        "x": 8,
+        "y": 648,
+        "width": 374,
+        "height": 178,
+        "bottom": 826,
+        "right": 382
+      },
+      "gapCrtPad": 16,
+      "hudButtons": [
+        {
+          "text": "PAUSA",
+          "x": 17,
+          "y": 17,
+          "width": 174,
+          "height": 44,
+          "bottom": 61,
+          "right": 191,
+          "fontSize": "10px"
+        },
+        {
+          "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+          "x": 199,
+          "y": 17,
+          "width": 174,
+          "height": 44,
+          "bottom": 61,
+          "right": 373,
+          "fontSize": "10px"
+        },
+        {
+          "text": "FIN",
+          "x": 17,
+          "y": 69,
+          "width": 174,
+          "height": 44,
+          "bottom": 113,
+          "right": 191,
+          "fontSize": "10px"
+        },
+        {
+          "text": "SALIR",
+          "x": 199,
+          "y": 69,
+          "width": 174,
+          "height": 44,
+          "bottom": 113,
+          "right": 373,
+          "fontSize": "10px"
+        }
+      ],
+      "brand": "ARCADE VAULT◆FALLING BLOCKS",
+      "legend": "← → MOVER · ↑ / X ROTAR · ↓ BAJAR · ESPACIO CAÍDA · P PAUSA",
+      "legendVisible": false,
+      "disabled": [
+        "Cambiar colores"
+      ],
+      "labels": {
+        "dp.dp-up": "Rotar",
+        "dp.dp-left": "Mover a la izquierda",
+        "dp.dp-right": "Mover a la derecha",
+        "dp.dp-down": "Bajar",
+        "gp-pill.is-disabled": "Cambiar colores",
+        "gp-pill.primary": "Pausa",
+        "ab.b": "Caída rápida",
+        "ab.a": "Rotar"
+      },
+      "rotateNotice": null,
+      "pauseLabel": "PAUSA",
+      "orientation": "portrait-primary"
+    },
+    "tapLeft": {
+      "before": 3,
+      "afterTap": 2,
+      "delta": -1
+    },
+    "holdLeft1s": {
+      "minColAfter1s": 0,
+      "heldOn": true,
+      "onAfterRelease": false,
+      "minColAfterRelease300ms": 0
+    },
+    "holdRight1s": {
+      "maxCol": 9
+    },
+    "leftAndRight": {
+      "before": 4,
+      "after800ms": 4,
+      "both": {
+        "left": true,
+        "right": true
+      }
+    },
+    "holdDown": {
+      "rowBefore": 1,
+      "rowAfter300ms": 7,
+      "scoreBefore": 0,
+      "scoreAfter300ms": 6,
+      "scoreAtLockPlus1500ms": 17,
+      "newPieceRowAfterLock": 2,
+      "newPieceRow700msLater": 2,
+      "scoreStill": 17,
+      "afterRepressRowBefore": 2,
+      "afterRepressRowAfter400ms": 11
+    },
+    "holdA": {
+      "changed": true,
+      "constantWhileHeld": true
+    },
+    "holdU": {
+      "changed": true,
+      "constantWhileHeld": true
+    },
+    "holdB": {
+      "lockedCells150ms": 4,
+      "lockedCells1s": 4,
+      "score150ms": 34,
+      "score1s": 34
+    },
+    "leftPlusA": {
+      "rotated": true,
+      "minColBefore": 3,
+      "minColAfter": 0,
+      "leftStillOn": true,
+      "aReleased": true
+    },
+    "pause": {
+      "positionsBefore": [
+        {
+          "t": "PAUSA",
+          "x": 17,
+          "y": 17,
+          "w": 174,
+          "h": 44
+        },
+        {
+          "t": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+          "x": 199,
+          "y": 17,
+          "w": 174,
+          "h": 44
+        },
+        {
+          "t": "FIN",
+          "x": 17,
+          "y": 69,
+          "w": 174,
+          "h": 44
+        },
+        {
+          "t": "SALIR",
+          "x": 199,
+          "y": 69,
+          "w": 174,
+          "h": 44
+        }
+      ],
+      "positionsAfter": [
+        {
+          "t": "REANUDAR",
+          "x": 17,
+          "y": 17,
+          "w": 174,
+          "h": 44
+        },
+        {
+          "t": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+          "x": 199,
+          "y": 17,
+          "w": 174,
+          "h": 44
+        },
+        {
+          "t": "FIN",
+          "x": 17,
+          "y": 69,
+          "w": 174,
+          "h": 44
+        },
+        {
+          "t": "SALIR",
+          "x": 199,
+          "y": 69,
+          "w": 174,
+          "h": 44
+        }
+      ],
+      "unchangedWhilePaused": true,
+      "pieceBeforePauseMinCol": 4,
+      "minColRightAfterResume": 4,
+      "minColAfter600ms": 0
+    },
+    "noGestures": {
+      "scrollY": 0,
+      "scrollX": 0,
+      "scale": 1,
+      "selection": "",
+      "stuckOn": 0
+    }
+  },
+  "fullGame": {
+    "log": [
+      {
+        "piece": 8,
+        "cleared": 1,
+        "score": 356
+      },
+      {
+        "piece": 9,
+        "cleared": 1,
+        "score": 484
+      },
+      {
+        "piece": 11,
+        "cleared": 1,
+        "score": 644
+      }
+    ],
+    "pieces": 26,
+    "linesPredicted": 3,
+    "finalScore": "786",
+    "saved": 1,
+    "avScores": [
+      {
+        "game": "falling-blocks",
+        "score": 786,
+        "name": "TOUCH12",
+        "at": 1797887055364
+      }
+    ],
+    "salonYouLabel": "▸ TU MEJOR MARCA EN FALLING BLOCKS",
+    "salonText": "RANGOJUGADORPUNTUACIÓNFECHA#01ATARI_KID273.03819/06/2026#02JOY_STK235.54621/05/2026#03GLITCHA230.92314/02/2026#04M00NRYU230.52020/11/2026#05VECTORX223.60124/07/2026#06MAGENTA88158.77013/07/2026#07RETROVIRA155.66207/08/2026#08ARKADYA113.68701/03/2026#09CYBER_LU109.67305/11/2026#10BIT_LORD100.14811/01"
+  },
+  "mobile-390x664": {
+    "nav": false,
+    "compact": true,
+    "scrollWidth": 390,
+    "scrollHeight": 664,
+    "innerWidth": 390,
+    "innerHeight": 664,
+    "hud": {
+      "x": 8,
+      "y": 8,
+      "width": 374,
+      "height": 114,
+      "bottom": 122,
+      "right": 382
+    },
+    "hudStats": [],
+    "canvas": {
+      "x": 86.5,
+      "y": 136,
+      "width": 217,
+      "height": 310,
+      "bottom": 446,
+      "right": 303.5
+    },
+    "canvasTouchAction": "none",
+    "canvasUserSelect": "none",
+    "crt": {
+      "x": 80.5,
+      "y": 130,
+      "width": 229,
+      "height": 322,
+      "bottom": 452,
+      "right": 309.5
+    },
+    "gamepad": {
+      "x": 8,
+      "y": 468,
+      "width": 374,
+      "height": 178,
+      "bottom": 646,
+      "right": 382
+    },
+    "gapCrtPad": 16,
+    "hudButtons": [
+      {
+        "text": "PAUSA",
+        "x": 17,
+        "y": 17,
+        "width": 174,
+        "height": 44,
+        "bottom": 61,
+        "right": 191,
+        "fontSize": "10px"
+      },
+      {
+        "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+        "x": 199,
+        "y": 17,
+        "width": 174,
+        "height": 44,
+        "bottom": 61,
+        "right": 373,
+        "fontSize": "10px"
+      },
+      {
+        "text": "FIN",
+        "x": 17,
+        "y": 69,
+        "width": 174,
+        "height": 44,
+        "bottom": 113,
+        "right": 191,
+        "fontSize": "10px"
+      },
+      {
+        "text": "SALIR",
+        "x": 199,
+        "y": 69,
+        "width": 174,
+        "height": 44,
+        "bottom": 113,
+        "right": 373,
+        "fontSize": "10px"
+      }
+    ],
+    "brand": "ARCADE VAULT◆FALLING BLOCKS",
+    "legend": "← → MOVER · ↑ / X ROTAR · ↓ BAJAR · ESPACIO CAÍDA · P PAUSA",
+    "legendVisible": false,
+    "disabled": [
+      "Cambiar colores"
+    ],
+    "labels": {
+      "dp.dp-up": "Rotar",
+      "dp.dp-left": "Mover a la izquierda",
+      "dp.dp-right": "Mover a la derecha",
+      "dp.dp-down": "Bajar",
+      "gp-pill.is-disabled": "Cambiar colores",
+      "gp-pill.primary": "Pausa",
+      "ab.b": "Caída rápida",
+      "ab.a": "Rotar"
+    },
+    "rotateNotice": null,
+    "pauseLabel": "PAUSA",
+    "orientation": "portrait-primary"
+  },
+  "mobile-360": {
+    "nav": false,
+    "compact": true,
+    "scrollWidth": 360,
+    "scrollHeight": 640,
+    "innerWidth": 360,
+    "innerHeight": 640,
+    "hud": {
+      "x": 8,
+      "y": 8,
+      "width": 344,
+      "height": 114,
+      "bottom": 122,
+      "right": 352
+    },
+    "hudStats": [],
+    "canvas": {
+      "x": 79.90625,
+      "y": 136,
+      "width": 200.1875,
+      "height": 285.96875,
+      "bottom": 421.96875,
+      "right": 280.09375
+    },
+    "canvasTouchAction": "none",
+    "canvasUserSelect": "none",
+    "crt": {
+      "x": 73.90625,
+      "y": 130,
+      "width": 212.1875,
+      "height": 297.96875,
+      "bottom": 427.96875,
+      "right": 286.09375
+    },
+    "gamepad": {
+      "x": 8,
+      "y": 443.96875,
+      "width": 344,
+      "height": 178,
+      "bottom": 621.96875,
+      "right": 352
+    },
+    "gapCrtPad": 16,
+    "hudButtons": [
+      {
+        "text": "PAUSA",
+        "x": 17,
+        "y": 17,
+        "width": 159,
+        "height": 44,
+        "bottom": 61,
+        "right": 176,
+        "fontSize": "10px"
+      },
+      {
+        "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+        "x": 184,
+        "y": 17,
+        "width": 159,
+        "height": 44,
+        "bottom": 61,
+        "right": 343,
+        "fontSize": "10px"
+      },
+      {
+        "text": "FIN",
+        "x": 17,
+        "y": 69,
+        "width": 159,
+        "height": 44,
+        "bottom": 113,
+        "right": 176,
+        "fontSize": "10px"
+      },
+      {
+        "text": "SALIR",
+        "x": 184,
+        "y": 69,
+        "width": 159,
+        "height": 44,
+        "bottom": 113,
+        "right": 343,
+        "fontSize": "10px"
+      }
+    ],
+    "brand": "ARCADE VAULT◆FALLING BLOCKS",
+    "legend": "← → MOVER · ↑ / X ROTAR · ↓ BAJAR · ESPACIO CAÍDA · P PAUSA",
+    "legendVisible": false,
+    "disabled": [
+      "Cambiar colores"
+    ],
+    "labels": {
+      "dp.dp-up": "Rotar",
+      "dp.dp-left": "Mover a la izquierda",
+      "dp.dp-right": "Mover a la derecha",
+      "dp.dp-down": "Bajar",
+      "gp-pill.is-disabled": "Cambiar colores",
+      "gp-pill.primary": "Pausa",
+      "ab.b": "Caída rápida",
+      "ab.a": "Rotar"
+    },
+    "rotateNotice": null,
+    "pauseLabel": "PAUSA",
+    "orientation": "portrait-primary"
+  },
+  "mobile-844": {
+    "nav": false,
+    "compact": true,
+    "scrollWidth": 844,
+    "scrollHeight": 989,
+    "innerWidth": 844,
+    "innerHeight": 390,
+    "hud": {
+      "x": 24,
+      "y": 32,
+      "width": 796,
+      "height": 130,
+      "bottom": 162,
+      "right": 820
+    },
+    "hudStats": [
+      "Jugador",
+      "Puntuación",
+      "Nivel"
+    ],
+    "canvas": {
+      "x": 338,
+      "y": 204,
+      "width": 168,
+      "height": 240,
+      "bottom": 444,
+      "right": 506
+    },
+    "canvasTouchAction": "none",
+    "canvasUserSelect": "none",
+    "crt": {
+      "x": 314,
+      "y": 180,
+      "width": 216,
+      "height": 352.390625,
+      "bottom": 532.390625,
+      "right": 530
+    },
+    "gamepad": {
+      "x": 24,
+      "y": 548.390625,
+      "width": 796,
+      "height": 344.84375,
+      "bottom": 893.234375,
+      "right": 820
+    },
+    "gapCrtPad": 16,
+    "hudButtons": [
+      {
+        "text": "REANUDAR",
+        "x": 43,
+        "y": 106,
+        "width": 134.8125,
+        "height": 41,
+        "bottom": 147,
+        "right": 177.8125,
+        "fontSize": "10px"
+      },
+      {
+        "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+        "x": 187.8125,
+        "y": 106,
+        "width": 337.90625,
+        "height": 41,
+        "bottom": 147,
+        "right": 525.71875,
+        "fontSize": "10px"
+      },
+      {
+        "text": "FIN",
+        "x": 535.71875,
+        "y": 106,
+        "width": 76.8125,
+        "height": 41,
+        "bottom": 147,
+        "right": 612.53125,
+        "fontSize": "10px"
+      },
+      {
+        "text": "SALIR",
+        "x": 622.53125,
+        "y": 106,
+        "width": 100,
+        "height": 41,
+        "bottom": 147,
+        "right": 722.53125,
+        "fontSize": "10px"
+      }
+    ],
+    "brand": "ARCADE VAULT◆FALLING BLOCKS",
+    "legend": "← → MOVER · ↑ / X ROTAR · ↓ BAJAR · ESPACIO CAÍDA · P PAUSA",
+    "legendVisible": true,
+    "disabled": [
+      "Cambiar colores"
+    ],
+    "labels": {
+      "dp.dp-up": "Rotar",
+      "dp.dp-left": "Mover a la izquierda",
+      "dp.dp-right": "Mover a la derecha",
+      "dp.dp-down": "Bajar",
+      "gp-pill.is-disabled": "Cambiar colores",
+      "gp-pill.primary": "Pausa",
+      "ab.b": "Caída rápida",
+      "ab.a": "Rotar"
+    },
+    "rotateNotice": "GIRA EL MÓVILFALLING BLOCKS SE JUEGA EN VERTICAL",
+    "pauseLabel": "REANUDAR",
+    "orientation": "landscape-primary",
+    "backPortrait": {
+      "nav": false,
+      "compact": true,
+      "scrollWidth": 390,
+      "scrollHeight": 844,
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "hud": {
+        "x": 8,
+        "y": 8,
+        "width": 374,
+        "height": 114,
+        "bottom": 122,
+        "right": 382
+      },
+      "hudStats": [],
+      "canvas": {
+        "x": 23.5,
+        "y": 136,
+        "width": 343,
+        "height": 490,
+        "bottom": 626,
+        "right": 366.5
+      },
+      "canvasTouchAction": "none",
+      "canvasUserSelect": "none",
+      "crt": {
+        "x": 17.5,
+        "y": 130,
+        "width": 355,
+        "height": 502,
+        "bottom": 632,
+        "right": 372.5
+      },
+      "gamepad": {
+        "x": 8,
+        "y": 648,
+        "width": 374,
+        "height": 178,
+        "bottom": 826,
+        "right": 382
+      },
+      "gapCrtPad": 16,
+      "hudButtons": [
+        {
+          "text": "REANUDAR",
+          "x": 17,
+          "y": 17,
+          "width": 174,
+          "height": 44,
+          "bottom": 61,
+          "right": 191,
+          "fontSize": "10px"
+        },
+        {
+          "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+          "x": 199,
+          "y": 17,
+          "width": 174,
+          "height": 44,
+          "bottom": 61,
+          "right": 373,
+          "fontSize": "10px"
+        },
+        {
+          "text": "FIN",
+          "x": 17,
+          "y": 69,
+          "width": 174,
+          "height": 44,
+          "bottom": 113,
+          "right": 191,
+          "fontSize": "10px"
+        },
+        {
+          "text": "SALIR",
+          "x": 199,
+          "y": 69,
+          "width": 174,
+          "height": 44,
+          "bottom": 113,
+          "right": 373,
+          "fontSize": "10px"
+        }
+      ],
+      "brand": "ARCADE VAULT◆FALLING BLOCKS",
+      "legend": "← → MOVER · ↑ / X ROTAR · ↓ BAJAR · ESPACIO CAÍDA · P PAUSA",
+      "legendVisible": false,
+      "disabled": [
+        "Cambiar colores"
+      ],
+      "labels": {
+        "dp.dp-up": "Rotar",
+        "dp.dp-left": "Mover a la izquierda",
+        "dp.dp-right": "Mover a la derecha",
+        "dp.dp-down": "Bajar",
+        "gp-pill.is-disabled": "Cambiar colores",
+        "gp-pill.primary": "Pausa",
+        "ab.b": "Caída rápida",
+        "ab.a": "Rotar"
+      },
+      "rotateNotice": null,
+      "pauseLabel": "REANUDAR",
+      "orientation": "portrait-primary"
+    },
+    "withModal": {
+      "modal": 1,
+      "notice": 0,
+      "orientation": "landscape-primary"
+    }
+  },
+  "tablet-1024": {
+    "nav": false,
+    "compact": true,
+    "scrollWidth": 1024,
+    "scrollHeight": 1217,
+    "innerWidth": 1024,
+    "innerHeight": 768,
+    "hud": {
+      "x": 24,
+      "y": 32,
+      "width": 976,
+      "height": 130,
+      "bottom": 162,
+      "right": 1000
+    },
+    "hudStats": [
+      "Jugador",
+      "Puntuación",
+      "Nivel"
+    ],
+    "canvas": {
+      "x": 348.203125,
+      "y": 204,
+      "width": 327.59375,
+      "height": 467.984375,
+      "bottom": 671.984375,
+      "right": 675.796875
+    },
+    "canvasTouchAction": "none",
+    "canvasUserSelect": "none",
+    "crt": {
+      "x": 324.203125,
+      "y": 180,
+      "width": 375.59375,
+      "height": 580.375,
+      "bottom": 760.375,
+      "right": 699.796875
+    },
+    "gamepad": {
+      "x": 24,
+      "y": 776.375,
+      "width": 976,
+      "height": 344.84375,
+      "bottom": 1121.21875,
+      "right": 1000
+    },
+    "gapCrtPad": 16,
+    "hudButtons": [
+      {
+        "text": "PAUSA",
+        "x": 43,
+        "y": 106,
+        "width": 100,
+        "height": 41,
+        "bottom": 147,
+        "right": 143,
+        "fontSize": "10px"
+      },
+      {
+        "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+        "x": 153,
+        "y": 106,
+        "width": 337.90625,
+        "height": 41,
+        "bottom": 147,
+        "right": 490.90625,
+        "fontSize": "10px"
+      },
+      {
+        "text": "FIN",
+        "x": 500.90625,
+        "y": 106,
+        "width": 76.8125,
+        "height": 41,
+        "bottom": 147,
+        "right": 577.71875,
+        "fontSize": "10px"
+      },
+      {
+        "text": "SALIR",
+        "x": 587.71875,
+        "y": 106,
+        "width": 100,
+        "height": 41,
+        "bottom": 147,
+        "right": 687.71875,
+        "fontSize": "10px"
+      }
+    ],
+    "brand": "ARCADE VAULT◆FALLING BLOCKS",
+    "legend": "← → MOVER · ↑ / X ROTAR · ↓ BAJAR · ESPACIO CAÍDA · P PAUSA",
+    "legendVisible": true,
+    "disabled": [
+      "Cambiar colores"
+    ],
+    "labels": {
+      "dp.dp-up": "Rotar",
+      "dp.dp-left": "Mover a la izquierda",
+      "dp.dp-right": "Mover a la derecha",
+      "dp.dp-down": "Bajar",
+      "gp-pill.is-disabled": "Cambiar colores",
+      "gp-pill.primary": "Pausa",
+      "ab.b": "Caída rápida",
+      "ab.a": "Rotar"
+    },
+    "rotateNotice": null,
+    "pauseLabel": "PAUSA",
+    "orientation": "landscape-primary",
+    "scrollYForPad": 449,
+    "tapLeftDelta": -1,
+    "holdRightMaxCol": 9,
+    "scrollYAfter": 449
+  },
+  "desktop-1440": {
+    "nav": false,
+    "compact": true,
+    "scrollWidth": 1440,
+    "scrollHeight": 1273,
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "hud": {
+      "x": 194,
+      "y": 32,
+      "width": 1052,
+      "height": 73,
+      "bottom": 105,
+      "right": 1246
+    },
+    "hudStats": [
+      "Jugador",
+      "Puntuación",
+      "Nivel"
+    ],
+    "canvas": {
+      "x": 510,
+      "y": 147,
+      "width": 420,
+      "height": 600,
+      "bottom": 747,
+      "right": 930
+    },
+    "canvasTouchAction": "none",
+    "canvasUserSelect": "none",
+    "crt": {
+      "x": 486,
+      "y": 123,
+      "width": 468,
+      "height": 693.59375,
+      "bottom": 816.59375,
+      "right": 954
+    },
+    "gamepad": {
+      "x": 194,
+      "y": 832.59375,
+      "width": 1052,
+      "height": 344.84375,
+      "bottom": 1177.4375,
+      "right": 1246
+    },
+    "gapCrtPad": 16,
+    "hudButtons": [
+      {
+        "text": "PAUSA",
+        "x": 582.28125,
+        "y": 48,
+        "width": 100,
+        "height": 41,
+        "bottom": 89,
+        "right": 682.28125,
+        "fontSize": "10px"
+      },
+      {
+        "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+        "x": 692.28125,
+        "y": 48,
+        "width": 337.90625,
+        "height": 41,
+        "bottom": 89,
+        "right": 1030.1875,
+        "fontSize": "10px"
+      },
+      {
+        "text": "FIN",
+        "x": 1040.1875,
+        "y": 48,
+        "width": 76.8125,
+        "height": 41,
+        "bottom": 89,
+        "right": 1117,
+        "fontSize": "10px"
+      },
+      {
+        "text": "SALIR",
+        "x": 1127,
+        "y": 48,
+        "width": 100,
+        "height": 41,
+        "bottom": 89,
+        "right": 1227,
+        "fontSize": "10px"
+      }
+    ],
+    "brand": "ARCADE VAULT◆FALLING BLOCKS",
+    "legend": "← → MOVER · ↑ / X ROTAR · ↓ BAJAR · ESPACIO CAÍDA · P PAUSA",
+    "legendVisible": true,
+    "disabled": [
+      "Cambiar colores"
+    ],
+    "labels": {
+      "dp.dp-up": "Rotar",
+      "dp.dp-left": "Mover a la izquierda",
+      "dp.dp-right": "Mover a la derecha",
+      "dp.dp-down": "Bajar",
+      "gp-pill.is-disabled": "Cambiar colores",
+      "gp-pill.primary": "Pausa",
+      "ab.b": "Caída rápida",
+      "ab.a": "Rotar"
+    },
+    "rotateNotice": null,
+    "pauseLabel": "PAUSA",
+    "orientation": "landscape-primary",
+    "padRow": {
+      "dpad": 917.84375,
+      "mid": 935.34375,
+      "actions": 958.84375,
+      "a": 958.84375,
+      "b": 958.84375
+    },
+    "canvasIntrinsic": {
+      "w": 420,
+      "h": 600
+    },
+    "keyboard": {
+      "leftDelta": -1,
+      "rightDelta": 1,
+      "heldLeftMinCol": 0,
+      "downRows": 1,
+      "downScore": 1,
+      "xRotated": false,
+      "upRotated": false,
+      "spaceLocked": 4,
+      "pAfter": "REANUDAR",
+      "escAfter": "PAUSA",
+      "scrollY": 0
+    },
+    "startPause": "REANUDAR",
+    "startResume": "PAUSA",
+    "mouseHeld": {
+      "on": true,
+      "from": 4,
+      "to": 0
+    },
+    "homeUrl": "http://localhost:3012/",
+    "afterHomeScore": 0,
+    "afterHomeLocked": 0,
+    "exitUrl": "http://localhost:3012/juegos/falling-blocks"
+  },
+  "regression-neon-ascent": {
+    "nav": false,
+    "compact": true,
+    "scrollWidth": 390,
+    "scrollHeight": 844,
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "hud": {
+      "x": 8,
+      "y": 8,
+      "width": 374,
+      "height": 114,
+      "bottom": 122,
+      "right": 382
+    },
+    "hudStats": [],
+    "canvas": {
+      "x": 34.21875,
+      "y": 136,
+      "width": 321.5625,
+      "height": 490,
+      "bottom": 626,
+      "right": 355.78125
+    },
+    "canvasTouchAction": "none",
+    "canvasUserSelect": "none",
+    "crt": {
+      "x": 28.21875,
+      "y": 130,
+      "width": 333.5625,
+      "height": 502,
+      "bottom": 632,
+      "right": 361.78125
+    },
+    "gamepad": {
+      "x": 8,
+      "y": 648,
+      "width": 374,
+      "height": 178,
+      "bottom": 826,
+      "right": 382
+    },
+    "gapCrtPad": 16,
+    "hudButtons": [
+      {
+        "text": "PAUSA",
+        "x": 17,
+        "y": 17,
+        "width": 113.328125,
+        "height": 44,
+        "bottom": 61,
+        "right": 130.328125,
+        "fontSize": "10px"
+      },
+      {
+        "text": "COLORES: CLASSICCOLORES",
+        "x": 138.328125,
+        "y": 17,
+        "width": 113.328125,
+        "height": 44,
+        "bottom": 61,
+        "right": 251.65625,
+        "fontSize": "10px"
+      },
+      {
+        "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+        "x": 259.65625,
+        "y": 17,
+        "width": 113.34375,
+        "height": 44,
+        "bottom": 61,
+        "right": 373,
+        "fontSize": "10px"
+      },
+      {
+        "text": "FIN",
+        "x": 17,
+        "y": 69,
+        "width": 174,
+        "height": 44,
+        "bottom": 113,
+        "right": 191,
+        "fontSize": "10px"
+      },
+      {
+        "text": "SALIR",
+        "x": 199,
+        "y": 69,
+        "width": 174,
+        "height": 44,
+        "bottom": 113,
+        "right": 373,
+        "fontSize": "10px"
+      }
+    ],
+    "brand": "ARCADE VAULT◆NEON ASCENT",
+    "legend": "ESPACIO / ↑ / W SALTAR · ← → HACIA LA OTRA PARED · P PAUSA",
+    "legendVisible": false,
+    "disabled": [
+      "Abajo"
+    ],
+    "labels": {
+      "dp.dp-up": "Saltar",
+      "dp.dp-left": "Saltar a la izquierda",
+      "dp.dp-right": "Saltar a la derecha",
+      "dp.dp-down": "Abajo",
+      "gp-pill": "Cambiar colores",
+      "gp-pill.primary": "Pausa",
+      "ab.b": "Saltar",
+      "ab.a": "Saltar"
+    },
+    "rotateNotice": null,
+    "pauseLabel": "PAUSA",
+    "orientation": "portrait-primary"
+  },
+  "regression-asteroids": {
+    "nav": false,
+    "compact": true,
+    "scrollWidth": 390,
+    "scrollHeight": 844,
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "hud": {
+      "x": 8,
+      "y": 8,
+      "width": 374,
+      "height": 114,
+      "bottom": 122,
+      "right": 382
+    },
+    "hudStats": [],
+    "canvas": {
+      "x": 14,
+      "y": 136,
+      "width": 362,
+      "height": 271.5,
+      "bottom": 407.5,
+      "right": 376
+    },
+    "canvasTouchAction": "none",
+    "canvasUserSelect": "none",
+    "crt": {
+      "x": 8,
+      "y": 130,
+      "width": 374,
+      "height": 283.5,
+      "bottom": 413.5,
+      "right": 382
+    },
+    "gamepad": {
+      "x": 8,
+      "y": 429.5,
+      "width": 374,
+      "height": 178,
+      "bottom": 607.5,
+      "right": 382
+    },
+    "gapCrtPad": 16,
+    "hudButtons": [
+      {
+        "text": "PAUSA",
+        "x": 17,
+        "y": 17,
+        "width": 174,
+        "height": 44,
+        "bottom": 61,
+        "right": 191,
+        "fontSize": "10px"
+      },
+      {
+        "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+        "x": 199,
+        "y": 17,
+        "width": 174,
+        "height": 44,
+        "bottom": 61,
+        "right": 373,
+        "fontSize": "10px"
+      },
+      {
+        "text": "FIN",
+        "x": 17,
+        "y": 69,
+        "width": 174,
+        "height": 44,
+        "bottom": 113,
+        "right": 191,
+        "fontSize": "10px"
+      },
+      {
+        "text": "SALIR",
+        "x": 199,
+        "y": 69,
+        "width": 174,
+        "height": 44,
+        "bottom": 113,
+        "right": 373,
+        "fontSize": "10px"
+      }
+    ],
+    "brand": "ARCADE VAULT◆METEOR STORM",
+    "legend": "← → GIRAR · ↑ ACELERAR · ESPACIO DISPARAR · P PAUSA",
+    "legendVisible": false,
+    "disabled": [
+      "Abajo",
+      "Cambiar colores"
+    ],
+    "labels": {
+      "dp.dp-up": "Acelerar",
+      "dp.dp-left": "Girar a la izquierda",
+      "dp.dp-right": "Girar a la derecha",
+      "dp.dp-down": "Abajo",
+      "gp-pill.is-disabled": "Cambiar colores",
+      "gp-pill.primary": "Pausa",
+      "ab.b": "Acelerar",
+      "ab.a": "Disparar"
+    },
+    "rotateNotice": null,
+    "pauseLabel": "PAUSA",
+    "orientation": "portrait-primary"
+  },
+  "regression-circuit-cross": {
+    "nav": false,
+    "compact": true,
+    "scrollWidth": 390,
+    "scrollHeight": 844,
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "hud": {
+      "x": 8,
+      "y": 8,
+      "width": 374,
+      "height": 114,
+      "bottom": 122,
+      "right": 382
+    },
+    "hudStats": [],
+    "canvas": {
+      "x": 14,
+      "y": 136,
+      "width": 362,
+      "height": 482.65625,
+      "bottom": 618.65625,
+      "right": 376
+    },
+    "canvasTouchAction": "none",
+    "canvasUserSelect": "none",
+    "crt": {
+      "x": 8,
+      "y": 130,
+      "width": 374,
+      "height": 494.65625,
+      "bottom": 624.65625,
+      "right": 382
+    },
+    "gamepad": {
+      "x": 8,
+      "y": 640.65625,
+      "width": 374,
+      "height": 178,
+      "bottom": 818.65625,
+      "right": 382
+    },
+    "gapCrtPad": 16,
+    "hudButtons": [
+      {
+        "text": "PAUSA",
+        "x": 17,
+        "y": 17,
+        "width": 113.328125,
+        "height": 44,
+        "bottom": 61,
+        "right": 130.328125,
+        "fontSize": "10px"
+      },
+      {
+        "text": "COLORES: CLASSICCOLORES",
+        "x": 138.328125,
+        "y": 17,
+        "width": 113.328125,
+        "height": 44,
+        "bottom": 61,
+        "right": 251.65625,
+        "fontSize": "10px"
+      },
+      {
+        "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+        "x": 259.65625,
+        "y": 17,
+        "width": 113.34375,
+        "height": 44,
+        "bottom": 61,
+        "right": 373,
+        "fontSize": "10px"
+      },
+      {
+        "text": "FIN",
+        "x": 17,
+        "y": 69,
+        "width": 174,
+        "height": 44,
+        "bottom": 113,
+        "right": 191,
+        "fontSize": "10px"
+      },
+      {
+        "text": "SALIR",
+        "x": 199,
+        "y": 69,
+        "width": 174,
+        "height": 44,
+        "bottom": 113,
+        "right": 373,
+        "fontSize": "10px"
+      }
+    ],
+    "brand": "ARCADE VAULT◆CIRCUIT CROSS",
+    "legend": "FLECHAS / WASD MOVER · ESPACIO AVANZAR · P PAUSA",
+    "legendVisible": false,
+    "disabled": [],
+    "labels": {
+      "dp.dp-up": "Arriba",
+      "dp.dp-left": "Izquierda",
+      "dp.dp-right": "Derecha",
+      "dp.dp-down": "Abajo",
+      "gp-pill": "Cambiar colores",
+      "gp-pill.primary": "Pausa",
+      "ab.b": "Avanzar",
+      "ab.a": "Avanzar"
+    },
+    "rotateNotice": null,
+    "pauseLabel": "PAUSA",
+    "orientation": "portrait-primary"
+  },
+  "regression-brick-breaker": {
+    "nav": true,
+    "gamepad": false,
+    "compact": false
+  },
+  "regression-snake": {
+    "nav": true,
+    "gamepad": false,
+    "compact": false
+  },
+  "consoleErrors": []
+}

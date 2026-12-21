@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createPadBus } from "@/features/arcade/lib/pad-bus";
-import { EMPTY_PAD_PRESSES, padPressDelta } from "@/features/arcade/lib/pad-presses";
+import { EMPTY_PAD_HELD, EMPTY_PAD_PRESSES, padPressDelta } from "@/features/arcade/lib/pad-presses";
 
 describe("pad bus", () => {
   it("starts with every button at 0", () => {
@@ -43,5 +43,39 @@ describe("pad bus", () => {
     const b = createPadBus();
     a.press("b");
     expect(b.read()).toEqual(EMPTY_PAD_PRESSES);
+  });
+
+  it("starts with no button held (SPEC 11)", () => {
+    expect(createPadBus().held()).toBe(EMPTY_PAD_HELD);
+  });
+
+  it("holds and releases buttons without counting presses", () => {
+    const bus = createPadBus();
+    bus.hold("left", true);
+    bus.hold("b", true);
+    expect(bus.held()).toEqual({ ...EMPTY_PAD_HELD, left: true, b: true });
+    bus.hold("left", false);
+    expect(bus.held()).toEqual({ ...EMPTY_PAD_HELD, b: true });
+    expect(bus.read()).toBe(EMPTY_PAD_PRESSES);
+  });
+
+  it("keeps the same held object when nothing changes (pointerup + lostpointercapture)", () => {
+    const bus = createPadBus();
+    bus.hold("a", true);
+    const held = bus.held();
+    bus.hold("a", true);
+    expect(bus.held()).toBe(held);
+    bus.hold("a", false);
+    const released = bus.held();
+    bus.hold("a", false);
+    expect(bus.held()).toBe(released);
+  });
+
+  it("releaseAll lets go of every button", () => {
+    const bus = createPadBus();
+    bus.hold("left", true);
+    bus.hold("up", true);
+    bus.releaseAll();
+    expect(bus.held()).toBe(EMPTY_PAD_HELD);
   });
 });

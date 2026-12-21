@@ -1,0 +1,326 @@
+{
+  "mobile-390": {
+    "initial": {
+      "nav": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "canvas": {
+        "x": 14,
+        "y": 136,
+        "width": 362,
+        "height": 271.5,
+        "bottom": 407.5,
+        "right": 376
+      },
+      "canvasRatio": 1.3333333333333333,
+      "canvasStyle": {
+        "touchAction": "none",
+        "userSelect": "none"
+      },
+      "crt": {
+        "x": 8,
+        "y": 130,
+        "width": 374,
+        "height": 283.5,
+        "bottom": 413.5,
+        "right": 382
+      },
+      "gamepad": {
+        "x": 8,
+        "y": 429.5,
+        "width": 374,
+        "height": 178,
+        "bottom": 607.5,
+        "right": 382
+      },
+      "gapCrtPad": 16,
+      "hudButtons": [
+        {
+          "text": "PAUSA",
+          "x": 17,
+          "y": 17,
+          "width": 174,
+          "height": 44,
+          "bottom": 61,
+          "right": 191
+        },
+        {
+          "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+          "x": 199,
+          "y": 17,
+          "width": 174,
+          "height": 44,
+          "bottom": 61,
+          "right": 373
+        },
+        {
+          "text": "FIN",
+          "x": 17,
+          "y": 69,
+          "width": 174,
+          "height": 44,
+          "bottom": 113,
+          "right": 191
+        },
+        {
+          "text": "SALIR",
+          "x": 199,
+          "y": 69,
+          "width": 174,
+          "height": 44,
+          "bottom": 113,
+          "right": 373
+        }
+      ],
+      "hudStatsVisible": false,
+      "startSelectVisible": false,
+      "brand": "ARCADE VAULT◆BRICK BREAKER",
+      "legend": "← → MOVER LA PALA · RATÓN O DEDO SOBRE LA PANTALLA · P PAUSA",
+      "legendVisible": false,
+      "disabled": [
+        "Arriba",
+        "Abajo",
+        "Cambiar colores",
+        "Botón B",
+        "Botón A"
+      ],
+      "labels": [
+        "Arriba",
+        "Mover la pala a la izquierda",
+        "Mover la pala a la derecha",
+        "Abajo",
+        "Cambiar colores",
+        "Pausa",
+        "Botón B",
+        "Botón A"
+      ],
+      "rotateNotice": null,
+      "modal": false,
+      "orientation": "portrait-primary"
+    },
+    "pauseLabel": "REANUDAR",
+    "pauseBoxDelta": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "mobile-390x664": {
+    "initial": {
+      "nav": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "innerHeight": 664,
+      "canvas": {
+        "x": 14,
+        "y": 136,
+        "width": 362,
+        "height": 271.5,
+        "bottom": 407.5,
+        "right": 376
+      },
+      "canvasRatio": 1.3333333333333333,
+      "canvasStyle": {
+        "touchAction": "none",
+        "userSelect": "none"
+      },
+      "crt": {
+        "x": 8,
+        "y": 130,
+        "width": 374,
+        "height": 283.5,
+        "bottom": 413.5,
+        "right": 382
+      },
+      "gamepad": {
+        "x": 8,
+        "y": 429.5,
+        "width": 374,
+        "height": 178,
+        "bottom": 607.5,
+        "right": 382
+      },
+      "gapCrtPad": 16,
+      "hudButtons": [
+        {
+          "text": "PAUSA",
+          "x": 17,
+          "y": 17,
+          "width": 174,
+          "height": 44,
+          "bottom": 61,
+          "right": 191
+        },
+        {
+          "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+          "x": 199,
+          "y": 17,
+          "width": 174,
+          "height": 44,
+          "bottom": 61,
+          "right": 373
+        },
+        {
+          "text": "FIN",
+          "x": 17,
+          "y": 69,
+          "width": 174,
+          "height": 44,
+          "bottom": 113,
+          "right": 191
+        },
+        {
+          "text": "SALIR",
+          "x": 199,
+          "y": 69,
+          "width": 174,
+          "height": 44,
+          "bottom": 113,
+          "right": 373
+        }
+      ],
+      "hudStatsVisible": false,
+      "startSelectVisible": false,
+      "brand": "ARCADE VAULT◆BRICK BREAKER",
+      "legend": "← → MOVER LA PALA · RATÓN O DEDO SOBRE LA PANTALLA · P PAUSA",
+      "legendVisible": false,
+      "disabled": [
+        "Arriba",
+        "Abajo",
+        "Cambiar colores",
+        "Botón B",
+        "Botón A"
+      ],
+      "labels": [
+        "Arriba",
+        "Mover la pala a la izquierda",
+        "Mover la pala a la derecha",
+        "Abajo",
+        "Cambiar colores",
+        "Pausa",
+        "Botón B",
+        "Botón A"
+      ],
+      "rotateNotice": null,
+      "modal": false,
+      "orientation": "portrait-primary"
+    },
+    "pauseLabel": "REANUDAR",
+    "pauseBoxDelta": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "mobile-360": {
+    "initial": {
+      "nav": false,
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "innerHeight": 640,
+      "canvas": {
+        "x": 14,
+        "y": 136,
+        "width": 332,
+        "height": 249,
+        "bottom": 385,
+        "right": 346
+      },
+      "canvasRatio": 1.3333333333333333,
+      "canvasStyle": {
+        "touchAction": "none",
+        "userSelect": "none"
+      },
+      "crt": {
+        "x": 8,
+        "y": 130,
+        "width": 344,
+        "height": 261,
+        "bottom": 391,
+        "right": 352
+      },
+      "gamepad": {
+        "x": 8,
+        "y": 407,
+        "width": 344,
+        "height": 178,
+        "bottom": 585,
+        "right": 352
+      },
+      "gapCrtPad": 16,
+      "hudButtons": [
+        {
+          "text": "PAUSA",
+          "x": 17,
+          "y": 17,
+          "width": 159,
+          "height": 44,
+          "bottom": 61,
+          "right": 176
+        },
+        {
+          "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+          "x": 184,
+          "y": 17,
+          "width": 159,
+          "height": 44,
+          "bottom": 61,
+          "right": 343
+        },
+        {
+          "text": "FIN",
+          "x": 17,
+          "y": 69,
+          "width": 159,
+          "height": 44,
+          "bottom": 113,
+          "right": 176
+        },
+        {
+          "text": "SALIR",
+          "x": 184,
+          "y": 69,
+          "width": 159,
+          "height": 44,
+          "bottom": 113,
+          "right": 343
+        }
+      ],
+      "hudStatsVisible": false,
+      "startSelectVisible": false,
+      "brand": "ARCADE VAULT◆BRICK BREAKER",
+      "legend": "← → MOVER LA PALA · RATÓN O DEDO SOBRE LA PANTALLA · P PAUSA",
+      "legendVisible": false,
+      "disabled": [
+        "Arriba",
+        "Abajo",
+        "Cambiar colores",
+        "Botón B",
+        "Botón A"
+      ],
+      "labels": [
+        "Arriba",
+        "Mover la pala a la izquierda",
+        "Mover la pala a la derecha",
+        "Abajo",
+        "Cambiar colores",
+        "Pausa",
+        "Botón B",
+        "Botón A"
+      ],
+      "rotateNotice": null,
+      "modal": false,
+      "orientation": "portrait-primary"
+    },
+    "pauseLabel": "REANUDAR",
+    "pauseBoxDelta": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

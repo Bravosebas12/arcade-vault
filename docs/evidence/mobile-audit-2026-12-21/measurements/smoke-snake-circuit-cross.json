@@ -1,0 +1,33 @@
+{
+  "snake": [
+    {
+      "t": "start",
+      "x": 137,
+      "y": 292,
+      "n": 230
+    },
+    {
+      "t": "+400 no input",
+      "x": 209,
+      "y": 292,
+      "n": 230
+    },
+    {
+      "t": "after ↑ +450",
+      "x": 204,
+      "y": 190,
+      "n": 230
+    },
+    {
+      "t": "after ← +450",
+      "x": 102,
+      "y": 196,
+      "n": 230
+    }
+  ],
+  "circuitCross": {
+    "before": "JugadorINVITADO | Puntuación0 | Vidas♥ ♥ ♥ | Nivel01",
+    "idle": "JugadorINVITADO | Puntuación0 | Vidas♥ ♥ ♥ | Nivel01",
+    "afterUp": "JugadorINVITADO | Puntuación10 | Vidas♥ ♥ ♥ | Nivel01"
+  }
+}

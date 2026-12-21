@@ -1,8 +1,9 @@
 # SPEC 11 — METEOR STORM jugable en móvil con el mando virtual
 
-> **Estado:** Borrador
+> **Estado:** Aprobado
 > **Depende de:** SPEC 05, SPEC 10
 > **Fecha:** 2026-12-21
+> **Nota de implementación:** se implementó sobre SPEC 16, así que los botones mantenidos no llegan al canvas como una prop `padHeld` (la que describe este spec), sino por el mismo `PadBus` que las pulsaciones: `padBus.held()` (y `hold` / `releaseAll` en `ArcadePlayer`). El comportamiento es el descrito. Ver `docs/evidence/spec-11/README.md` (Integración con SPEC 16).
 > **Objetivo:** Que METEOR STORM (`asteroids`) se juegue entero en móvil y en PC con el mando virtual de SPEC 10, en una pantalla de juego inmersiva y sin cambiar el teclado.
 
 ---
@@ -239,39 +240,39 @@ docs/evidence/spec-11/                           # capturas revisadas + README
 
 **Tests y build**
 
-- [ ] `npm test` pasa con los tests nuevos de `pad-presses`, `asteroids/engine/input`, `arena-fit` e `immersive-paths`; `state.test.ts` de METEOR STORM pasa **sin cambios**.
-- [ ] `npm run lint`, `npx tsc --noEmit` y `npm run build` sin errores; el build sigue listando `/juegos/asteroids/jugar` como estática.
+- [x] `npm test` pasa con los tests nuevos de `pad-presses`, `asteroids/engine/input`, `arena-fit` e `immersive-paths`; `state.test.ts` de METEOR STORM pasa **sin cambios**.
+- [x] `npm run lint`, `npx tsc --noEmit` y `npm run build` sin errores; el build sigue listando `/juegos/asteroids/jugar` como estática.
 
 **Controles (390×844 táctil, toques reales por CDP)**
 
-- [ ] Mantener ← unos 0,45 s gira la nave unos 90° a la izquierda (captura antes/después); al soltar deja de girar. Igual con →.
-- [ ] Mantener B (o ↑) mueve la nave hacia donde apunta y se ve la llama; al soltar, la nave sigue por inercia y frena poco a poco.
-- [ ] Mantener ← y B a la vez (dos dedos): los dos botones tienen `.on` y la nave gira mientras acelera.
-- [ ] Tocar A dispara una bala; mantener A 1 s dispara **una sola** bala; tocar A 5 veces en 1 s dispara 5 balas (límite de 0,2 s).
-- [ ] Destruir un asteroide con el mando sube SCORE en el canvas.
-- [ ] Deslizar el dedo fuera de ← y levantarlo quita `.on` y la nave deja de girar (captura del puntero).
-- [ ] Disparar un `blur` de la ventana con ← pulsado deja de girar la nave.
-- [ ] ↓ y SELECT están atenuados, con `aria-disabled`, y tocarlos no hace nada.
-- [ ] START pausa y reanuda; en pausa ningún botón de juego mueve la nave.
+- [x] Mantener ← unos 0,45 s gira la nave unos 90° a la izquierda (captura antes/después); al soltar deja de girar. Igual con →.
+- [x] Mantener B (o ↑) mueve la nave hacia donde apunta y se ve la llama; al soltar, la nave sigue por inercia y frena poco a poco.
+- [x] Mantener ← y B a la vez (dos dedos): los dos botones tienen `.on` y la nave gira mientras acelera.
+- [x] Tocar A dispara una bala; mantener A 1 s dispara **una sola** bala; tocar A 5 veces en 1 s dispara 5 balas (límite de 0,2 s).
+- [x] Destruir un asteroide con el mando sube SCORE en el canvas.
+- [x] Deslizar el dedo fuera de ← y levantarlo quita `.on` y la nave deja de girar (captura del puntero).
+- [x] Disparar un `blur` de la ventana con ← pulsado deja de girar la nave.
+- [x] ↓ y SELECT están atenuados, con `aria-disabled`, y tocarlos no hace nada.
+- [x] START pausa y reanuda; en pausa ningún botón de juego mueve la nave.
 - [ ] Una partida completa (al menos un nivel superado, GAME OVER, GUARDAR, aparece en el Salón) se juega sin teclado, en un móvil real.
 
 **Pantalla y medidas**
 
-- [ ] **390×844:** sin `.av-nav`; HUD con PAUSA | ARCADE VAULT / FIN | SALIR en 2×2, cada botón ≥ 44 px de alto, ≥ 8 px de separación y letra de 10 px; canvas ≥ 360 px de ancho; separación CRT → mando de 16 ± 1 px; borde inferior del mando ≤ 844; `scrollWidth` ≤ 390.
-- [ ] Al pausar, FIN y SALIR no cambian de posición (misma `x` e `y` con PAUSA y REANUDAR).
-- [ ] **390×664:** borde inferior del mando ≤ 664. **360×640:** canvas ≥ 330 px de ancho, mando ≤ 640, `scrollWidth` ≤ 360.
-- [ ] Tras 10 toques en el mando, 4 en el canvas y un doble toque en cada uno: `scrollY` 0, `visualViewport.scale` 1 y selección vacía. El `<canvas>` tiene `touch-action: none`.
-- [ ] **844×390 táctil:** "GIRA EL MÓVIL" y "METEOR STORM SE JUEGA EN VERTICAL" a la vista y el juego en pausa; al volver a vertical sigue en pausa; con el modal abierto no hay aviso; `scrollWidth` ≤ 844.
-- [ ] **1440×900:** sin `.av-nav`; HUD con datos y PAUSA, ◀ REGRESAR AL ARCADE VAULT, FIN y SALIR (sin COLORES); canvas 800×600 con el CRT entero dentro de la pantalla; el mando empieza antes de y = 900 con cruceta, START/SELECT y A/B en una fila, "ARCADE VAULT ◆ METEOR STORM" y la leyenda; el ratón mantiene ← y gira la nave.
-- [ ] REGRESAR AL ARCADE VAULT lleva a `/` y SALIR a `/juegos/asteroids`, sin confirmación; al volver a la ruta empieza una partida nueva.
+- [x] **390×844:** sin `.av-nav`; HUD con PAUSA | ARCADE VAULT / FIN | SALIR en 2×2, cada botón ≥ 44 px de alto, ≥ 8 px de separación y letra de 10 px; canvas ≥ 360 px de ancho; separación CRT → mando de 16 ± 1 px; borde inferior del mando ≤ 844; `scrollWidth` ≤ 390.
+- [x] Al pausar, FIN y SALIR no cambian de posición (misma `x` e `y` con PAUSA y REANUDAR).
+- [x] **390×664:** borde inferior del mando ≤ 664. **360×640:** canvas ≥ 330 px de ancho, mando ≤ 640, `scrollWidth` ≤ 360.
+- [x] Tras 10 toques en el mando, 4 en el canvas y un doble toque en cada uno: `scrollY` 0, `visualViewport.scale` 1 y selección vacía. El `<canvas>` tiene `touch-action: none`.
+- [x] **844×390 táctil:** "GIRA EL MÓVIL" y "METEOR STORM SE JUEGA EN VERTICAL" a la vista y el juego en pausa; al volver a vertical sigue en pausa; con el modal abierto no hay aviso; `scrollWidth` ≤ 844.
+- [x] **1440×900:** sin `.av-nav`; HUD con datos y PAUSA, ◀ REGRESAR AL ARCADE VAULT, FIN y SALIR (sin COLORES); canvas 800×600 con el CRT entero dentro de la pantalla; el mando empieza antes de y = 900 con cruceta, START/SELECT y A/B en una fila, "ARCADE VAULT ◆ METEOR STORM" y la leyenda; el ratón mantiene ← y gira la nave.
+- [x] REGRESAR AL ARCADE VAULT lleva a `/` y SALIR a `/juegos/asteroids`, sin confirmación; al volver a la ruta empieza una partida nueva.
 
 **Sin regresiones**
 
-- [ ] Con teclado todo sigue como en SPEC 05: ←/→ giran, ↑ acelera, Espacio dispara una vez por pulsación, P/Escape pausan, las flechas no desplazan la página y escribir en el modal no mueve la nave.
-- [ ] NEON ASCENT se juega igual (mando, toques en el canvas, COLORES, "GIRA EL MÓVIL", HUD de 5 botones).
-- [ ] FALLING BLOCKS, BRICK BREAKER y NEON SNAKE no cambian salvo lo que hagan sus propios specs.
-- [ ] Ningún archivo nuevo en `supabase/migrations/`; la fila `games` de `asteroids` no cambia.
-- [ ] `docs/evidence/spec-11/README.md` con las capturas revisadas y las medidas.
+- [x] Con teclado todo sigue como en SPEC 05: ←/→ giran, ↑ acelera, Espacio dispara una vez por pulsación, P/Escape pausan, las flechas no desplazan la página y escribir en el modal no mueve la nave.
+- [x] NEON ASCENT se juega igual (mando, toques en el canvas, COLORES, "GIRA EL MÓVIL", HUD de 5 botones).
+- [x] FALLING BLOCKS, BRICK BREAKER y NEON SNAKE no cambian salvo lo que hagan sus propios specs.
+- [x] Ningún archivo nuevo en `supabase/migrations/`; la fila `games` de `asteroids` no cambia.
+- [x] `docs/evidence/spec-11/README.md` con las capturas revisadas y las medidas.
 
 ---
 

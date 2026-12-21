@@ -171,6 +171,15 @@ export function stepFallingBlocks(state: FallingBlocksState, dt: number, rng: ()
   return canMove(reset, 0, 1) ? moveBy(reset, 0, 1) : lockPiece(reset, rng);
 }
 
+/**
+ * True when a piece was locked between `prev` and `next` (SPEC 12): `lockPiece` is the only rule that
+ * draws a new `next` piece, every other rule keeps the same object. Used by the canvas to stop the
+ * gamepad's held ↓ from pushing the newly spawned piece down.
+ */
+export function pieceLocked(prev: FallingBlocksState, next: FallingBlocksState): boolean {
+  return prev.next !== next.next;
+}
+
 export function fallingBlocksStats(state: FallingBlocksState): GameStats {
   return { score: state.score, lives: null, level: state.level };
 }

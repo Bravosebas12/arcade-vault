@@ -1,0 +1,852 @@
+{
+  "mobile-390": {
+    "initial": {
+      "nav": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "canvas": {
+        "x": 14,
+        "y": 136,
+        "width": 362,
+        "height": 271.5,
+        "bottom": 407.5,
+        "right": 376
+      },
+      "canvasTouchAction": "none",
+      "canvasUserSelect": "none",
+      "crt": {
+        "x": 8,
+        "y": 130,
+        "width": 374,
+        "height": 283.5,
+        "bottom": 413.5,
+        "right": 382
+      },
+      "gamepad": {
+        "x": 8,
+        "y": 429.5,
+        "width": 374,
+        "height": 178,
+        "bottom": 607.5,
+        "right": 382
+      },
+      "gapCrtPad": 16,
+      "hudButtons": [
+        {
+          "text": "PAUSA",
+          "x": 17,
+          "y": 17,
+          "width": 174,
+          "height": 44,
+          "bottom": 61,
+          "right": 191,
+          "fontSize": "10px"
+        },
+        {
+          "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+          "x": 199,
+          "y": 17,
+          "width": 174,
+          "height": 44,
+          "bottom": 61,
+          "right": 373,
+          "fontSize": "10px"
+        },
+        {
+          "text": "FIN",
+          "x": 17,
+          "y": 69,
+          "width": 174,
+          "height": 44,
+          "bottom": 113,
+          "right": 191,
+          "fontSize": "10px"
+        },
+        {
+          "text": "SALIR",
+          "x": 199,
+          "y": 69,
+          "width": 174,
+          "height": 44,
+          "bottom": 113,
+          "right": 373,
+          "fontSize": "10px"
+        }
+      ],
+      "brand": "ARCADE VAULT◆METEOR STORM",
+      "legend": "← → GIRAR · ↑ ACELERAR · ESPACIO DISPARAR · P PAUSA",
+      "disabled": [
+        "Abajo",
+        "Cambiar colores"
+      ],
+      "labels": [
+        "Acelerar",
+        "Girar a la izquierda",
+        "Girar a la derecha",
+        "Abajo",
+        "Cambiar colores",
+        "Pausa",
+        "Acelerar",
+        "Disparar"
+      ],
+      "rotateNotice": null,
+      "paused": false,
+      "orientation": "portrait-primary"
+    },
+    "leftHeldOn": true,
+    "leftReleasedOn": false,
+    "twoFingers": {
+      "left": true,
+      "b": true
+    },
+    "slideOffStillOn": true,
+    "slideOffAfterLift": false,
+    "noGestures": {
+      "scrollY": 0,
+      "scale": 1,
+      "selection": ""
+    },
+    "downDisabled": "true",
+    "selectDisabled": "true",
+    "pausePositions": {
+      "before": [
+        {
+          "t": "PAUSA",
+          "x": 17,
+          "y": 17
+        },
+        {
+          "t": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+          "x": 199,
+          "y": 17
+        },
+        {
+          "t": "FIN",
+          "x": 17,
+          "y": 69
+        },
+        {
+          "t": "SALIR",
+          "x": 199,
+          "y": 69
+        }
+      ],
+      "after": [
+        {
+          "t": "REANUDAR",
+          "x": 17,
+          "y": 17
+        },
+        {
+          "t": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+          "x": 199,
+          "y": 17
+        },
+        {
+          "t": "FIN",
+          "x": 17,
+          "y": 69
+        },
+        {
+          "t": "SALIR",
+          "x": 199,
+          "y": 69
+        }
+      ]
+    },
+    "pauseLabel": "REANUDAR"
+  },
+  "mobile-390x664": {
+    "initial": {
+      "nav": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "innerHeight": 664,
+      "canvas": {
+        "x": 14,
+        "y": 136,
+        "width": 362,
+        "height": 271.5,
+        "bottom": 407.5,
+        "right": 376
+      },
+      "canvasTouchAction": "none",
+      "canvasUserSelect": "none",
+      "crt": {
+        "x": 8,
+        "y": 130,
+        "width": 374,
+        "height": 283.5,
+        "bottom": 413.5,
+        "right": 382
+      },
+      "gamepad": {
+        "x": 8,
+        "y": 429.5,
+        "width": 374,
+        "height": 178,
+        "bottom": 607.5,
+        "right": 382
+      },
+      "gapCrtPad": 16,
+      "hudButtons": [
+        {
+          "text": "PAUSA",
+          "x": 17,
+          "y": 17,
+          "width": 174,
+          "height": 44,
+          "bottom": 61,
+          "right": 191,
+          "fontSize": "10px"
+        },
+        {
+          "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+          "x": 199,
+          "y": 17,
+          "width": 174,
+          "height": 44,
+          "bottom": 61,
+          "right": 373,
+          "fontSize": "10px"
+        },
+        {
+          "text": "FIN",
+          "x": 17,
+          "y": 69,
+          "width": 174,
+          "height": 44,
+          "bottom": 113,
+          "right": 191,
+          "fontSize": "10px"
+        },
+        {
+          "text": "SALIR",
+          "x": 199,
+          "y": 69,
+          "width": 174,
+          "height": 44,
+          "bottom": 113,
+          "right": 373,
+          "fontSize": "10px"
+        }
+      ],
+      "brand": "ARCADE VAULT◆METEOR STORM",
+      "legend": "← → GIRAR · ↑ ACELERAR · ESPACIO DISPARAR · P PAUSA",
+      "disabled": [
+        "Abajo",
+        "Cambiar colores"
+      ],
+      "labels": [
+        "Acelerar",
+        "Girar a la izquierda",
+        "Girar a la derecha",
+        "Abajo",
+        "Cambiar colores",
+        "Pausa",
+        "Acelerar",
+        "Disparar"
+      ],
+      "rotateNotice": null,
+      "paused": false,
+      "orientation": "portrait-primary"
+    }
+  },
+  "mobile-360": {
+    "initial": {
+      "nav": false,
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "innerHeight": 640,
+      "canvas": {
+        "x": 14,
+        "y": 136,
+        "width": 332,
+        "height": 249,
+        "bottom": 385,
+        "right": 346
+      },
+      "canvasTouchAction": "none",
+      "canvasUserSelect": "none",
+      "crt": {
+        "x": 8,
+        "y": 130,
+        "width": 344,
+        "height": 261,
+        "bottom": 391,
+        "right": 352
+      },
+      "gamepad": {
+        "x": 8,
+        "y": 407,
+        "width": 344,
+        "height": 178,
+        "bottom": 585,
+        "right": 352
+      },
+      "gapCrtPad": 16,
+      "hudButtons": [
+        {
+          "text": "PAUSA",
+          "x": 17,
+          "y": 17,
+          "width": 159,
+          "height": 44,
+          "bottom": 61,
+          "right": 176,
+          "fontSize": "10px"
+        },
+        {
+          "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+          "x": 184,
+          "y": 17,
+          "width": 159,
+          "height": 44,
+          "bottom": 61,
+          "right": 343,
+          "fontSize": "10px"
+        },
+        {
+          "text": "FIN",
+          "x": 17,
+          "y": 69,
+          "width": 159,
+          "height": 44,
+          "bottom": 113,
+          "right": 176,
+          "fontSize": "10px"
+        },
+        {
+          "text": "SALIR",
+          "x": 184,
+          "y": 69,
+          "width": 159,
+          "height": 44,
+          "bottom": 113,
+          "right": 343,
+          "fontSize": "10px"
+        }
+      ],
+      "brand": "ARCADE VAULT◆METEOR STORM",
+      "legend": "← → GIRAR · ↑ ACELERAR · ESPACIO DISPARAR · P PAUSA",
+      "disabled": [
+        "Abajo",
+        "Cambiar colores"
+      ],
+      "labels": [
+        "Acelerar",
+        "Girar a la izquierda",
+        "Girar a la derecha",
+        "Abajo",
+        "Cambiar colores",
+        "Pausa",
+        "Acelerar",
+        "Disparar"
+      ],
+      "rotateNotice": null,
+      "paused": false,
+      "orientation": "portrait-primary"
+    }
+  },
+  "mobile-844": {
+    "nav": false,
+    "scrollWidth": 844,
+    "innerWidth": 844,
+    "innerHeight": 390,
+    "canvas": {
+      "x": 262,
+      "y": 204,
+      "width": 320,
+      "height": 240,
+      "bottom": 444,
+      "right": 582
+    },
+    "canvasTouchAction": "none",
+    "canvasUserSelect": "none",
+    "crt": {
+      "x": 238,
+      "y": 180,
+      "width": 368,
+      "height": 352.390625,
+      "bottom": 532.390625,
+      "right": 606
+    },
+    "gamepad": {
+      "x": 24,
+      "y": 548.390625,
+      "width": 796,
+      "height": 344.84375,
+      "bottom": 893.234375,
+      "right": 820
+    },
+    "gapCrtPad": 16,
+    "hudButtons": [
+      {
+        "text": "REANUDAR",
+        "x": 43,
+        "y": 106,
+        "width": 134.8125,
+        "height": 41,
+        "bottom": 147,
+        "right": 177.8125,
+        "fontSize": "10px"
+      },
+      {
+        "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+        "x": 187.8125,
+        "y": 106,
+        "width": 337.90625,
+        "height": 41,
+        "bottom": 147,
+        "right": 525.71875,
+        "fontSize": "10px"
+      },
+      {
+        "text": "FIN",
+        "x": 535.71875,
+        "y": 106,
+        "width": 76.8125,
+        "height": 41,
+        "bottom": 147,
+        "right": 612.53125,
+        "fontSize": "10px"
+      },
+      {
+        "text": "SALIR",
+        "x": 622.53125,
+        "y": 106,
+        "width": 100,
+        "height": 41,
+        "bottom": 147,
+        "right": 722.53125,
+        "fontSize": "10px"
+      }
+    ],
+    "brand": "ARCADE VAULT◆METEOR STORM",
+    "legend": "← → GIRAR · ↑ ACELERAR · ESPACIO DISPARAR · P PAUSA",
+    "disabled": [
+      "Abajo",
+      "Cambiar colores"
+    ],
+    "labels": [
+      "Acelerar",
+      "Girar a la izquierda",
+      "Girar a la derecha",
+      "Abajo",
+      "Cambiar colores",
+      "Pausa",
+      "Acelerar",
+      "Disparar"
+    ],
+    "rotateNotice": "GIRA EL MÓVILMETEOR STORM SE JUEGA EN VERTICAL",
+    "paused": false,
+    "orientation": "landscape-primary",
+    "pausedLabel": "REANUDAR",
+    "backPortrait": {
+      "nav": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "canvas": {
+        "x": 14,
+        "y": 136,
+        "width": 362,
+        "height": 271.5,
+        "bottom": 407.5,
+        "right": 376
+      },
+      "canvasTouchAction": "none",
+      "canvasUserSelect": "none",
+      "crt": {
+        "x": 8,
+        "y": 130,
+        "width": 374,
+        "height": 283.5,
+        "bottom": 413.5,
+        "right": 382
+      },
+      "gamepad": {
+        "x": 8,
+        "y": 429.5,
+        "width": 374,
+        "height": 178,
+        "bottom": 607.5,
+        "right": 382
+      },
+      "gapCrtPad": 16,
+      "hudButtons": [
+        {
+          "text": "REANUDAR",
+          "x": 17,
+          "y": 17,
+          "width": 174,
+          "height": 44,
+          "bottom": 61,
+          "right": 191,
+          "fontSize": "10px"
+        },
+        {
+          "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+          "x": 199,
+          "y": 17,
+          "width": 174,
+          "height": 44,
+          "bottom": 61,
+          "right": 373,
+          "fontSize": "10px"
+        },
+        {
+          "text": "FIN",
+          "x": 17,
+          "y": 69,
+          "width": 174,
+          "height": 44,
+          "bottom": 113,
+          "right": 191,
+          "fontSize": "10px"
+        },
+        {
+          "text": "SALIR",
+          "x": 199,
+          "y": 69,
+          "width": 174,
+          "height": 44,
+          "bottom": 113,
+          "right": 373,
+          "fontSize": "10px"
+        }
+      ],
+      "brand": "ARCADE VAULT◆METEOR STORM",
+      "legend": "← → GIRAR · ↑ ACELERAR · ESPACIO DISPARAR · P PAUSA",
+      "disabled": [
+        "Abajo",
+        "Cambiar colores"
+      ],
+      "labels": [
+        "Acelerar",
+        "Girar a la izquierda",
+        "Girar a la derecha",
+        "Abajo",
+        "Cambiar colores",
+        "Pausa",
+        "Acelerar",
+        "Disparar"
+      ],
+      "rotateNotice": null,
+      "paused": false,
+      "orientation": "portrait-primary",
+      "pausedLabel": "REANUDAR"
+    }
+  },
+  "desktop-1440": {
+    "nav": false,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "canvas": {
+      "x": 320,
+      "y": 204,
+      "width": 800,
+      "height": 600,
+      "bottom": 804,
+      "right": 1120
+    },
+    "canvasTouchAction": "none",
+    "canvasUserSelect": "none",
+    "crt": {
+      "x": 296,
+      "y": 180,
+      "width": 848,
+      "height": 674,
+      "bottom": 854,
+      "right": 1144
+    },
+    "gamepad": {
+      "x": 194,
+      "y": 870,
+      "width": 1052,
+      "height": 344.84375,
+      "bottom": 1214.84375,
+      "right": 1246
+    },
+    "gapCrtPad": 16,
+    "hudButtons": [
+      {
+        "text": "PAUSA",
+        "x": 213,
+        "y": 106,
+        "width": 100,
+        "height": 41,
+        "bottom": 147,
+        "right": 313,
+        "fontSize": "10px"
+      },
+      {
+        "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+        "x": 323,
+        "y": 106,
+        "width": 337.90625,
+        "height": 41,
+        "bottom": 147,
+        "right": 660.90625,
+        "fontSize": "10px"
+      },
+      {
+        "text": "FIN",
+        "x": 670.90625,
+        "y": 106,
+        "width": 76.8125,
+        "height": 41,
+        "bottom": 147,
+        "right": 747.71875,
+        "fontSize": "10px"
+      },
+      {
+        "text": "SALIR",
+        "x": 757.71875,
+        "y": 106,
+        "width": 100,
+        "height": 41,
+        "bottom": 147,
+        "right": 857.71875,
+        "fontSize": "10px"
+      }
+    ],
+    "brand": "ARCADE VAULT◆METEOR STORM",
+    "legend": "← → GIRAR · ↑ ACELERAR · ESPACIO DISPARAR · P PAUSA",
+    "disabled": [
+      "Abajo",
+      "Cambiar colores"
+    ],
+    "labels": [
+      "Acelerar",
+      "Girar a la izquierda",
+      "Girar a la derecha",
+      "Abajo",
+      "Cambiar colores",
+      "Pausa",
+      "Acelerar",
+      "Disparar"
+    ],
+    "rotateNotice": null,
+    "paused": false,
+    "orientation": "landscape-primary",
+    "padRow": {
+      "dpad": 955.25,
+      "mid": 972.75,
+      "actions": 996.25
+    },
+    "scrollAfterArrows": 0,
+    "scrollForPad": 411,
+    "mouseHeldOn": true,
+    "homeUrl": "http://localhost:3011/",
+    "exitUrl": "http://localhost:3011/juegos/asteroids"
+  },
+  "regression-neon-ascent": {
+    "nav": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "canvas": {
+      "x": 34.21875,
+      "y": 136,
+      "width": 321.5625,
+      "height": 490,
+      "bottom": 626,
+      "right": 355.78125
+    },
+    "canvasTouchAction": "none",
+    "canvasUserSelect": "none",
+    "crt": {
+      "x": 28.21875,
+      "y": 130,
+      "width": 333.5625,
+      "height": 502,
+      "bottom": 632,
+      "right": 361.78125
+    },
+    "gamepad": {
+      "x": 8,
+      "y": 648,
+      "width": 374,
+      "height": 178,
+      "bottom": 826,
+      "right": 382
+    },
+    "gapCrtPad": 16,
+    "hudButtons": [
+      {
+        "text": "PAUSA",
+        "x": 17,
+        "y": 17,
+        "width": 113.328125,
+        "height": 44,
+        "bottom": 61,
+        "right": 130.328125,
+        "fontSize": "10px"
+      },
+      {
+        "text": "COLORES: CLASSICCOLORES",
+        "x": 138.328125,
+        "y": 17,
+        "width": 113.328125,
+        "height": 44,
+        "bottom": 61,
+        "right": 251.65625,
+        "fontSize": "10px"
+      },
+      {
+        "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+        "x": 259.65625,
+        "y": 17,
+        "width": 113.34375,
+        "height": 44,
+        "bottom": 61,
+        "right": 373,
+        "fontSize": "10px"
+      },
+      {
+        "text": "FIN",
+        "x": 17,
+        "y": 69,
+        "width": 174,
+        "height": 44,
+        "bottom": 113,
+        "right": 191,
+        "fontSize": "10px"
+      },
+      {
+        "text": "SALIR",
+        "x": 199,
+        "y": 69,
+        "width": 174,
+        "height": 44,
+        "bottom": 113,
+        "right": 373,
+        "fontSize": "10px"
+      }
+    ],
+    "brand": "ARCADE VAULT◆NEON ASCENT",
+    "legend": "ESPACIO / ↑ / W SALTAR · ← → HACIA LA OTRA PARED · P PAUSA",
+    "disabled": [
+      "Abajo"
+    ],
+    "labels": [
+      "Saltar",
+      "Saltar a la izquierda",
+      "Saltar a la derecha",
+      "Abajo",
+      "Cambiar colores",
+      "Pausa",
+      "Saltar",
+      "Saltar"
+    ],
+    "rotateNotice": null,
+    "paused": false,
+    "orientation": "portrait-primary"
+  },
+  "regression-circuit-cross": {
+    "nav": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "canvas": {
+      "x": 14,
+      "y": 136,
+      "width": 362,
+      "height": 482.65625,
+      "bottom": 618.65625,
+      "right": 376
+    },
+    "canvasTouchAction": "none",
+    "canvasUserSelect": "none",
+    "crt": {
+      "x": 8,
+      "y": 130,
+      "width": 374,
+      "height": 494.65625,
+      "bottom": 624.65625,
+      "right": 382
+    },
+    "gamepad": {
+      "x": 8,
+      "y": 640.65625,
+      "width": 374,
+      "height": 178,
+      "bottom": 818.65625,
+      "right": 382
+    },
+    "gapCrtPad": 16,
+    "hudButtons": [
+      {
+        "text": "PAUSA",
+        "x": 17,
+        "y": 17,
+        "width": 113.328125,
+        "height": 44,
+        "bottom": 61,
+        "right": 130.328125,
+        "fontSize": "10px"
+      },
+      {
+        "text": "COLORES: CLASSICCOLORES",
+        "x": 138.328125,
+        "y": 17,
+        "width": 113.328125,
+        "height": 44,
+        "bottom": 61,
+        "right": 251.65625,
+        "fontSize": "10px"
+      },
+      {
+        "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+        "x": 259.65625,
+        "y": 17,
+        "width": 113.34375,
+        "height": 44,
+        "bottom": 61,
+        "right": 373,
+        "fontSize": "10px"
+      },
+      {
+        "text": "FIN",
+        "x": 17,
+        "y": 69,
+        "width": 174,
+        "height": 44,
+        "bottom": 113,
+        "right": 191,
+        "fontSize": "10px"
+      },
+      {
+        "text": "SALIR",
+        "x": 199,
+        "y": 69,
+        "width": 174,
+        "height": 44,
+        "bottom": 113,
+        "right": 373,
+        "fontSize": "10px"
+      }
+    ],
+    "brand": "ARCADE VAULT◆CIRCUIT CROSS",
+    "legend": "FLECHAS / WASD MOVER · ESPACIO AVANZAR · P PAUSA",
+    "disabled": [],
+    "labels": [
+      "Arriba",
+      "Izquierda",
+      "Derecha",
+      "Abajo",
+      "Cambiar colores",
+      "Pausa",
+      "Avanzar",
+      "Avanzar"
+    ],
+    "rotateNotice": null,
+    "paused": false,
+    "orientation": "portrait-primary"
+  },
+  "nav/biblioteca": true,
+  "nav/juegos/falling-blocks/jugar": true
+}

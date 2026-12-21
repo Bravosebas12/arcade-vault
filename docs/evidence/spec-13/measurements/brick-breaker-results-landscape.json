@@ -1,0 +1,106 @@
+{
+  "mobile-844": {
+    "nav": false,
+    "scrollWidth": 844,
+    "innerWidth": 844,
+    "innerHeight": 390,
+    "canvas": {
+      "x": 262,
+      "y": 204,
+      "width": 320,
+      "height": 240,
+      "bottom": 444,
+      "right": 582
+    },
+    "canvasRatio": 1.3333333333333333,
+    "canvasStyle": {
+      "touchAction": "none",
+      "userSelect": "none"
+    },
+    "crt": {
+      "x": 238,
+      "y": 180,
+      "width": 368,
+      "height": 352.390625,
+      "bottom": 532.390625,
+      "right": 606
+    },
+    "gamepad": {
+      "x": 24,
+      "y": 548.390625,
+      "width": 796,
+      "height": 344.84375,
+      "bottom": 893.234375,
+      "right": 820
+    },
+    "gapCrtPad": 16,
+    "hudButtons": [
+      {
+        "text": "REANUDAR",
+        "x": 43,
+        "y": 106,
+        "width": 134.8125,
+        "height": 41,
+        "bottom": 147,
+        "right": 177.8125
+      },
+      {
+        "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+        "x": 187.8125,
+        "y": 106,
+        "width": 337.90625,
+        "height": 41,
+        "bottom": 147,
+        "right": 525.71875
+      },
+      {
+        "text": "FIN",
+        "x": 535.71875,
+        "y": 106,
+        "width": 76.8125,
+        "height": 41,
+        "bottom": 147,
+        "right": 612.53125
+      },
+      {
+        "text": "SALIR",
+        "x": 622.53125,
+        "y": 106,
+        "width": 100,
+        "height": 41,
+        "bottom": 147,
+        "right": 722.53125
+      }
+    ],
+    "hudStatsVisible": true,
+    "startSelectVisible": true,
+    "brand": "ARCADE VAULT◆BRICK BREAKER",
+    "legend": "← → MOVER LA PALA · RATÓN O DEDO SOBRE LA PANTALLA · P PAUSA",
+    "legendVisible": true,
+    "disabled": [
+      "Arriba",
+      "Abajo",
+      "Cambiar colores",
+      "Botón B",
+      "Botón A"
+    ],
+    "labels": [
+      "Arriba",
+      "Mover la pala a la izquierda",
+      "Mover la pala a la derecha",
+      "Abajo",
+      "Cambiar colores",
+      "Pausa",
+      "Botón B",
+      "Botón A"
+    ],
+    "rotateNotice": "GIRA EL MÓVILBRICK BREAKER SE JUEGA EN VERTICAL",
+    "modal": false,
+    "orientation": "landscape-primary",
+    "firstHud": "REANUDAR",
+    "backPortrait": {
+      "notice": 0,
+      "firstHud": "REANUDAR"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+ "landscape": {
+  "sameCanvasAfter800ms": true,
+  "paused": "REANUDAR"
+ },
+ "tablet": {
+  "scrollY": 411,
+  "before": {
+   "x": 11,
+   "y": 10
+  },
+  "after": {
+   "x": 11,
+   "y": 7
+  },
+  "ok": true
+ },
+ "desktopMouse": {
+  "before": {
+   "x": 10,
+   "y": 10
+  },
+  "after": {
+   "x": 10,
+   "y": 13
+  },
+  "ok": true
+ },
+ "back": {
+  "visibleGuardar": false,
+  "countGuardar": 1,
+  "where": "<div class=\"faq-a\">No. Puedes jugar como invitado. Si quieres guardar tu puntuación y aparecer en el ranking, regístrate en 10 segundos.</div>"
+ }
+}

@@ -1,0 +1,147 @@
+{
+  "desktop-1440": {
+    "nav": false,
+    "compact": true,
+    "scrollWidth": 1440,
+    "scrollHeight": 1273,
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "hud": {
+      "x": 194,
+      "y": 32,
+      "width": 1052,
+      "height": 73,
+      "bottom": 105,
+      "right": 1246
+    },
+    "hudStats": [
+      "Jugador",
+      "Puntuación",
+      "Nivel"
+    ],
+    "canvas": {
+      "x": 510,
+      "y": 147,
+      "width": 420,
+      "height": 600,
+      "bottom": 747,
+      "right": 930
+    },
+    "canvasTouchAction": "none",
+    "canvasUserSelect": "none",
+    "crt": {
+      "x": 486,
+      "y": 123,
+      "width": 468,
+      "height": 693.59375,
+      "bottom": 816.59375,
+      "right": 954
+    },
+    "gamepad": {
+      "x": 194,
+      "y": 832.59375,
+      "width": 1052,
+      "height": 344.84375,
+      "bottom": 1177.4375,
+      "right": 1246
+    },
+    "gapCrtPad": 16,
+    "hudButtons": [
+      {
+        "text": "PAUSA",
+        "x": 582.28125,
+        "y": 48,
+        "width": 100,
+        "height": 41,
+        "bottom": 89,
+        "right": 682.28125,
+        "fontSize": "10px"
+      },
+      {
+        "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+        "x": 692.28125,
+        "y": 48,
+        "width": 337.90625,
+        "height": 41,
+        "bottom": 89,
+        "right": 1030.1875,
+        "fontSize": "10px"
+      },
+      {
+        "text": "FIN",
+        "x": 1040.1875,
+        "y": 48,
+        "width": 76.8125,
+        "height": 41,
+        "bottom": 89,
+        "right": 1117,
+        "fontSize": "10px"
+      },
+      {
+        "text": "SALIR",
+        "x": 1127,
+        "y": 48,
+        "width": 100,
+        "height": 41,
+        "bottom": 89,
+        "right": 1227,
+        "fontSize": "10px"
+      }
+    ],
+    "brand": "ARCADE VAULT◆FALLING BLOCKS",
+    "legend": "← → MOVER · ↑ / X ROTAR · ↓ BAJAR · ESPACIO CAÍDA · P PAUSA",
+    "legendVisible": true,
+    "disabled": [
+      "Cambiar colores"
+    ],
+    "labels": {
+      "dp.dp-up": "Rotar",
+      "dp.dp-left": "Mover a la izquierda",
+      "dp.dp-right": "Mover a la derecha",
+      "dp.dp-down": "Bajar",
+      "gp-pill.is-disabled": "Cambiar colores",
+      "gp-pill.primary": "Pausa",
+      "ab.b": "Caída rápida",
+      "ab.a": "Rotar"
+    },
+    "rotateNotice": null,
+    "pauseLabel": "PAUSA",
+    "orientation": "landscape-primary",
+    "padRow": {
+      "dpad": 917.84375,
+      "mid": 935.34375,
+      "actions": 958.84375,
+      "a": 958.84375,
+      "b": 958.84375
+    },
+    "canvasIntrinsic": {
+      "w": 420,
+      "h": 600
+    },
+    "keyboard": {
+      "leftDelta": -1,
+      "rightDelta": 1,
+      "heldLeftMinCol": 0,
+      "downRows": 1,
+      "downScore": 1,
+      "xRotated": true,
+      "upRotated": true,
+      "spaceLocked": 4,
+      "pAfter": "REANUDAR",
+      "escAfter": "PAUSA",
+      "scrollY": 0
+    },
+    "startPause": "REANUDAR",
+    "startResume": "PAUSA",
+    "mouseHeld": {
+      "on": true,
+      "from": 4,
+      "to": 0
+    },
+    "homeUrl": "http://localhost:3012/",
+    "afterHomeScore": 0,
+    "afterHomeLocked": 0,
+    "exitUrl": "http://localhost:3012/juegos/falling-blocks"
+  },
+  "consoleErrors": []
+}

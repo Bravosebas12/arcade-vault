@@ -2,6 +2,7 @@
 
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { H, W } from "@/features/arcade/brick-breaker/engine/constants";
+import { brickBreakerInput, pointerToLogicalX } from "@/features/arcade/brick-breaker/engine/input";
 import { drawBrickBreaker } from "@/features/arcade/brick-breaker/engine/render";
 import { SPRITESHEET_URL } from "@/features/arcade/brick-breaker/engine/sprites";
 import {
@@ -12,6 +13,7 @@ import {
   type BrickBreakerState,
 } from "@/features/arcade/brick-breaker/engine/state";
 import { hudScale } from "@/features/arcade/lib/hud-scale";
+import { EMPTY_PAD_HELD } from "@/features/arcade/lib/pad-presses";
 import { DEFAULT_ARCADE_PALETTE, readArcadePalette } from "@/features/arcade/lib/palette";
 import { useGameLoop } from "@/features/arcade/lib/use-game-loop";
 import { useKeys } from "@/features/arcade/lib/use-keys";
@@ -33,10 +35,11 @@ const SOUND_URLS: Record<BrickBreakerEvent, string> = {
 const sameStats = (a: GameStats, b: GameStats) => a.score === b.score && a.lives === b.lives && a.level === b.level;
 
 /**
- * Brick breaker canvas: owns the game state, loop, keyboard, mouse and sounds; obeys the container
- * through ArcadeCanvasProps. P and Escape belong to the container's pause.
+ * Brick breaker canvas: owns the game state, loop, keyboard, pointer (mouse or finger) and sounds;
+ * obeys the container through ArcadeCanvasProps. P and Escape belong to the container's pause. The
+ * virtual gamepad's held ← / → (SPEC 13) move the paddle like the arrow keys.
  */
-export function BrickBreakerCanvas({ paused, runId, onStats, onGameOver }: ArcadeCanvasProps) {
+export function BrickBreakerCanvas({ paused, runId, onStats, onGameOver, padBus }: ArcadeCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const runRef = useRef<Run | null>(null);
   const paletteRef = useRef(DEFAULT_ARCADE_PALETTE);
@@ -45,10 +48,16 @@ export function BrickBreakerCanvas({ paused, runId, onStats, onGameOver }: Arcad
   const pausedRef = useRef(paused);
   const sheetRef = useRef<HTMLImageElement | null>(null);
   const soundsRef = useRef<Partial<Record<BrickBreakerEvent, HTMLAudioElement>>>({});
-  /** Last mouse x in logical coordinates, consumed by the next step. */
+  /** The gamepad bus (SPEC 16); its held buttons are read every frame (the loop doesn't run while paused). */
+  const padBusRef = useRef(padBus);
+  /** Last pointer (mouse or finger) x in logical coordinates, consumed by the next step. */
   const pointerXRef = useRef<number | null>(null);
   const [sheetLoaded, setSheetLoaded] = useState(false);
   const keys = useKeys(!paused);
+
+  useEffect(() => {
+    padBusRef.current = padBus;
+  }, [padBus]);
 
   const paint = (state: BrickBreakerState) => {
     const ctx = canvasRef.current?.getContext("2d");
@@ -128,16 +137,34 @@ export function BrickBreakerCanvas({ paused, runId, onStats, onGameOver }: Arcad
     repaint();
   }, [paused]);
 
-  // The mouse centers the paddle on the pointer, converted to logical coordinates; ignored while paused.
+  // The pointer centers the paddle on its x, converted to logical coordinates; ignored while paused.
+  // The mouse steers by hovering (pointermove fires without a button, like mousemove did). A finger
+  // (or a primary click) captures the pointer on pointerdown so a drag keeps steering outside the
+  // canvas; preventDefault there stops the compatibility mouse events.
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas || paused) return;
-    const onMouseMove = (e: MouseEvent) => {
+    const steer = (e: PointerEvent) => {
       const rect = canvas.getBoundingClientRect();
-      if (rect.width > 0) pointerXRef.current = ((e.clientX - rect.left) * W) / rect.width;
+      const x = pointerToLogicalX(e.clientX, rect.left, rect.width);
+      if (x !== null) pointerXRef.current = x;
     };
-    canvas.addEventListener("mousemove", onMouseMove);
-    return () => canvas.removeEventListener("mousemove", onMouseMove);
+    const onPointerDown = (e: PointerEvent) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      steer(e);
+      try {
+        canvas.setPointerCapture(e.pointerId);
+      } catch {
+        // The pointer is already gone: steering without capture still works.
+      }
+    };
+    canvas.addEventListener("pointermove", steer);
+    canvas.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      canvas.removeEventListener("pointermove", steer);
+      canvas.removeEventListener("pointerdown", onPointerDown);
+    };
   }, [paused]);
 
   // A new game on mount (also when the route is shown again) and on every "JUGAR DE NUEVO".
@@ -157,7 +184,8 @@ export function BrickBreakerCanvas({ paused, runId, onStats, onGameOver }: Arcad
   useGameLoop((dt) => {
     const run = runRef.current;
     if (!run || run.over) return;
-    const input = { left: keys.isDown("ArrowLeft"), right: keys.isDown("ArrowRight"), pointerX: pointerXRef.current };
+    const keyboard = { left: keys.isDown("ArrowLeft"), right: keys.isDown("ArrowRight") };
+    const input = brickBreakerInput(keyboard, padBusRef.current?.held() ?? EMPTY_PAD_HELD, pointerXRef.current);
     pointerXRef.current = null;
     run.state = stepBrickBreaker(run.state, input, dt);
     paint(run.state);
@@ -180,7 +208,15 @@ export function BrickBreakerCanvas({ paused, runId, onStats, onGameOver }: Arcad
       width={W}
       height={H}
       aria-label="Partida en curso"
-      style={{ display: "block", width: "100%", height: "auto" }}
+      style={{
+        display: "block",
+        width: "100%",
+        height: "auto",
+        touchAction: "none",
+        userSelect: "none",
+        WebkitUserSelect: "none",
+        WebkitTouchCallout: "none",
+      }}
     />
   );
 }

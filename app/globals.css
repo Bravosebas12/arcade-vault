@@ -1874,6 +1874,9 @@ html:has(.av-arena-compact), body:has(.av-arena-compact) { overscroll-behavior-y
   .av-arena-compact .hud-actions { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; width: 100%; }
   .av-arena-compact .hud-actions .btn { grid-column: span 2; min-width: 0; min-height: 44px; padding: 6px 4px; gap: 6px; font-size: 10px; line-height: 1.3; letter-spacing: 0.04em; text-align: center; }
   .av-arena-compact .hud-actions .btn:nth-last-child(-n + 2) { grid-column: span 3; }
+  /* SPEC 11: 4 buttons (no COLORES): 2×2, 3 columns each (PAUSA | ARCADE VAULT, FIN | SALIR). */
+  .av-arena-compact .hud-actions .btn:first-child:nth-last-child(4),
+  .av-arena-compact .hud-actions .btn:first-child:nth-last-child(4) ~ .btn { grid-column: span 3; }
   .av-arena-compact .crt { --arena-chrome: 354px; --arena-pad: 6px; padding: 6px; border-radius: 16px; }
   .av-arena-compact .crt-bottom { display: none; }
 }

@@ -1,0 +1,147 @@
+{
+  "desktop-1440": {
+    "nav": false,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "canvas": {
+      "x": 320,
+      "y": 204,
+      "width": 800,
+      "height": 600,
+      "bottom": 804,
+      "right": 1120
+    },
+    "canvasRatio": 1.3333333333333333,
+    "canvasStyle": {
+      "touchAction": "none",
+      "userSelect": "none"
+    },
+    "crt": {
+      "x": 296,
+      "y": 180,
+      "width": 848,
+      "height": 674,
+      "bottom": 854,
+      "right": 1144
+    },
+    "gamepad": {
+      "x": 194,
+      "y": 870,
+      "width": 1052,
+      "height": 344.84375,
+      "bottom": 1214.84375,
+      "right": 1246
+    },
+    "gapCrtPad": 16,
+    "hudButtons": [
+      {
+        "text": "PAUSA",
+        "x": 213,
+        "y": 106,
+        "width": 100,
+        "height": 41,
+        "bottom": 147,
+        "right": 313
+      },
+      {
+        "text": "REGRESAR AL ARCADE VAULTARCADE VAULT",
+        "x": 323,
+        "y": 106,
+        "width": 337.90625,
+        "height": 41,
+        "bottom": 147,
+        "right": 660.90625
+      },
+      {
+        "text": "FIN",
+        "x": 670.90625,
+        "y": 106,
+        "width": 76.8125,
+        "height": 41,
+        "bottom": 147,
+        "right": 747.71875
+      },
+      {
+        "text": "SALIR",
+        "x": 757.71875,
+        "y": 106,
+        "width": 100,
+        "height": 41,
+        "bottom": 147,
+        "right": 857.71875
+      }
+    ],
+    "hudStatsVisible": true,
+    "startSelectVisible": true,
+    "brand": "ARCADE VAULT◆BRICK BREAKER",
+    "legend": "← → MOVER LA PALA · RATÓN O DEDO SOBRE LA PANTALLA · P PAUSA",
+    "legendVisible": true,
+    "disabled": [
+      "Arriba",
+      "Abajo",
+      "Cambiar colores",
+      "Botón B",
+      "Botón A"
+    ],
+    "labels": [
+      "Arriba",
+      "Mover la pala a la izquierda",
+      "Mover la pala a la derecha",
+      "Abajo",
+      "Cambiar colores",
+      "Pausa",
+      "Botón B",
+      "Botón A"
+    ],
+    "rotateNotice": null,
+    "modal": false,
+    "orientation": "landscape-primary",
+    "padRow": {
+      "dpad": 955.25,
+      "mid": 972.75,
+      "actions": 996.25
+    },
+    "mouse": [
+      {
+        "expected": 160,
+        "paddle": 159.5
+      },
+      {
+        "expected": 600,
+        "paddle": 599.5
+      }
+    ],
+    "keyboard": {
+      "before": 600.5,
+      "afterLeft400": 438.5,
+      "afterRight200": 519.5,
+      "scrollY": 0
+    },
+    "pauses": {
+      "p": "REANUDAR",
+      "pAgain": "PAUSA",
+      "esc": "REANUDAR",
+      "escAgain": "PAUSA",
+      "start": "REANUDAR",
+      "startAgain": "PAUSA",
+      "hud": "REANUDAR",
+      "hudAgain": "PAUSA"
+    },
+    "mousePad": {
+      "before": 519.5,
+      "held300": 394.5,
+      "heldOn": true,
+      "afterRelease": 394.5,
+      "afterRelease300": 394.5
+    },
+    "homeUrl": "http://localhost:3013/",
+    "exitUrl": "http://localhost:3013/juegos/brick-breaker",
+    "detailHasNav": true,
+    "backToRoute": {
+      "url": "http://localhost:3013/juegos/brick-breaker/jugar",
+      "modal": 0,
+      "firstHud": "PAUSA"
+    }
+  }
+}

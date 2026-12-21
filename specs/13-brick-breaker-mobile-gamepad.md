@@ -1,8 +1,9 @@
 # SPEC 13 — BRICK BREAKER jugable en móvil con el mando virtual
 
-> **Estado:** Borrador
+> **Estado:** Aprobado
 > **Depende de:** SPEC 08, SPEC 10
 > **Fecha:** 2026-12-21
+> **Nota de implementación:** se implementó sobre SPEC 16, así que los botones mantenidos no llegan al canvas como una prop `padHeld` (la que describe este spec), sino por el mismo `PadBus` que las pulsaciones: `padBus.held()` (y `hold` / `releaseAll` en `ArcadePlayer`). El comportamiento es el descrito. Ver `docs/evidence/spec-13/README.md` (Integración con SPEC 16).
 > **Objetivo:** Que `brick-breaker` se juegue entero en un móvil de 390 px sin teclado ni ratón, con la pantalla inmersiva de NEON ASCENT (sin barra de navegación, mando virtual bajo el CRT, modo compacto y aviso "GIRA EL MÓVIL"), sin cambiar cómo se juega con teclado y ratón.
 
 ---
@@ -237,52 +238,52 @@ Verificación con Playwright (`playwright-core` + Chromium) sobre `npm run build
 
 **Pantalla**
 
-- [ ] En `/juegos/brick-breaker/jugar` no existe `.av-nav` en ningún viewport. En `/juegos/brick-breaker` sí existe.
-- [ ] El HUD muestra PAUSA, REGRESAR AL ARCADE VAULT ("ARCADE VAULT" a ≤ 620 px), FIN y SALIR, y no muestra COLORES.
-- [ ] REGRESAR lleva a `/` y SALIR a `/juegos/brick-breaker`, sin confirmación. Al volver a la ruta empieza una partida nueva.
-- [ ] La separación entre el borde inferior del CRT y el mando mide 16 px (±1).
+- [x] En `/juegos/brick-breaker/jugar` no existe `.av-nav` en ningún viewport. En `/juegos/brick-breaker` sí existe.
+- [x] El HUD muestra PAUSA, REGRESAR AL ARCADE VAULT ("ARCADE VAULT" a ≤ 620 px), FIN y SALIR, y no muestra COLORES.
+- [x] REGRESAR lleva a `/` y SALIR a `/juegos/brick-breaker`, sin confirmación. Al volver a la ruta empieza una partida nueva.
+- [x] La separación entre el borde inferior del CRT y el mando mide 16 px (±1).
 
 **390×844 táctil**
 
-- [ ] `document.documentElement.scrollWidth` ≤ 390.
-- [ ] El canvas mide ≥ 355 px de ancho y mantiene 4:3 (±1 px).
-- [ ] El borde inferior de `.av-gamepad` está a ≤ 844 px sin desplazar: HUD, canvas y mando se ven a la vez.
-- [ ] Los 4 botones del HUD forman una rejilla 2×2. Cada uno mide ≥ 44 px de alto, con ≥ 8 px de separación.
-- [ ] PAUSA ↔ REANUDAR no mueve la caja de ningún botón (diferencia de `getBoundingClientRect` = 0).
-- [ ] No se ve la fila START/SELECT. ↑, ↓, A y B tienen `aria-disabled="true"`.
+- [x] `document.documentElement.scrollWidth` ≤ 390.
+- [x] El canvas mide ≥ 355 px de ancho y mantiene 4:3 (±1 px).
+- [x] El borde inferior de `.av-gamepad` está a ≤ 844 px sin desplazar: HUD, canvas y mando se ven a la vez.
+- [x] Los 4 botones del HUD forman una rejilla 2×2. Cada uno mide ≥ 44 px de alto, con ≥ 8 px de separación.
+- [x] PAUSA ↔ REANUDAR no mueve la caja de ningún botón (diferencia de `getBoundingClientRect` = 0).
+- [x] No se ve la fila START/SELECT. ↑, ↓, A y B tienen `aria-disabled="true"`.
 
 **360×640 táctil**
 
-- [ ] `scrollWidth` ≤ 360, canvas ≥ 325 px de ancho y borde inferior del mando ≤ 640.
+- [x] `scrollWidth` ≤ 360, canvas ≥ 325 px de ancho y borde inferior del mando ≤ 640.
 
 **844×390 táctil**
 
-- [ ] Durante la partida se ve "GIRA EL MÓVIL" y el juego está en pausa. Con el modal de GAME OVER abierto, el aviso no aparece.
-- [ ] `scrollWidth` ≤ 844: la barra de navegación ya no desborda.
+- [x] Durante la partida se ve "GIRA EL MÓVIL" y el juego está en pausa. Con el modal de GAME OVER abierto, el aviso no aparece.
+- [x] `scrollWidth` ≤ 844: la barra de navegación ya no desborda.
 
 **1440×900 (ratón y teclado)**
 
-- [ ] El canvas mide 800×600.
-- [ ] La cruceta, START/SELECT y A/B están en una sola fila. El borde superior de `.av-gamepad` está a < 900 px.
-- [ ] Mover el ratón sobre el canvas centra la pala en el puntero. ← y → la mueven. P, Escape, START y PAUSA pausan y reanudan.
-- [ ] Clic mantenido en ← de la cruceta mueve la pala. Al soltar, para.
+- [x] El canvas mide 800×600.
+- [x] La cruceta, START/SELECT y A/B están en una sola fila. El borde superior de `.av-gamepad` está a < 900 px.
+- [x] Mover el ratón sobre el canvas centra la pala en el puntero. ← y → la mueven. P, Escape, START y PAUSA pausan y reanudan.
+- [x] Clic mantenido en ← de la cruceta mueve la pala. Al soltar, para.
 
 **Táctil (390×844)**
 
-- [ ] Arrastrar el dedo por el canvas lleva la pala bajo el dedo. Su centro, leído con `getImageData` en la fila de la pala, queda a ≤ 2 % del ancho del canvas de la x del dedo.
-- [ ] Si el dedo sale del canvas durante el arrastre, la pala sigue al dedo (limitada a las paredes).
-- [ ] Durante el arrastre: `scrollY` sigue en 0, `visualViewport.scale` sigue en 1 y no hay texto seleccionado.
-- [ ] Mantener ← de la cruceta 1 s mueve la pala hasta la pared o unos 400 px lógicos. Al soltar, la pala se detiene en el siguiente fotograma.
-- [ ] Si el dedo se desliza fuera del botón mientras lo mantiene y se levanta fuera, la pala también se detiene (el botón pierde `.on`).
-- [ ] En pausa, mantener ← no mueve la pala. Al reanudar con el dedo aún pulsado, la pala vuelve a moverse.
-- [ ] Una partida completa (perder las 3 vidas) se juega solo con táctil y termina en el modal de GAME OVER. GUARDAR y JUGAR DE NUEVO funcionan con toques.
+- [x] Arrastrar el dedo por el canvas lleva la pala bajo el dedo. Su centro, leído con `getImageData` en la fila de la pala, queda a ≤ 2 % del ancho del canvas de la x del dedo.
+- [x] Si el dedo sale del canvas durante el arrastre, la pala sigue al dedo (limitada a las paredes).
+- [x] Durante el arrastre: `scrollY` sigue en 0, `visualViewport.scale` sigue en 1 y no hay texto seleccionado.
+- [x] Mantener ← de la cruceta 1 s mueve la pala hasta la pared o unos 400 px lógicos. Al soltar, la pala se detiene en el siguiente fotograma.
+- [x] Si el dedo se desliza fuera del botón mientras lo mantiene y se levanta fuera, la pala también se detiene (el botón pierde `.on`).
+- [x] En pausa, mantener ← no mueve la pala. Al reanudar con el dedo aún pulsado, la pala vuelve a moverse.
+- [x] Una partida completa (perder las 3 vidas) se juega solo con táctil y termina en el modal de GAME OVER. GUARDAR y JUGAR DE NUEVO funcionan con toques.
 
 **Regresiones**
 
 - [ ] NEON ASCENT se juega igual: cruceta, A/B, START y COLORES. Su canvas no recibe `padHeld`.
-- [ ] Los juegos que aún no tengan su spec móvil siguen con la barra de navegación y sin mando.
-- [ ] `npm test`, `npm run lint`, `npx tsc --noEmit` y `npm run build` pasan.
-- [ ] `docs/evidence/spec-13/README.md` existe con su tabla de capturas y veredictos.
+- [x] Los juegos que aún no tengan su spec móvil siguen con la barra de navegación y sin mando.
+- [x] `npm test`, `npm run lint`, `npx tsc --noEmit` y `npm run build` pasan.
+- [x] `docs/evidence/spec-13/README.md` existe con su tabla de capturas y veredictos.
 
 ---
 

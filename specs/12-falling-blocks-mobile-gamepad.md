@@ -1,8 +1,9 @@
 # SPEC 12 — FALLING BLOCKS jugable en móvil con el mando virtual
 
-> **Estado:** Borrador
+> **Estado:** Aprobado
 > **Depende de:** SPEC 07 (FALLING BLOCKS), SPEC 10 (mando virtual, modo compacto, pantalla inmersiva)
 > **Fecha:** 2026-12-21
+> **Nota de implementación:** se implementó sobre SPEC 16, así que los botones mantenidos no llegan al canvas como una prop `padHeld` (la que describe este spec), sino por el mismo `PadBus` que las pulsaciones: `padBus.held()` (y `hold` / `releaseAll` en `ArcadePlayer`). El comportamiento es el descrito. Ver `docs/evidence/spec-12/README.md` (Integración con SPEC 16).
 > **Objetivo:** Que `falling-blocks` (FALLING BLOCKS, `/juegos/falling-blocks/jugar`, canvas 420×600) se juegue entero sin teclado, con el mando virtual de SPEC 10 debajo del CRT, en la misma pantalla inmersiva que NEON ASCENT (sin barra de navegación, HUD con PAUSA, REGRESAR AL ARCADE VAULT, FIN y SALIR, modo compacto en móvil vertical y aviso "GIRA EL MÓVIL" en móvil horizontal), sin cambiar las reglas, la puntuación ni el teclado.
 
 ---
@@ -171,34 +172,34 @@ docs/evidence/spec-12/                               # capturas revisadas + READ
 
 **Juego en móvil (390×844, táctil):**
 
-- [ ] `npm run lint`, `npx tsc --noEmit`, `npm test` y `npm run build` terminan sin errores.
-- [ ] En `/juegos/falling-blocks/jugar` no hay `.av-nav` ni hueco donde estaba; el HUD empieza en y ≈ 8.
-- [ ] `document.documentElement.scrollWidth` ≤ 390 (hoy 396), y ≤ 360 a 360×640.
-- [ ] HUD (2×2: PAUSA | ARCADE VAULT / FIN | SALIR), pantalla y mando se ven a la vez sin desplazar: la pantalla mide **al menos 330 px de ancho** (≈ 343×490 previsto) y el borde inferior del mando queda ≤ 844. A 360×640, la pantalla mide al menos 190 px de ancho y el mando termina ≤ 640.
-- [ ] Los botones del HUD miden ≥ 44 px de alto, con ≥ 8 px de separación y letra de 10 px; pausar no mueve ningún botón. El CRT está a 16 px del mando.
-- [ ] Un toque en ← o → mueve la pieza exactamente una casilla; mantenerlo 1 s la lleva a la pared (repite tras 0,17 s cada 0,05 s); al soltar se detiene.
-- [ ] Mantener ↓ baja la pieza y suma 1 punto por fila; cuando la pieza se fija, la siguiente no baja sola hasta soltar y volver a pulsar ↓.
-- [ ] ↑ y A rotan una vez por pulsación (mantener no rota más); B suelta la pieza una sola vez aunque se mantenga.
-- [ ] Mantener ← y pulsar A a la vez mueve y rota; ← y → a la vez no repiten.
-- [ ] Se puede jugar una partida **entera solo con toques**: mover, rotar, bajar, soltar, completar al menos una línea, llegar a GAME OVER, escribir el nombre, GUARDAR y ver la puntuación en el Salón (o en `av_scores` sin Supabase).
-- [ ] Tocar o arrastrar sobre el canvas o el mando no desplaza la página, no hace zoom (`visualViewport.scale` 1) ni selecciona texto; ningún botón se queda marcado `.on` tras soltar.
-- [ ] PAUSA (y START en escritorio) congela el juego; las pulsaciones en pausa no hacen nada y, al reanudar con un botón aún pulsado, no hay un salto de varias casillas.
-- [ ] SELECT está atenuado y con `aria-disabled`; los demás botones tienen los `aria-label` de la tabla.
-- [ ] La columna CONTROLS del canvas nombra las teclas y los botones del mando y no se sale de la columna.
+- [x] `npm run lint`, `npx tsc --noEmit`, `npm test` y `npm run build` terminan sin errores.
+- [x] En `/juegos/falling-blocks/jugar` no hay `.av-nav` ni hueco donde estaba; el HUD empieza en y ≈ 8.
+- [x] `document.documentElement.scrollWidth` ≤ 390 (hoy 396), y ≤ 360 a 360×640.
+- [x] HUD (2×2: PAUSA | ARCADE VAULT / FIN | SALIR), pantalla y mando se ven a la vez sin desplazar: la pantalla mide **al menos 330 px de ancho** (≈ 343×490 previsto) y el borde inferior del mando queda ≤ 844. A 360×640, la pantalla mide al menos 190 px de ancho y el mando termina ≤ 640.
+- [x] Los botones del HUD miden ≥ 44 px de alto, con ≥ 8 px de separación y letra de 10 px; pausar no mueve ningún botón. El CRT está a 16 px del mando.
+- [x] Un toque en ← o → mueve la pieza exactamente una casilla; mantenerlo 1 s la lleva a la pared (repite tras 0,17 s cada 0,05 s); al soltar se detiene.
+- [x] Mantener ↓ baja la pieza y suma 1 punto por fila; cuando la pieza se fija, la siguiente no baja sola hasta soltar y volver a pulsar ↓.
+- [x] ↑ y A rotan una vez por pulsación (mantener no rota más); B suelta la pieza una sola vez aunque se mantenga.
+- [x] Mantener ← y pulsar A a la vez mueve y rota; ← y → a la vez no repiten.
+- [x] Se puede jugar una partida **entera solo con toques**: mover, rotar, bajar, soltar, completar al menos una línea, llegar a GAME OVER, escribir el nombre, GUARDAR y ver la puntuación en el Salón (o en `av_scores` sin Supabase).
+- [x] Tocar o arrastrar sobre el canvas o el mando no desplaza la página, no hace zoom (`visualViewport.scale` 1) ni selecciona texto; ningún botón se queda marcado `.on` tras soltar.
+- [x] PAUSA (y START en escritorio) congela el juego; las pulsaciones en pausa no hacen nada y, al reanudar con un botón aún pulsado, no hay un salto de varias casillas.
+- [x] SELECT está atenuado y con `aria-disabled`; los demás botones tienen los `aria-label` de la tabla.
+- [x] La columna CONTROLS del canvas nombra las teclas y los botones del mando y no se sale de la columna.
 
 **Orientación y escritorio:**
 
-- [ ] A 844×390 (móvil girado) aparece "GIRA EL MÓVIL" / "FALLING BLOCKS SE JUEGA EN VERTICAL" y el juego queda en pausa; al volver a vertical sigue en pausa. Con el modal de GAME OVER abierto no aparece el aviso.
-- [ ] A 1024×768 táctil (tablet) no aparece el aviso y se juega con el mando.
-- [ ] A 1440×900: sin barra de navegación; pantalla de 420×600; HUD con Jugador, Puntuación y Nivel (sin Vidas) y los botones PAUSA, ◀ REGRESAR AL ARCADE VAULT, FIN y SALIR; mando completo con A/B en la misma fila y la leyenda; el ratón juega igual que el dedo.
-- [ ] REGRESAR AL ARCADE VAULT lleva a `/` sin confirmación y, al volver al juego, empieza una partida nueva.
+- [x] A 844×390 (móvil girado) aparece "GIRA EL MÓVIL" / "FALLING BLOCKS SE JUEGA EN VERTICAL" y el juego queda en pausa; al volver a vertical sigue en pausa. Con el modal de GAME OVER abierto no aparece el aviso.
+- [x] A 1024×768 táctil (tablet) no aparece el aviso y se juega con el mando.
+- [x] A 1440×900: sin barra de navegación; pantalla de 420×600; HUD con Jugador, Puntuación y Nivel (sin Vidas) y los botones PAUSA, ◀ REGRESAR AL ARCADE VAULT, FIN y SALIR; mando completo con A/B en la misma fila y la leyenda; el ratón juega igual que el dedo.
+- [x] REGRESAR AL ARCADE VAULT lleva a `/` sin confirmación y, al volver al juego, empieza una partida nueva.
 
 **Sin regresiones:**
 
-- [ ] El teclado funciona exactamente igual que antes (←, →, ↓, ↑, X, Espacio, P, Escape, con la autorrepetición del sistema).
-- [ ] NEON ASCENT se juega y se ve igual (su HUD de 5 botones conserva su rejilla); METEOR STORM, BRICK BREAKER y NEON SNAKE siguen con barra de navegación, sin mando ni `.av-arena-compact`.
-- [ ] No hay migración nueva y el leaderboard (`max_score` 10000000) no cambia.
-- [ ] La consola no muestra errores.
+- [x] El teclado funciona exactamente igual que antes (←, →, ↓, ↑, X, Espacio, P, Escape, con la autorrepetición del sistema).
+- [x] NEON ASCENT se juega y se ve igual (su HUD de 5 botones conserva su rejilla); METEOR STORM, BRICK BREAKER y NEON SNAKE siguen con barra de navegación, sin mando ni `.av-arena-compact`. *(Verificado: BRICK BREAKER y NEON SNAKE sin cambios; METEOR STORM ya es inmersivo por SPEC 11 y se ve igual que en esa rama.)*
+- [x] No hay migración nueva y el leaderboard (`max_score` 10000000) no cambia.
+- [x] La consola no muestra errores.
 
 ---
 
