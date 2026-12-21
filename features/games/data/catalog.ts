@@ -59,6 +59,18 @@ export const GAMES: readonly Game[] = [
     best: 3600,
     plays: "1.2K",
   },
+  {
+    // SPEC 15: designed from scratch (lane-crossing genre, from the game-jam proposal).
+    id: "circuit-cross",
+    title: "CIRCUIT CROSS",
+    short: "Cruza la autopista y el flujo de datos sin perder la carga.",
+    long: "BIT, un robot mensajero, salta de casilla en casilla entre aerodeslizadores a toda velocidad y barcazas que flotan sobre un flujo de datos. Llena los cuatro puertos de carga antes de que se agote la batería; cada ronda el tráfico va más rápido y los bloques glitch se desvanecen bajo tus pies.",
+    cat: "ARCADE",
+    cover: "cover-cross",
+    color: "cyan",
+    best: 2400,
+    plays: "980",
+  },
 ];
 
 export const CATS: readonly CategoryFilter[] = ["TODOS", "ARCADE", "PUZZLE", "SHOOTER", "PLATFORM", "VERSUS"];
