@@ -163,3 +163,17 @@ Migración `20261221120000_add_platform_category_and_neon_ascent_game.sql` aplic
 La fila de prueba (`SPEC10TEST`, id 12) se borró después; `scores` de `neon-ascent` queda vacía.
 
 **Asesores de seguridad:** solo avisos ya existentes: `submit_score` ejecutable por `anon`/`authenticated` (intencional, documentado en CLAUDE.md) y `public.rls_auto_enable()` con el mismo aviso, función que no crea ninguna migración del repositorio (creada desde el panel; conviene revisarla aparte). La migración de SPEC 10 no añade avisos.
+
+## Prueba en un móvil real (2026-12-21)
+
+El usuario jugó una partida completa en su teléfono, por la Wi-Fi, contra el build de producción servido desde el PC (`npx next start -H 0.0.0.0`, ver "Probar en un móvil" en el `README.md` de la raíz).
+
+![Partida terminada en un móvil real](player/real-device/game-over-gamepad.jpg)
+
+| Captura | Qué muestra | Veredicto |
+|---|---|---|
+| `player/real-device/game-over-gamepad.jpg` | Partida jugada solo con táctil hasta el nivel 5 (426 m, 1036 puntos), con drones y tramos peligrosos ya activos; GAME OVER con la causa "DERRIBADO POR UN DRON" y el resumen "426 m · 1036 PUNTOS" dentro del pozo, con su panel. | ✅ |
+| (misma) | Pantalla inmersiva: sin barra de navegación; HUD compacto con PAUSA, COLORES, ARCADE VAULT (flecha SVG), FIN y SALIR en dos filas de botones de 44 px, sin la fila de datos; HUD del canvas con PUNTOS, NV y metros sin solaparse. | ✅ |
+| (misma) | Mando compacto bajo el CRT, separado de la pantalla: cruceta con ↓ atenuado y botones B y A, sin tiras ni START/SELECT; HUD, pantalla y mando caben a la vez sin desplazar. | ✅ |
+
+Confirma en un dispositivo real lo medido con Playwright a 390×844. Sigue pendiente comprobar el sonido en un iPhone.
