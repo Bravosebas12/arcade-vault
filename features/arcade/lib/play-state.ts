@@ -12,6 +12,8 @@ export type ArcadePlayState = {
   /** The save-score modal is open. */
   over: boolean;
   saved: boolean;
+  /** The last save was rejected: that name belongs to an account (SPEC 17). */
+  nameTaken: boolean;
   runId: number;
 };
 
@@ -30,6 +32,8 @@ export type ArcadePlayAction =
   /** FIN button: opens the modal right away (also during the game over delay). */
   | { type: "end" }
   | { type: "saved" }
+  /** Late answer of the save of that run: the modal asks for another name. */
+  | { type: "nameTaken"; runId: number }
   /** Increments runId. */
   | { type: "restart" };
 
@@ -40,6 +44,7 @@ export const initialArcadePlayState: ArcadePlayState = {
   gameOverPending: false,
   over: false,
   saved: false,
+  nameTaken: false,
   runId: 0,
 };
 
@@ -62,7 +67,10 @@ export function arcadePlayReducer(state: ArcadePlayState, action: ArcadePlayActi
     case "end":
       return state.over ? state : { ...state, gameOverPending: false, over: true };
     case "saved":
-      return { ...state, saved: true };
+      return { ...state, saved: true, nameTaken: false };
+    case "nameTaken":
+      // Ignored once the player has started another run.
+      return state.saved && action.runId === state.runId ? { ...state, saved: false, nameTaken: true } : state;
     case "restart":
       return { ...initialArcadePlayState, runId: state.runId + 1 };
   }

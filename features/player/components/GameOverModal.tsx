@@ -3,6 +3,10 @@ import { formatScore } from "@/shared/lib/format";
 type Props = {
   score: number;
   name: string;
+  /** The name is the account's: shown as text, it cannot be edited (SPEC 17). */
+  nameLocked?: boolean;
+  /** The last save was rejected because the name belongs to an account. */
+  nameTaken?: boolean;
   saved: boolean;
   onNameChange: (name: string) => void;
   onSave: () => void;
@@ -10,7 +14,7 @@ type Props = {
   onBackToVault: () => void;
 };
 
-export function GameOverModal({ score, name, saved, onNameChange, onSave, onRestart, onBackToVault }: Props) {
+export function GameOverModal({ score, name, nameLocked = false, nameTaken = false, saved, onNameChange, onSave, onRestart, onBackToVault }: Props) {
   return (
     <div className="modal-bd">
       <div className="modal">
@@ -18,10 +22,17 @@ export function GameOverModal({ score, name, saved, onNameChange, onSave, onRest
         <div className="final-label">PUNTUACIÓN FINAL</div>
         <div className="final">{formatScore(score)}</div>
         {!saved ? (
-          <div className="input-row">
-            <input value={name} onChange={(e) => onNameChange(e.target.value)} placeholder="TUS INICIALES" />
-            <button className="btn yellow" onClick={onSave}>GUARDAR PUNTUACIÓN</button>
-          </div>
+          <>
+            <div className="input-row">
+              {nameLocked ? (
+                <div className="locked-name">{name}</div>
+              ) : (
+                <input value={name} onChange={(e) => onNameChange(e.target.value)} placeholder="TUS INICIALES" aria-label="Nombre" aria-invalid={nameTaken || undefined} aria-describedby={nameTaken ? "name-taken" : undefined} />
+              )}
+              <button className="btn yellow" onClick={onSave}>GUARDAR PUNTUACIÓN</button>
+            </div>
+            {nameTaken && <div id="name-taken" className="auth-error" role="alert">ESE NOMBRE ES DE UNA CUENTA. ELIGE OTRO O INICIA SESIÓN</div>}
+          </>
         ) : (
           <div className="toast-saved">▸ PUNTUACIÓN GUARDADA_</div>
         )}

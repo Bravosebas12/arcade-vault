@@ -14,7 +14,7 @@ import { CrtScreen } from "@/features/player/components/CrtScreen";
 import { GameOverModal } from "@/features/player/components/GameOverModal";
 import { Gamepad, type GamepadTheme } from "@/features/player/components/Gamepad";
 import { Hud } from "@/features/player/components/Hud";
-import { appendScore, readPlayerName, savePlayerName } from "@/features/player/lib/score-storage";
+import { appendScore, readPlayerName, renameLastScore, savePlayerName } from "@/features/player/lib/score-storage";
 import { useSession } from "@/features/session/SessionProvider";
 
 /** Virtual gamepad under the CRT (SPEC 10). */
@@ -121,7 +121,9 @@ export function ArcadePlayer({ game, Canvas, arena = DEFAULT_ARENA_SIZE, compact
   // null until the player edits it, so the default follows the remembered name or the session once hydrated.
   const [editedName, setEditedName] = useState<string | null>(null);
   const rememberedName = useSyncExternalStore(subscribeNoop, readPlayerName, getServerName);
-  const name = editedName ?? rememberedName ?? (user ? user.name : "INVITADO");
+  // An account always signs with its own name, unless the server no longer knows the session (nameTaken).
+  const accountName = user && !state.nameTaken ? user.name : null;
+  const name = accountName ?? editedName ?? rememberedName ?? "INVITADO";
   // Gamepad presses outside React state (SPEC 16): a press never re-renders the player, the HUD or
   // the CRT. Monotonic counters (see PadPresses); never reset, the canvas syncs its copy on each runId.
   const [padBus] = useState(createPadBus);
@@ -207,14 +209,21 @@ export function ArcadePlayer({ game, Canvas, arena = DEFAULT_ARENA_SIZE, compact
   };
 
   // Local copy first and "saved" right away: the remote save never blocks the player,
-  // and its failures are only logged on the server.
+  // and its failures are only logged on the server. The exception is a guest using the name of an
+  // account: the modal asks for another one, and the retry renames the entry already saved here.
   const save = () => {
     const playerName = toPlayerName(name);
     const score = state.stats.score;
-    appendScore({ game: game.id, score, name: playerName });
-    savePlayerName(playerName);
+    const { runId } = state;
+    if (state.nameTaken) renameLastScore(game.id, score, playerName);
+    else appendScore({ game: game.id, score, name: playerName });
+    if (accountName === null) savePlayerName(playerName);
     dispatch({ type: "saved" });
-    submitScore({ gameId: game.id, score, name: playerName }).catch(() => {});
+    submitScore({ gameId: game.id, score, name: playerName })
+      .then((result) => {
+        if (result.status === "error" && result.reason === "name_taken") dispatch({ type: "nameTaken", runId });
+      })
+      .catch(() => {});
   };
 
   const padDisabled: readonly PadButton[] = pad ? [...(pad.disabled ?? []), ...(skin ? [] : ["select" as const])] : [];
@@ -271,6 +280,8 @@ export function ArcadePlayer({ game, Canvas, arena = DEFAULT_ARENA_SIZE, compact
         <GameOverModal
           score={state.stats.score}
           name={name}
+          nameLocked={accountName !== null}
+          nameTaken={state.nameTaken}
           saved={state.saved}
           onNameChange={(value) => setEditedName(value.toUpperCase().slice(0, 10))}
           onSave={save}

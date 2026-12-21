@@ -5,6 +5,7 @@ import {
   PLAYER_NAME_KEY,
   readPlayerName,
   readScores,
+  renameLastScore,
   savePlayerName,
   SCORES_KEY,
 } from "@/features/player/lib/score-storage";
@@ -84,5 +85,18 @@ describe("score-storage", () => {
       localStorage.setItem("av_player_name", "42");
       expect(readPlayerName()).toBeNull();
     });
+  });
+
+  it("renames the newest entry of that game and score, without adding another", () => {
+    const entries = [
+      { game: "snake", score: 50, name: "KAI", at: 1 },
+      { game: "snake", score: 50, name: "KAI", at: 2 },
+      { game: "asteroids", score: 50, name: "KAI", at: 3 },
+    ];
+    localStorage.setItem("av_scores", JSON.stringify(entries));
+    renameLastScore("snake", 50, "NOVA");
+    expect(readScores()).toEqual([entries[0], { ...entries[1], name: "NOVA" }, entries[2]]);
+    renameLastScore("snake", 999, "OTRO");
+    expect(readScores()).toHaveLength(3);
   });
 });

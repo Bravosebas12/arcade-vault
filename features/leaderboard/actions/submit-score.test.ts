@@ -89,4 +89,11 @@ describe("submitScore", () => {
     await submitScore({ ...input, name: "   " });
     expect(mocks.rpc).toHaveBeenCalledWith("submit_score", { p_game_id: "asteroids", p_player_name: "INVITADO", p_score: SCORE });
   });
+
+  it("answers name_taken when a guest uses the name of an account", async () => {
+    mocks.rpc.mockResolvedValue({ data: null, error: pgError("P0001", "name_taken") });
+
+    await expect(submitScore(input)).resolves.toEqual({ status: "error", reason: "name_taken" });
+    expect(mocks.revalidatePath).not.toHaveBeenCalled();
+  });
 });

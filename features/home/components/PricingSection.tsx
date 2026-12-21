@@ -25,7 +25,7 @@ export function PricingSection() {
             <li>✔ Nuevos juegos cada mes</li>
             <li>✔ Funciona en cualquier navegador</li>
           </ul>
-          <Link className="btn xl pulse" style={{ width: "100%", textAlign: "center" }} href="/acceso">EMPEZAR GRATIS →</Link>
+          <Link className="btn xl pulse" style={{ width: "100%", textAlign: "center" }} href="/acceso?modo=registro">EMPEZAR GRATIS →</Link>
           <div className="pc-foot">No pedimos tarjeta. Nunca lo haremos.</div>
           <div className="pc-stamp pixel">FREE<br/>PLAY</div>
         </div>
