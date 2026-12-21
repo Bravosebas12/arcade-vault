@@ -548,10 +548,9 @@ Cada uno de estos puntos, si llega, irá en su propio spec.
 2. ~~**Skins sin selector:**~~ **Decidido (2026-12-21):** las tres skins (`classic`, `neon`, `retro`) se eligen con `?skin=` en la ruta del juego, leído en un efecto de `NeonAscentPlayer` y validado con `isAscentSkinId`, y se cambian con el botón COLORES del HUD o SELECT del mando; la preferencia guardada llega con el spec del sistema de skins.
 3. ~~**Color y portada:**~~ **Decidido (2026-12-21):** `magenta` y la portada nueva `.cover-ascent`.
 4. ~~**Valores simulados del catálogo:**~~ **Decidido (2026-12-21):** se mantienen `best` 3600 y `plays` "1.2K", de relleno como en los demás juegos, hasta que el catálogo se cargue solo desde Supabase.
-
+5. ~~**Dificultad:**~~ **Decidido (2026-12-21):** curva suave, con la marea a `min(40 + 7 × (L − 1), 140)` px/s, menos densidad de peligros y drones más lentos, para partidas de 3 a 5 minutos de un jugador medio.
+6. ~~**Rebote en el aire:**~~ **Decidido (2026-12-21):** sin rebote; una sola acción, compensada con más repisas (reglas 5b y 5c del generador).
 7. ~~**Ocultar el mando:**~~ **Decidido (2026-12-21):** el mando está siempre visible en esta versión, sin botón para ocultarlo.
 8. ~~**Salir a mitad de partida:**~~ **Decidido (2026-12-21):** REGRESAR AL ARCADE VAULT y SALIR salen sin pedir confirmación (la partida en curso se pierde, como hoy con SALIR), y se mantiene SALIR.
 
 No quedan preguntas abiertas: el spec está listo para aprobación.
-5. ~~**Dificultad:**~~ **Decidido (2026-12-21):** curva suave, con la marea a `min(40 + 7 × (L − 1), 140)` px/s, menos densidad de peligros y drones más lentos, para partidas de 3 a 5 minutos de un jugador medio.
-6. ~~**Rebote en el aire:**~~ **Decidido (2026-12-21):** sin rebote; una sola acción, compensada con más repisas (reglas 5b y 5c del generador).
