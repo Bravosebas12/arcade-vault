@@ -1878,6 +1878,14 @@ html:has(.av-arena-compact), body:has(.av-arena-compact) { overscroll-behavior-y
   .av-arena-compact .crt-bottom { display: none; }
 }
 
+/* Touch screens keep :hover after a tap, so a HUD button (COLORES, PAUSA...) stayed lit after
+   being pressed. On immersive players without a hovering pointer the hover look is reset; the
+   press feedback (:active) stays. Desktop with a mouse keeps the prototype hover. */
+@media (hover: none) {
+  .av-arena-compact .hud-actions .btn:hover { color: var(--ink); box-shadow: 0 0 0 transparent, inset 0 0 0 transparent; }
+  .av-arena-compact .hud-actions .btn.ghost:hover { color: var(--ink-dim); border-color: var(--ink-faint); }
+}
+
 /* Virtual gamepad (features/player/components/Gamepad.tsx): 16px under the CRT, no zoom, scroll,
    selection, callout or tap highlight while pressing. */
 .av-gamepad {
