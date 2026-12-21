@@ -57,7 +57,7 @@ La posición de la pala se lee de los píxeles del canvas (`getImageData` en la 
 | Deslizar fuera del botón y levantar fuera: la pala se detiene (pierde `.on`) | `.on` sigue mientras el dedo está fuera (captura), `false` al levantar; pala quieta | ✅ |
 | En pausa, mantener ← no mueve; al reanudar con el dedo aún pulsado vuelve a moverse | quieta 231,5 en pausa; tras reanudar con → mantenido, 395,5 en 400 ms | ✅ (reanudado con P, ver Desviaciones) |
 | Partida completa solo táctil hasta GAME OVER; GUARDAR y JUGAR DE NUEVO con toques | modal a los 7,7 s; `av_scores` guarda la puntuación; JUGAR DE NUEVO cierra el modal y recoloca la pala en el centro | ✅ |
-| NEON ASCENT se juega igual (cruceta, A/B, START, COLORES); su canvas no recibe `padHeld` | Render y mando sin cambios; su código no se toca. Recibe `padHeld` desde SPEC 11 y lo ignora | ⚠️ ver Desviaciones; partida completa pendiente de prueba manual |
+| NEON ASCENT se juega igual (cruceta, A/B, START, COLORES); su canvas no recibe `padHeld` | Render y mando sin cambios; su código no se toca. Tras integrar SPEC 16 ya no existe la prop `padHeld` (los botones mantenidos van por `padBus.held()`, que NEON ASCENT no lee) | ✅ (la auditoría móvil del 2026-12-21 lo jugó con toques reales); partida completa en un móvil real pendiente |
 | Los juegos sin spec móvil siguen con `Nav` y sin mando | `/juegos/falling-blocks/jugar` y `/juegos/snake/jugar`: `nav: true`, sin `.av-gamepad` | ✅ |
 | `npm test`, `npm run lint`, `npx tsc --noEmit`, `npm run build` | 40 archivos / 431 tests; lint sin errores; tsc OK; build OK | ✅ |
 | `docs/evidence/spec-13/README.md` con tabla de capturas | este archivo | ✅ |

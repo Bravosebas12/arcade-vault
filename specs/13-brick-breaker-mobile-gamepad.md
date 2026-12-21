@@ -3,6 +3,7 @@
 > **Estado:** Aprobado
 > **Depende de:** SPEC 08, SPEC 10
 > **Fecha:** 2026-12-21
+> **Nota de implementación:** se implementó sobre SPEC 16, así que los botones mantenidos no llegan al canvas como una prop `padHeld` (la que describe este spec), sino por el mismo `PadBus` que las pulsaciones: `padBus.held()` (y `hold` / `releaseAll` en `ArcadePlayer`). El comportamiento es el descrito. Ver `docs/evidence/spec-13/README.md` (Integración con SPEC 16).
 > **Objetivo:** Que `brick-breaker` se juegue entero en un móvil de 390 px sin teclado ni ratón, con la pantalla inmersiva de NEON ASCENT (sin barra de navegación, mando virtual bajo el CRT, modo compacto y aviso "GIRA EL MÓVIL"), sin cambiar cómo se juega con teclado y ratón.
 
 ---

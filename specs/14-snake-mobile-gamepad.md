@@ -3,6 +3,7 @@
 > **Estado:** Aprobado
 > **Depende de:** SPEC 09, SPEC 10
 > **Fecha:** 2026-12-21
+> **Nota de implementación:** se implementó sobre SPEC 16, así que los botones mantenidos no llegan al canvas como una prop `padHeld` (la que describe este spec), sino por el mismo `PadBus` que las pulsaciones: `padBus.held()` (y `hold` / `releaseAll` en `ArcadePlayer`). El comportamiento es el descrito. Ver `docs/evidence/spec-14/README.md` (Integración con SPEC 16).
 > **Objetivo:** Que `snake` (NEON SNAKE, `/juegos/snake/jugar`, canvas 672×520) se juegue entero sin teclado con el mando virtual de SPEC 10, en la misma pantalla inmersiva que NEON ASCENT, sin cambiar las reglas, la puntuación ni el teclado.
 
 ---

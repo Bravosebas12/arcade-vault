@@ -3,6 +3,7 @@
 > **Estado:** Aprobado
 > **Depende de:** SPEC 05, SPEC 10
 > **Fecha:** 2026-12-21
+> **Nota de implementación:** se implementó sobre SPEC 16, así que los botones mantenidos no llegan al canvas como una prop `padHeld` (la que describe este spec), sino por el mismo `PadBus` que las pulsaciones: `padBus.held()` (y `hold` / `releaseAll` en `ArcadePlayer`). El comportamiento es el descrito. Ver `docs/evidence/spec-11/README.md` (Integración con SPEC 16).
 > **Objetivo:** Que METEOR STORM (`asteroids`) se juegue entero en móvil y en PC con el mando virtual de SPEC 10, en una pantalla de juego inmersiva y sin cambiar el teclado.
 
 ---

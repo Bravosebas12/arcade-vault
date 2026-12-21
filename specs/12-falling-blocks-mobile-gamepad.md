@@ -3,6 +3,7 @@
 > **Estado:** Aprobado
 > **Depende de:** SPEC 07 (FALLING BLOCKS), SPEC 10 (mando virtual, modo compacto, pantalla inmersiva)
 > **Fecha:** 2026-12-21
+> **Nota de implementación:** se implementó sobre SPEC 16, así que los botones mantenidos no llegan al canvas como una prop `padHeld` (la que describe este spec), sino por el mismo `PadBus` que las pulsaciones: `padBus.held()` (y `hold` / `releaseAll` en `ArcadePlayer`). El comportamiento es el descrito. Ver `docs/evidence/spec-12/README.md` (Integración con SPEC 16).
 > **Objetivo:** Que `falling-blocks` (FALLING BLOCKS, `/juegos/falling-blocks/jugar`, canvas 420×600) se juegue entero sin teclado, con el mando virtual de SPEC 10 debajo del CRT, en la misma pantalla inmersiva que NEON ASCENT (sin barra de navegación, HUD con PAUSA, REGRESAR AL ARCADE VAULT, FIN y SALIR, modo compacto en móvil vertical y aviso "GIRA EL MÓVIL" en móvil horizontal), sin cambiar las reglas, la puntuación ni el teclado.
 
 ---
