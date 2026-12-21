@@ -1,0 +1,77 @@
+{
+  "neon-ascent-mobile-390": {
+    "vw": 390,
+    "modal": {
+      "left": 20,
+      "right": 370
+    },
+    "inputFont": "16px",
+    "btns": [
+      {
+        "text": "GUARDAR PUNTUACIÓN",
+        "left": 39,
+        "right": 351,
+        "height": 44
+      },
+      {
+        "text": "JUGAR DE NUEVO",
+        "left": 39,
+        "right": 351,
+        "height": 44
+      },
+      {
+        "text": "VOLVER AL VAULT",
+        "left": 39,
+        "right": 351,
+        "height": 44
+      }
+    ],
+    "allInside": true,
+    "minBtnHeight": 44,
+    "scaleAfterFocus": 1
+  },
+  "brick-breaker-mobile-390": true,
+  "neon-ascent-mobile-360": {
+    "vw": 360,
+    "modal": {
+      "left": 20,
+      "right": 340
+    },
+    "inputFont": "16px",
+    "btns": [
+      {
+        "text": "GUARDAR PUNTUACIÓN",
+        "left": 39,
+        "right": 321,
+        "height": 44
+      },
+      {
+        "text": "JUGAR DE NUEVO",
+        "left": 39,
+        "right": 321,
+        "height": 44
+      },
+      {
+        "text": "VOLVER AL VAULT",
+        "left": 39,
+        "right": 321,
+        "height": 44
+      }
+    ],
+    "allInside": true,
+    "minBtnHeight": 44,
+    "scaleAfterFocus": 1
+  },
+  "brick-breaker-mobile-360": true,
+  "desktopRowDirection": "row",
+  "retro-desktop-1440": {
+    "className": "gp gp-phosphor",
+    "bg": "linear-gradient(rgb(11, 42, 20) 0%, rgb(3, 26, 9) 100%)",
+    "aColor": "rgb(182, 245, 160)"
+  },
+  "retro-mobile-390": {
+    "className": "gp gp-phosphor",
+    "bg": "linear-gradient(rgb(11, 42, 20) 0%, rgb(3, 26, 9) 100%)",
+    "aColor": "rgb(182, 245, 160)"
+  }
+}

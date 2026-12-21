@@ -1929,6 +1929,49 @@ html:has(.av-arena-compact), body:has(.av-arena-compact) { overscroll-behavior-y
   background: rgba(5, 5, 7, 0.94);
   text-align: center;
 }
+
+/* ===== Fix: GAME OVER modal on phones (documented addition, NOT in the prototype) =====
+   At 390 px the prototype's input row put GUARDAR PUNTUACIÓN off-screen, the 14 px input made iOS
+   Safari zoom in on focus, and the buttons were 41 px tall. Desktop keeps the prototype look. */
+@media (max-width: 620px), (pointer: coarse) {
+  .modal .input-row input { font-size: 16px; min-width: 0; }
+  .modal .btn { min-height: 44px; }
+}
+@media (max-width: 620px) {
+  .modal { padding: 24px 18px; }
+  .modal .final { font-size: 30px; }
+  .modal .input-row { flex-direction: column; }
+  .modal .input-row input,
+  .modal .input-row .btn { width: 100%; }
+  .modal .actions .btn { flex: 1 1 100%; }
+}
+
+/* ===== Gamepad theme "phosphor" for NEON ASCENT's retro skin (documented addition) =====
+   The amber .gp-cabinet clashed with the green «Fósforo de pozo» canvas: same structure as the
+   prototype themes, with the retro palette F0 #031a09, F1 #0b4a1d, F2 #2fa84f, F3 #b6f5a0. */
+.gp-phosphor { background: linear-gradient(180deg, #0b2a14 0%, #031a09 100%); }
+.gp-phosphor::before { border-color: rgba(47, 168, 79, 0.25); }
+.gp-phosphor .gp-brand .diamond { color: #b6f5a0; text-shadow: 0 0 6px #2fa84f; }
+.gp-phosphor .gp-led.g, .gp-phosphor .gp-led.y, .gp-phosphor .gp-led.m { background: #2fa84f; box-shadow: 0 0 6px #2fa84f; }
+.gp-phosphor .dp { color: #2fa84f; }
+.gp-phosphor .dp:hover { color: #b6f5a0; border-color: rgba(47, 168, 79, 0.45); }
+.gp-phosphor .dp.on, .gp-phosphor .dp:active {
+  color: #b6f5a0; border-color: #2fa84f;
+  background: linear-gradient(180deg, #0b4a1d, #031a09);
+  box-shadow:
+    0 1px 0 #050507,
+    inset 0 0 16px rgba(47, 168, 79, 0.45),
+    0 0 16px rgba(47, 168, 79, 0.5);
+}
+.gp-phosphor .dp.on .dp-arrow, .gp-phosphor .dp:active .dp-arrow {
+  filter: drop-shadow(0 0 6px #2fa84f) drop-shadow(0 0 12px #2fa84f);
+}
+.gp-phosphor .dp-hub-gem { background: #b6f5a0; box-shadow: 0 0 10px #2fa84f; }
+.gp-phosphor .ab.a { color: #b6f5a0; --ab-mid: rgba(47, 168, 79, 0.75); --ab-deep: rgba(11, 74, 29, 0.95); --ab-glow: rgba(47, 168, 79, 0.45); }
+.gp-phosphor .ab.b { color: #2fa84f; --ab-mid: rgba(47, 168, 79, 0.5); --ab-deep: rgba(3, 26, 9, 0.95); --ab-glow: rgba(47, 168, 79, 0.3); }
+.gp-phosphor .ab.a .ab-letter, .gp-phosphor .ab.b .ab-letter { color: #eaffe0; text-shadow: 0 0 8px #2fa84f, 0 1px 0 rgba(0, 0, 0, 0.6); }
+.gp-phosphor .gp-pill.on, .gp-phosphor .gp-pill:active { color: #b6f5a0; border-color: #2fa84f; }
+.gp-phosphor .lg-key { color: #b6f5a0; background: rgba(47, 168, 79, 0.1); border-color: rgba(47, 168, 79, 0.35); text-shadow: none; }
 } /* end @layer components */
 
 /* ===== accessibility additions (not in the prototype; no effect on default rendering) ===== */
