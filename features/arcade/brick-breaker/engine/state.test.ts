@@ -62,6 +62,17 @@ describe("paddle", () => {
     expect(stepBrickBreaker(state, { ...IDLE, pointerX: 10 }, 0.016).paddleX).toBe(0);
     expect(stepBrickBreaker(state, { ...IDLE, pointerX: 790 }, 0.016).paddleX).toBe(W - PADDLE.w);
   });
+
+  it("does not move with left and right held together for 1 s (SPEC 13: keyboard + gamepad)", () => {
+    let state = game({ ball: ball({ y: 300, vy: -1 }) });
+    for (let i = 0; i < 20; i++) state = stepBrickBreaker(state, { ...IDLE, left: true, right: true }, 0.05);
+    expect(state.paddleX).toBe(CENTER_X);
+  });
+
+  it("lets pointerX win over left in the same step (the finger beats the d-pad)", () => {
+    const state = game({ ball: ball() });
+    expect(stepBrickBreaker(state, { ...LEFT, pointerX: 600 }, 0.05).paddleX).toBe(600 - PADDLE.w / 2);
+  });
 });
 
 describe("walls", () => {
