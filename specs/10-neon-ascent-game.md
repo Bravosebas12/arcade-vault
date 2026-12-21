@@ -361,7 +361,7 @@ Decidido el 2026-12-21. Este juego estrena una pantalla de juego "inmersiva" que
 - **Ajuste en móvil (vertical):** con el ajuste actual de `arena-fit` (300 px reservados para la interfaz de escritorio y 24 px de marco del CRT por lado), a 390×844 el canvas se queda en unos 320×490 px, y en un iPhone con la barra de Safari visible (unos 660 px de alto útil) baja a unos 235×360. Por eso este juego activa un **modo compacto** solo suyo:
   - `ArcadePlayer` acepta `compact?: boolean` (por defecto `false`, así que los otros 4 juegos no cambian) y `NeonAscentPlayer` lo pasa a `true`.
   - Con `compact`, en pantallas estrechas en vertical (`@media (max-width: 620px) and (orientation: portrait)`, el mismo corte que el mando compacto), el marco del CRT pasa de 24 a 6 px por lado y el espacio reservado se calcula para esta pantalla sin barra de navegación: HUD compacto (unos 110 px) + separación de 16 px + mando compacto (unos 190 px) + márgenes (unos 20 px), en total **unos 336 px**, en lugar de los 300 px de escritorio que no incluían el mando. La pantalla ocupa todo el ancho disponible y el alto que quede, sin pasar nunca de 420×640. Como `arcadeArenaFit` devuelve estilos en línea, la media query va en una clase nueva de `globals.css` (por ejemplo `.av-arena-compact`) que lee el tamaño del juego desde variables CSS (`--arena-w`, `--arena-h`); `fitArenaScreen` recibe la misma opción para que su test cubra las dos fórmulas.
-  - Objetivo a 390×844: HUD, pantalla y mando visibles a la vez sin desplazar, con la pantalla de al menos 330 px de ancho (≈ 330×503). Con 660 px de alto útil (Safari con barra), la pantalla baja a unos 210×324: se acepta, porque tocar el canvas sigue funcionando y el mando queda a mano; la pregunta abierta 7 recoge la opción de ocultar el mando para ganar pantalla.
+  - Objetivo a 390×844: HUD, pantalla y mando visibles a la vez sin desplazar, con la pantalla de al menos 330 px de ancho (≈ 330×503). Con 660 px de alto útil (Safari con barra), la pantalla baja a unos 210×324: se acepta, porque tocar el canvas sigue funcionando y el mando queda a mano; se decidió mantener el mando siempre visible (pregunta 7).
   - El texto del HUD del canvas sigue escalado con `hud-scale`, así que se lee al tamaño reducido.
   - **Móvil en horizontal:** en un pozo vertical el canvas quedaría diminuto, así que, con `pointer: coarse` y orientación horizontal, se muestra encima del CRT el aviso "GIRA EL MÓVIL" (texto `--pixel`, sin bloquear la pausa) y el juego se pausa solo mientras dure; al volver a vertical, el jugador reanuda con el botón de pausa. En escritorio no hay aviso.
   - La página no se desplaza ni hace zoom al tocar el canvas (`touch-action: none` en el canvas), pero sí se puede desplazar tocando fuera de él.
@@ -525,7 +525,7 @@ docs/evidence/spec-10/                         # capturas revisadas + README
 | El nombre de la restricción `check` no es `games_category_check`. | Consultarlo en `pg_constraint` antes de escribir la migración. |
 | `max_score` arbitrario deja pasar puntuaciones infladas por debajo del techo. | Es la misma defensa que en los otros juegos; el antitrampas fuerte queda fuera de alcance. |
 | Cambios en piezas compartidas (`ArcadePlayer`, `Hud`, `Nav`, contrato del canvas) rompen los otros 4 juegos. | Todas las props nuevas son opcionales y los demás juegos no las pasan; los tests existentes siguen pasando y la verificación compara los otros juegos antes y después. |
-| Con el mando, la pantalla del juego queda pequeña en móviles bajos (unos 210×324 con la barra de Safari). | Mando compacto sin tiras ni START/SELECT, sin barra de navegación, y tocar el canvas sigue funcionando; la pregunta abierta 7 permite ocultar el mando. |
+| Con el mando, la pantalla del juego queda pequeña en móviles bajos (unos 210×324 con la barra de Safari). | Mando compacto sin tiras ni START/SELECT, sin barra de navegación, y tocar el canvas sigue funcionando; el mando se mantiene siempre visible (pregunta 7). |
 | El dedo pulsa el mando y la página hace zoom o se desplaza. | `pointerdown` con `preventDefault` y `touch-action: none` en el mando; criterio a 390×844 con `hasTouch`. |
 
 ---
@@ -549,7 +549,9 @@ Cada uno de estos puntos, si llega, irá en su propio spec.
 3. ~~**Color y portada:**~~ **Decidido (2026-12-21):** `magenta` y la portada nueva `.cover-ascent`.
 4. ~~**Valores simulados del catálogo:**~~ **Decidido (2026-12-21):** se mantienen `best` 3600 y `plays` "1.2K", de relleno como en los demás juegos, hasta que el catálogo se cargue solo desde Supabase.
 
-7. **Ocultar el mando:** ¿se añade un botón "MANDO" en el HUD para ocultarlo y dar todo el alto a la pantalla (útil en móviles bajos, porque tocar el canvas ya basta), o el mando está siempre visible? Propuesta: siempre visible en esta versión.
-8. **Salir a mitad de partida:** REGRESAR AL ARCADE VAULT y SALIR pierden la partida en curso sin preguntar (como hoy SALIR). ¿Se pide confirmación si la puntuación es mayor que 0? Y con el botón nuevo, ¿se mantiene SALIR (al detalle del juego) o se quita para dejar menos botones en móvil? Propuesta: sin confirmación y mantener SALIR.
+7. ~~**Ocultar el mando:**~~ **Decidido (2026-12-21):** el mando está siempre visible en esta versión, sin botón para ocultarlo.
+8. ~~**Salir a mitad de partida:**~~ **Decidido (2026-12-21):** REGRESAR AL ARCADE VAULT y SALIR salen sin pedir confirmación (la partida en curso se pierde, como hoy con SALIR), y se mantiene SALIR.
+
+No quedan preguntas abiertas: el spec está listo para aprobación.
 5. ~~**Dificultad:**~~ **Decidido (2026-12-21):** curva suave, con la marea a `min(40 + 7 × (L − 1), 140)` px/s, menos densidad de peligros y drones más lentos, para partidas de 3 a 5 minutos de un jugador medio.
 6. ~~**Rebote en el aire:**~~ **Decidido (2026-12-21):** sin rebote; una sola acción, compensada con más repisas (reglas 5b y 5c del generador).
