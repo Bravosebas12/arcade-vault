@@ -3,10 +3,10 @@
 import { useState, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import type { PadButton } from "@/features/arcade/model/arcade-game";
 
-/** Look of the gamepad, following the game skin: classic → `.gp` (cyan), neon → `.gp-vapor` (magenta), retro → `.gp-cabinet` (amber). */
+/** Look of the gamepad, following the game skin: classic → `.gp` (cyan), neon → `.gp-vapor` (magenta), retro → `.gp-phosphor` (green, documented addition). */
 export type GamepadTheme = "classic" | "neon" | "retro";
 
-const THEME_CLASS: Record<GamepadTheme, string> = { classic: "", neon: " gp-vapor", retro: " gp-cabinet" };
+const THEME_CLASS: Record<GamepadTheme, string> = { classic: "", neon: " gp-vapor", retro: " gp-phosphor" };
 
 /** Generic accessible names; each game passes its own (e.g. "Saltar"). */
 const DEFAULT_LABELS: Record<PadButton, string> = {

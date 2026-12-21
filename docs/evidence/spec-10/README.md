@@ -177,3 +177,8 @@ El usuario jugó una partida completa en su teléfono, por la Wi-Fi, contra el b
 | (misma) | Mando compacto bajo el CRT, separado de la pantalla: cruceta con ↓ atenuado y botones B y A, sin tiras ni START/SELECT; HUD, pantalla y mando caben a la vez sin desplazar. | ✅ |
 
 Confirma en un dispositivo real lo medido con Playwright a 390×844. Sigue pendiente comprobar el sonido en un iPhone.
+
+## Pendientes resueltos después (2026-12-21)
+
+- **Hallazgo 2, modal de GAME OVER a 390 px y zoom de iOS:** resuelto en `docs/evidence/game-over-modal-retro-pad/`.
+- **Color del mando en `retro`:** resuelto con el tema `.gp-phosphor` (verde), en la misma carpeta.
